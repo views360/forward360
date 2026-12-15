@@ -434,6 +434,17 @@
       background: #1a1d24;
     }
 
+    #aimPrompt {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 1100;
+      width: min(440px, calc(100% - 120px)); display: none;
+      background: rgba(6, 78, 59, 0.96); border: 1px solid var(--green); border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.5); padding: 10px 12px; font-size: 13px; line-height: 1.45; color: #ecfdf5;
+    }
+    #aimPrompt.show { display: block; }
+    #aimPrompt .aim-tip { display: block; margin-top: 4px; font-size: 12px; color: #a7f3d0; }
+    #aimPrompt .aim-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
+    #aimPrompt button { padding: 4px 12px; }
+    .map-pane.aiming .leaflet-container { cursor: crosshair; }
     .map-legend {
       position: absolute;
       bottom: 24px;
@@ -633,6 +644,7 @@
       #svPrevArrow { top: calc(50% + 108px); }
       .sv-arrow-btn svg { width: 44px; height: 25px; }
       .map-legend { display: none; }
+      #aimPrompt { width: calc(100% - 100px); font-size: 12.5px; }
       .empty-state { padding: 16px; font-size: 13px; }
 
       .inspector-drawer { max-height: 40dvh; }
@@ -805,6 +817,11 @@
   <!-- Right Map Pane -->
   <section class="map-pane">
     <div id="map"></div>
+    <div id="aimPrompt" role="status" aria-live="polite">
+      <span id="aimPromptText"></span>
+      <span class="aim-tip" id="aimPromptTip"></span>
+      <div class="aim-actions"><button id="aimPromptDone">Done</button></div>
+    </div>
     <div class="map-legend">
       <div><span class="dot" style="background:#3b82f6;"></span>Active Photo Pin (drag to move)</div>
       <div><span class="dot" style="background:#10b981;"></span>Forward View direction (drag its end to turn it)</div>
@@ -904,7 +921,7 @@
     <ol>
       <li>Load it with <strong>📂 Load 360° JPGs</strong>. It must be a 2:1 equirectangular 360° image.</li>
       <li><strong>Position:</strong> if it has no GPS position, click the map where it was taken. To move it, drag its pin on the map. Switch the map to <strong>Satellite</strong> (top right) to place it precisely.</li>
-      <li><strong>Orient:</strong> drag the photo so a recognisable feature (a building, a gate, the path ahead) is under the crosshair, and click the crosshair. Then drag the round handle at the end of the green line on the map until it points at that same feature.</li>
+      <li><strong>Orient:</strong> this takes two parts, because the photo and the map each need to know which way is forward. First, drag the photo so a recognisable feature (a building, a gate, the path ahead) is under the crosshair, and click the crosshair: that sets the forward view <em>in the photo</em>. A note then appears over the map: drag the green dot (or simply click that same feature on the map) so the blue camera-view cone is consistent with the image's forward view. That sets the forward direction <em>on the map</em>.</li>
       <li>Check the result by turning the view: the blue cone on the map shows where you're looking. Then publish it as below. You can join it to a nearby photo you published before.</li>
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
@@ -1402,6 +1419,7 @@ const webGoogle = (() => {
   return { api, prepare, signIn, reauthClick, clientId, hasBuiltInClient: () => !!HOSTED_GOOGLE_CLIENT_ID };
 })();
 
+const aimState = { photo: null };
 const state = {
   photos: [],
   activeIndex: -1,
@@ -1872,6 +1890,8 @@ function setForwardView() {
   updateCameraAndOverlays();
   updateInspector();
   showAlignToast("✓ Forward view set");
+  // With a sequence, Aim all at next pin sets the map direction. A single photo has no next pin, so ask for it.
+  if (state.photos.length === 1) showAimPrompt(p);
 }
 document.getElementById("setForwardBtn").addEventListener("click", setForwardView);
 document.getElementById("viewCrosshair").addEventListener("click", setForwardView);
@@ -2269,6 +2289,7 @@ function updateStreetViewArrows() {
       line.setLatLngs([origin, ll]);
     });
     handle.on("dragend", () => {
+      if (aimState.photo === photo) hideAimPrompt();
       markModified(photo);
       updateCameraAndOverlays();
       updateInspector();
@@ -2338,6 +2359,7 @@ function updateStreetViewArrows() {
  function selectPhoto(index, preserveLookBearing = false) {
 
   if (index < 0 || index >= state.photos.length) return;
+  if (state.photos[index] !== aimState.photo) hideAimPrompt();
 
   const prevPhoto = state.photos[state.activeIndex];
 
@@ -2758,8 +2780,44 @@ function updateStreetViewArrows() {
       rebuildMapPins();
       updateCameraAndOverlays();
       updateInspector();
+      if (aimState.photo === p) showAimPrompt(p); // now it has a place, ask for the direction
+      return;
+    }
+    // While the note is showing, a click on the map points the forward view at that spot
+    if (p && aimState.photo === p && p.lat !== null) {
+      if (haversine(p.lat, p.lon, e.latlng.lat, e.latlng.lng) < 0.5) return;
+      p.heading = computeBearing(p.lat, p.lon, e.latlng.lat, e.latlng.lng);
+      markModified(p);
+      updateCameraAndOverlays();
+      updateInspector();
+      hideAimPrompt();
+      showAlignToast(`✓ Forward view now faces ${Math.round(p.heading) % 360}° ${compassPoint(p.heading)}`);
     }
   });
+
+  // ---- Single photo: after setting the forward view in the photo, set its direction on the map ----
+  function showAimPrompt(photo) {
+    aimState.photo = photo;
+    const placed = photo.lat !== null && photo.lon !== null;
+    document.getElementById("aimPromptText").textContent = placed
+      ? "Now drag the green dot on the map so the blue camera-view cone is consistent with the image's forward view."
+      : "Now click the map where this photo was taken.";
+    document.getElementById("aimPromptTip").textContent = placed
+      ? "Or click the spot on the map that's under the crosshair in the photo."
+      : "Then you'll point its forward view at the same spot on the map.";
+    document.getElementById("aimPrompt").classList.add("show");
+    document.querySelector(".map-pane").classList.add("aiming");
+  }
+  function hideAimPrompt() {
+    aimState.photo = null;
+    const el = document.getElementById("aimPrompt");
+    if (el) el.classList.remove("show");
+    const pane = document.querySelector(".map-pane");
+    if (pane) pane.classList.remove("aiming");
+  }
+  document.getElementById("aimPromptDone").addEventListener("click", hideAimPrompt);
+  // Clicks on the note shouldn't reach the map underneath
+  if (window.L && L.DomEvent) { L.DomEvent.disableClickPropagation(document.getElementById("aimPrompt")); }
 
   document.getElementById("prevPhotoBtn").addEventListener("click", () => selectPhoto(state.activeIndex - 1));
   document.getElementById("nextPhotoBtn").addEventListener("click", () => selectPhoto(state.activeIndex + 1));
