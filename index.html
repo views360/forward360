@@ -929,7 +929,7 @@
     <h3 class="help-h" id="help-publish">3. Publish to Google Street View</h3>
     <ol>
       <li>Click <strong>🌍 Publish to Street View</strong><span class="desktop-only">. The first time, follow the steps shown to connect your own free Google Cloud project, then sign in with Google.</span><span class="hosted-only"> and sign in with the Google account you want the photos published under. Google asks you to allow Forward360 to publish and manage your Street View photos.</span></li>
-      <li>Choose whether to connect the photos in a chain, and optionally join the start or end to a photo you published before. Then click <strong>Publish</strong>. Your forward-view changes are included, even if you haven't downloaded them.</li>
+      <li>Choose whether to connect the photos in a chain, and optionally join the start or end to a photo you published before. Then click <strong>Publish</strong>. Your forward-view changes are included, even if you haven't downloaded them. Leave <strong>Re-save each photo so its centre is the forward view</strong> selected: Google Maps opens each photo facing the centre of the image, so this is what makes it open facing your forward view.</li>
       <li>Google reviews each photo before it goes live, and links can take up to 4 days to appear. Check progress, headings and links, or delete uploads, with <strong>📋 My Street View photos</strong> in the toolbar. Deleting also takes time: deleted photos can show in Google Maps as empty black images until Google catches up. After deleting photos from a sequence, click <strong>Re-send headings &amp; links</strong> for that sequence to link the photos that are now next to each other.</li>
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
@@ -1130,8 +1130,8 @@
             <label class="vx-inline" style="cursor:pointer;"><input type="checkbox" id="gsvChain" checked /> Connect the photos in a chain (each to the one before and after)</label>
             <span></span>
             <div>
-              <label class="vx-inline" style="cursor:pointer;"><input type="checkbox" id="gsvRotate" /> Re-save each photo so its centre is the forward view</label>
-              <div class="vx-note" style="margin:3px 0 0 24px;">Re-saving re-compresses the JPG, so there's a slight loss of image quality. Only photos whose forward view isn't already at the centre are re-saved, and only the copy sent to Google: your files on disk aren't changed. Use this if Google Maps opens photos facing the wrong way.</div>
+              <label class="vx-inline" style="cursor:pointer;"><input type="checkbox" id="gsvRotate" checked /> Re-save each photo so its centre is the forward view (recommended)</label>
+              <div class="vx-note" style="margin:3px 0 0 24px;">Google Maps opens each photo facing the centre of the image, not the forward view you set, so this turns the copy sent to Google to put your forward view in the centre. Only photos whose forward view isn't already at the centre are re-saved, at high quality (a very slight re-compression), and your files on disk aren't changed. Untick it only if you'd rather send the original pictures unchanged.</div>
             </div>
             <span id="gsvRepublishGap" style="display:none;"></span>
             <div id="gsvRepublishWrap" style="display:none;">
@@ -1184,7 +1184,7 @@
         <div class="vx-warn" id="gsvSelBanner" style="display:none;background:rgba(245,158,11,.12);border:1px solid var(--amber);border-radius:8px;padding:7px 10px;"></div>
         <div class="gsv-table-wrap">
           <table class="gsv-table">
-            <thead><tr><th><input type="checkbox" id="gsvSelAll" style="display:none;" title="Select every photo shown by the filter" /></th><th></th><th>Taken</th><th>Location</th><th title="The compass heading Google has stored for the centre of the photo">Heading</th><th>Status</th><th>Links</th><th></th></tr></thead>
+            <thead><tr><th><input type="checkbox" id="gsvSelAll" style="display:none;" title="Select every photo shown by the filter" /></th><th></th><th>Taken</th><th>Location</th><th title="The compass heading Google has stored for the centre of the photo. Google Maps opens the photo facing this way.">Centre heading</th><th>Status</th><th>Links</th><th></th></tr></thead>
             <tbody id="gsvRows"></tbody>
           </table>
         </div>
@@ -2342,7 +2342,7 @@ function updateStreetViewArrows() {
         </div>
         <div class="file-meta">
           <span>${gpsText}</span>
-          <span title="Direction of travel">${p.heading.toFixed(1)}°</span>
+          <span title="Forward view: the compass direction you set as straight ahead">Forward ${p.heading.toFixed(1)}°</span>
         </div>
       `;
       div.onclick = () => selectPhoto(idx);
@@ -3421,7 +3421,7 @@ function updateStreetViewArrows() {
   $("gsvTabPhotos").addEventListener("click", () => gsvTab("photos"));
   // Changing an option re-checks which photos will be published
   $("gsvRepublish").addEventListener("change", () => gsvPreparePublish());
-  try { $("gsvRotate").checked = localStorage.getItem("mapper360.gsvRotate") === "1"; } catch (_) {}
+  try { $("gsvRotate").checked = localStorage.getItem("mapper360.gsvRotate") !== "0"; } catch (_) {} // on unless turned off
   $("gsvRotate").addEventListener("change", e => { try { localStorage.setItem("mapper360.gsvRotate", e.target.checked ? "1" : "0"); } catch (_) {} });
 
   async function gsvServerStatus() {
@@ -3773,7 +3773,7 @@ function updateStreetViewArrows() {
             if (ex.resaveFailed) resaveFailed++;
             const photo = await (await vxApi(`/api/gsv/upload?lat=${p.lat}&lng=${p.lon}`, { method: "PUT", body: ex.blob })).json();
             p.gsvPhotoId = photo.photoId.id;
-            results[i] = { name: p.name, photoId: p.gsvPhotoId, lat: p.lat, lon: p.lon, heading: Number(ex.heading.toFixed(2)), resaved: !!ex.resaved };
+            results[i] = { name: p.name, photoId: p.gsvPhotoId, lat: p.lat, lon: p.lon, heading: Number(ex.heading.toFixed(2)), forward: Number(norm360(p.heading).toFixed(2)), resaved: !!ex.resaved };
             break;
           } catch (err) {
             if (gsvIsDailyLimit(err)) { failure = failure || gsvDailyLimitError(); return; }
@@ -3926,6 +3926,12 @@ function updateStreetViewArrows() {
     const byId = new Map(list.map(p => [p.photoId.id, p]));
     const expected = new Map();
     gsv.log.runs.forEach(r => r.photos.forEach(ph => { if (typeof ph.heading === "number") expected.set(ph.photoId, ph.heading); }));
+    const forwardOf = new Map();
+    const loadedByKey = new Map(state.photos.filter(p => p.lat !== null && p.lon !== null).map(p => [pKey(p.name, p.lat, p.lon), p]));
+    gsv.log.runs.forEach(r => r.photos.forEach(ph => {
+      if (typeof ph.forward === "number") forwardOf.set(ph.photoId, ph.forward);
+      else { const lp = loadedByKey.get(pKey(ph.name, ph.lat, ph.lon)); if (lp) forwardOf.set(ph.photoId, norm360(lp.heading)); }
+    }));
     const headingWrong = p => {
       const g = googleHeading(p), e = expected.get(p.photoId.id);
       return e !== undefined && (g === null || angleDiff(g, e) > 2);
@@ -3982,9 +3988,13 @@ function updateStreetViewArrows() {
       const ll = photoLatLng(p);
       const g = googleHeading(p), e = expected.get(p.photoId.id);
       const headingCell = g === null ? "–" : `${g.toFixed(0)}°`;
+      const fwd = forwardOf.get(p.photoId.id);
+      const off = g !== null && fwd !== undefined ? angleDiff(g, fwd) : 0;
       const headingHtml = headingWrong(p)
         ? `<span style="color:#fcd34d;" title="The app sent ${e.toFixed(0)}°">⚠ ${headingCell} (app: ${e.toFixed(0)}°)</span>`
-        : headingCell;
+        : off > 2
+          ? `${headingCell}<br><span style="color:#fcd34d;font-size:11.5px;" title="Google Maps opens a photo facing the centre of the image, which is ${Math.round(off)}° from the forward view you set (${Math.round(fwd) % 360}°). To fix it, delete this photo and publish it again with “Re-save each photo so its centre is the forward view” selected.">⚠ opens ${Math.round(off)}° from forward view (${Math.round(fwd) % 360}°)</span>`
+          : headingCell;
       return `<tr>
         <td><input type="checkbox" value="${escapeHtml(p.photoId.id)}" /></td>
         <td>${p.thumbnailUrl ? `<img src="${escapeHtml(p.thumbnailUrl)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'" />` : ""}</td>
