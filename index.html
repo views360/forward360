@@ -445,6 +445,8 @@
     #aimPrompt .aim-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
     #aimPrompt button { padding: 4px 12px; }
     .map-pane.aiming .leaflet-container { cursor: crosshair; }
+    .dir-hidden-note { display: none; color: #fcd34d; }
+    .map-pane.dir-hidden .dir-hidden-note { display: inline; }
     .map-legend {
       position: absolute;
       bottom: 24px;
@@ -824,7 +826,7 @@
     </div>
     <div class="map-legend">
       <div><span class="dot" style="background:#3b82f6;"></span>Active Photo Pin (drag to move)</div>
-      <div><span class="dot" style="background:#10b981;"></span>Forward View direction (drag its end to turn it)</div>
+      <div><span class="dot" style="background:#10b981;"></span>Forward View direction (drag its end to turn it)<span class="dir-hidden-note"> · zoom in to see it</span></div>
       <div><span class="dot" style="background:#60a5fa;"></span>Live 360° Camera View Cone</div>
     </div>
   </section>
@@ -922,6 +924,7 @@
       <li>Load it with <strong>📂 Load 360° JPGs</strong>. It must be a 2:1 equirectangular 360° image.</li>
       <li><strong>Position:</strong> if it has no GPS position, click the map where it was taken. To move it, drag its pin on the map. Switch the map to <strong>Satellite</strong> (top right) to place it precisely.</li>
       <li><strong>Orient:</strong> this takes two parts, because the photo and the map each need to know which way is forward. First, drag the photo so a recognisable feature (a building, a gate, the path ahead) is under the crosshair, and click the crosshair: that sets the forward view <em>in the photo</em>. A note then appears over the map: drag the green dot (or simply click that same feature on the map) so the blue camera-view cone is consistent with the image's forward view. That sets the forward direction <em>on the map</em>.</li>
+      <li><strong>Looking up or down:</strong> the forward view can start tilted, for example looking down from a tower. Tilt the view to the angle you want before clicking the crosshair (tilts under 5° count as level). Forward360 and other 360° viewers that read this setting open the photo at that angle. Google Maps may still open it level.</li>
       <li>Check the result by turning the view: the blue cone on the map shows where you're looking. Then publish it as below. You can join it to a nearby photo you published before.</li>
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
@@ -1491,7 +1494,7 @@ const state = {
     const bytes = new Uint8Array(buffer);
     const dims = getJpegDimensions(view);
 
-    let lat = null, lon = null, heading = null, rawXmp = "", exifExtra = {};
+    let lat = null, lon = null, heading = null, rawXmp = "", exifExtra = {}, viewPitch = 0, initialHeading = null;
     let offset = 2;
 
     while (offset < view.byteLength - 4) {
@@ -1519,6 +1522,12 @@ const state = {
           if (valStr !== null && !isNaN(parseFloat(valStr))) {
             heading = norm360(parseFloat(valStr));
           }
+          const pitchMatch = rawXmp.match(/GPano:InitialViewPitchDegrees\s*=\s*["']([^"']+)["']/i) ||
+                             rawXmp.match(/<GPano:InitialViewPitchDegrees[^>]*>([^<]+)<\/GPano:InitialViewPitchDegrees>/i);
+          if (pitchMatch && !isNaN(parseFloat(pitchMatch[1]))) viewPitch = Math.max(-85, Math.min(85, parseFloat(pitchMatch[1])));
+          const ivMatch = rawXmp.match(/GPano:InitialViewHeadingDegrees\s*=\s*["']([^"']+)["']/i) ||
+                          rawXmp.match(/<GPano:InitialViewHeadingDegrees[^>]*>([^<]+)<\/GPano:InitialViewHeadingDegrees>/i);
+          if (ivMatch && !isNaN(parseFloat(ivMatch[1]))) initialHeading = norm360(parseFloat(ivMatch[1]));
         }
       }
       offset += 2 + segLen;
@@ -1532,6 +1541,8 @@ const state = {
       heading: heading !== null ? heading : 0,
       headingFound: heading !== null,
       savedByThisApp: /m360:ForwardViewSet\s*=\s*["']True["']/i.test(rawXmp),
+      viewPitch,
+      initialHeading,
       rawXmp,
       exifExtra
     };
@@ -1653,29 +1664,42 @@ const state = {
   const M360_ATTRS = `xmlns:m360="${M360_NS}" m360:ForwardViewSet="True"`;
 
   // Set a GPano property in existing XMP, whether it's written as an attribute or an element
+  // Add attributes to the end of an rdf:Description start tag, after its namespace declarations, the way
+  // cameras and editors write them (some readers, possibly including Google's, miss attributes placed
+  // before the xmlns: that declares them). Uses the Description that declares GPano, else the first one.
+  function addDescriptionAttrs(xml, attrs) {
+    const tags = [...xml.matchAll(/<rdf:Description\b[^>]*>/gi)];
+    if (!tags.length) return xml;
+    const tag = tags.find(m => /xmlns:GPano\s*=/i.test(m[0])) || tags[0];
+    const text = tag[0];
+    const end = text.endsWith("/>") ? text.length - 2 : text.length - 1;
+    const updated = text.slice(0, end).replace(/\s+$/, "") + " " + attrs + text.slice(end);
+    return xml.slice(0, tag.index) + updated + xml.slice(tag.index + text.length);
+  }
   function setGPano(xml, name, value) {
     const attr = new RegExp(`GPano:${name}\\s*=\\s*["'][^"']*["']`, "i");
     const elem = new RegExp(`<GPano:${name}[^>]*>[^<]*</GPano:${name}>`, "i");
     if (attr.test(xml)) return xml.replace(attr, `GPano:${name}="${value}"`);
     if (elem.test(xml)) return xml.replace(elem, `<GPano:${name}>${value}</GPano:${name}>`);
-    if (/<rdf:Description\b/i.test(xml)) return xml.replace(/<rdf:Description\b/i, `<rdf:Description GPano:${name}="${value}"`);
-    return xml;
+    return addDescriptionAttrs(xml, `GPano:${name}="${value}"`);
   }
 
   function buildUpdatedXmpPacket(photo) {
     const headingStr = exportHeading(photo).toFixed(2);
     // Where viewers should start looking: the forward view, as a compass heading (GPano wants a whole number)
     const initialStr = String(Math.round(norm360(photo.heading)) % 360);
+    // Starting up/down angle of the forward view, above the horizon (GPano wants a whole number)
+    const pitchStr = String(Math.round(photo.viewPitch || 0));
     let xml = photo.rawXmp;
     // Mark the file as saved by this app (its heading is a deliberately set forward view)
     if (xml && !/m360:ForwardViewSet/i.test(xml) && /<rdf:Description\b/i.test(xml)) {
-      xml = xml.replace(/<rdf:Description\b/i, `<rdf:Description ${M360_ATTRS}`);
+      xml = addDescriptionAttrs(xml, M360_ATTRS);
     }
 
     if (xml && xml.includes("http://ns.google.com/photos/1.0/panorama/")) {
       xml = setGPano(xml, "PoseHeadingDegrees", headingStr);
       xml = setGPano(xml, "InitialViewHeadingDegrees", initialStr);
-      xml = setGPano(xml, "InitialViewPitchDegrees", "0");
+      xml = setGPano(xml, "InitialViewPitchDegrees", pitchStr);
       return xml;
     }
 
@@ -1689,7 +1713,7 @@ const state = {
       GPano:ProjectionType="equirectangular"
       GPano:PoseHeadingDegrees="${headingStr}"
       GPano:InitialViewHeadingDegrees="${initialStr}"
-      GPano:InitialViewPitchDegrees="0"
+      GPano:InitialViewPitchDegrees="${pitchStr}"
       GPano:FullPanoWidthPixels="${photo.width}"
       GPano:FullPanoHeightPixels="${photo.height}"
       GPano:CroppedAreaImageWidthPixels="${photo.width}"
@@ -1836,7 +1860,11 @@ function travelBearingAt(i) {
 function initForwardViews(photos, trustSaved) {
   photos.forEach(p => {
     const travel = travelBearingAt(state.photos.indexOf(p));
-    if (trustSaved(p)) {
+    if (trustSaved(p) && p.savedForward != null && p.fileHeading !== null) {
+      // Saved by Forward360: restore the forward view exactly as it was set
+      p.heading = p.savedForward;
+      p.yawOffset = norm180(p.fileHeading - p.savedForward);
+    } else if (trustSaved(p)) {
       p.heading = travel !== null ? travel : p.fileHeading;
       p.yawOffset = travel !== null ? norm180(p.fileHeading - travel) : 0;
     } else {
@@ -1885,11 +1913,14 @@ function setForwardView() {
   if (!p) return;
   p.yawOffset = norm180((p.yawOffset || 0) - state.cameraYawDeg);
   state.cameraYawDeg = 0;
+  // Also record whether you're looking up or down (a slight tilt counts as level)
+  p.viewPitch = Math.abs(state.cameraPitchDeg) < 5 ? 0 : Math.round(state.cameraPitchDeg);
   setOffsetLabel(p);
   markModified(p);
+  renderFileList();
   updateCameraAndOverlays();
   updateInspector();
-  showAlignToast("✓ Forward view set");
+  showAlignToast(p.viewPitch ? `✓ Forward view set, looking ${Math.abs(p.viewPitch)}° ${p.viewPitch < 0 ? "down" : "up"}` : "✓ Forward view set");
   // With a sequence, Aim all at next pin sets the map direction. A single photo has no next pin, so ask for it.
   if (state.photos.length === 1) showAimPrompt(p);
 }
@@ -2272,6 +2303,11 @@ function updateStreetViewArrows() {
     // Forward view direction. Drag the handle at its end to point the forward view at a feature on the map
     // (for a single photo, this is how you choose its heading; for a sequence, it fixes a direction thrown off by GPS).
     const tip = destinationPoint(photo.lat, photo.lon, photo.heading, 24);
+    // Zoomed out, the direction line shrinks onto the pin and its dot covers it. Hide the line, dot and view cone
+    // until they're big enough to use, so the pin can be dragged a long way (e.g. a photo placed in the wrong country).
+    const lengthPx = map.latLngToContainerPoint(origin).distanceTo(map.latLngToContainerPoint(tip));
+    document.querySelector(".map-pane").classList.toggle("dir-hidden", lengthPx < 30);
+    if (lengthPx < 30) return;
     const line = L.polyline([origin, tip], { color: "#10b981", weight: 4 }).addTo(coneLayer);
     const handle = L.marker(tip, {
       draggable: true, zIndexOffset: 2000,
@@ -2342,7 +2378,7 @@ function updateStreetViewArrows() {
         </div>
         <div class="file-meta">
           <span>${gpsText}</span>
-          <span title="Forward view: the compass direction you set as straight ahead">Forward ${p.heading.toFixed(1)}°</span>
+          <span title="Forward view: the compass direction you set as straight ahead${p.viewPitch ? `, looking ${Math.abs(p.viewPitch)}° ${p.viewPitch < 0 ? "down" : "up"}` : ""}">Forward ${p.heading.toFixed(1)}°${p.viewPitch ? ` ${p.viewPitch < 0 ? "↓" : "↑"}${Math.abs(p.viewPitch)}°` : ""}</span>
         </div>
       `;
       div.onclick = () => selectPhoto(idx);
@@ -2402,7 +2438,7 @@ function updateStreetViewArrows() {
       norm180(prevGlobalLook - photo.heading);
   } else {
     state.cameraYawDeg = 0;
-    state.cameraPitchDeg = 0;
+    state.cameraPitchDeg = photo.viewPitch || 0;
   }
 
   textureLoader.load(photo.url, tex => {
@@ -2446,6 +2482,7 @@ function updateStreetViewArrows() {
       TravelHeading: Number(p.heading.toFixed(2)),
       AlignmentCorrection: p.yawOffset || 0,
       "Heading written to file (GPSImgDirection / PoseHeadingDegrees)": Number(exportHeading(p).toFixed(2)),
+      "Starting view angle (InitialViewPitchDegrees, + up / - down)": Math.round(p.viewPitch || 0),
       DateTimeOriginal: (p.exifExtra && p.exifExtra.dateTimeOriginal) || "⚠ missing",
       GPSImgDirectionRef: "T (True North)"
     }, null, 2);
@@ -2534,7 +2571,10 @@ function updateStreetViewArrows() {
       rawXmp: meta.rawXmp,
       exifExtra: meta.exifExtra,
       fileHeading: meta.headingFound ? meta.heading : null,
-      savedByThisApp: meta.savedByThisApp
+      savedByThisApp: meta.savedByThisApp,
+      viewPitch: meta.viewPitch || 0,
+      // Forward360 writes the forward view as the starting view, so a file it saved keeps its forward view
+      savedForward: meta.savedByThisApp && meta.initialHeading !== null ? meta.initialHeading : null
     };
   }
 
@@ -2770,6 +2810,8 @@ function updateStreetViewArrows() {
     updateTravelArrow();
     updateStreetViewArrows();
   }
+
+  map.on("zoomend", () => updateCameraAndOverlays());
 
   map.on("click", e => {
     const p = state.photos[state.activeIndex];
