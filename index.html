@@ -362,6 +362,7 @@
       transition: opacity 0.25s;
     }
     #alignToast.show { opacity: 1; }
+    #alignToast .toast-note { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; color: #d1fae5; white-space: normal; width: max-content; max-width: min(380px, 80vw); text-align: center; }
 
     /* Street View Navigation Arrows Overlay (chevrons that follow the travel arrow) */
     .sv-arrow-btn {
@@ -852,7 +853,7 @@
     <h2 id="splashTitle"><span class="f360-logo" aria-hidden="true"></span>Forward360</h2>
     <p class="splash-lead">Turn 360° photos and videos into correctly positioned, correctly oriented Google Street View images. Your photos stay on your device until you choose to publish them.</p>
     <div class="splash-steps">
-      <div class="splash-step"><div class="icon">📂</div><div><strong>Upload or extract</strong><span>Upload a single 360° photo or a whole sequence of 360° JPGs, or extract geotagged 360° JPGs from a 360° video and its GPX track at the spacing you choose<span class="hosted-only"> (with the free <a class="gsv-link" href="Forward360-desktop.zip">desktop version</a>)</span>.</span></div></div>
+      <div class="splash-step"><div class="icon">📂</div><div><strong>Upload or extract</strong><span>Upload a single 360° photo or a whole sequence of 360° JPGs, or extract geotagged 360° JPGs from a 360° video and its GPX track at the spacing you choose<span class="hosted-only"> (with the free <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">desktop version</a>)</span>.</span></div></div>
       <div class="splash-step"><div class="icon">🎯</div><div><strong>Position and orient</strong><span>Check each photo's place on the map and set its forward view, for a whole sequence or a single 360° photo.</span></div></div>
       <div class="splash-step"><div class="icon">🌍</div><div><strong>Publish</strong><span>Upload to Google Street View, link the photos into a connected path, and manage what you've published.</span></div></div>
     </div>
@@ -860,7 +861,7 @@
       <label><input type="checkbox" id="splashDontShow" /> Don't show this again</label>
       <span class="vx-buttons"><button id="splashHelpBtn">❔ How to use</button><button class="primary" id="splashCloseBtn">Get started</button></span>
     </div>
-    <p class="app-links">Free and open source (AGPL-3.0) · <a href="https://github.com/views360/forward360" target="_blank" rel="noopener">Source code</a> · <a href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">Privacy</a><span class="hosted-only"> · <a href="Forward360-desktop.zip">Desktop version</a></span></p>
+    <p class="app-links">Free and open source (AGPL-3.0) · <a href="https://github.com/views360/forward360" target="_blank" rel="noopener">Source code</a> · <a href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">Privacy</a><span class="hosted-only"> · <a href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">Desktop version</a></span></p>
   </div>
 </div>
 
@@ -902,7 +903,7 @@
 
     <h3 class="help-h" id="help-extract">1. Extract JPGs from a 360° video</h3>
     <p class="vx-note">Skip this part if you already have 360° JPGs, a sequence or a single photo: load them with <strong>📂 Load 360° JPGs</strong> instead.</p>
-    <p class="vx-note hosted-only">Extraction runs FFmpeg on your computer, so it needs the free desktop version: download <a class="gsv-link" href="Forward360-desktop.zip">Forward360-desktop.zip</a>, unzip it, and open it with the Start Forward360 launcher inside. Everything else works here in the browser.</p>
+    <p class="vx-note hosted-only">Extraction runs FFmpeg on your computer, so it needs the free desktop version, which includes FFmpeg: download it for <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Windows.zip">Windows</a> or <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Mac.zip">Mac</a>, unzip it, and double-click the Start Forward360 launcher inside. Everything else works here in the browser.</p>
     <ol>
       <li>Make sure the app was opened with the launcher, and that FFmpeg is set up: <code>ffmpeg.exe</code> and <code>ffprobe.exe</code> in the app's folder on Windows, or <code>brew install ffmpeg</code> on a Mac.</li>
       <li>Click <strong>🎬 Extract JPGs from video</strong> and choose the GPX track and the 360° video recorded with it.</li>
@@ -940,7 +941,7 @@
       <label><input type="checkbox" id="helpDontShow" /> Don't show this again</label>
       <button class="primary" id="helpCloseBtn">Got it</button>
     </div>
-    <p class="app-links">Free and open source (AGPL-3.0) · <a href="https://github.com/views360/forward360" target="_blank" rel="noopener">Source code</a> · <a href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">Privacy</a><span class="hosted-only"> · <a href="Forward360-desktop.zip">Desktop version</a></span></p>
+    <p class="app-links">Free and open source (AGPL-3.0) · <a href="https://github.com/views360/forward360" target="_blank" rel="noopener">Source code</a> · <a href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">Privacy</a><span class="hosted-only"> · <a href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">Desktop version</a></span></p>
   </div>
 </div>
 
@@ -1359,7 +1360,7 @@ const webGoogle = (() => {
     try {
       await call("POST", up.uploadUrl, { body: jpeg, raw: true, headers: { "Content-Type": "image/jpeg" } });
     } catch (e) {
-      if (e.status === 502) throw err(502, "The browser couldn't send the photo to Google. If this keeps happening, publish with the free desktop version (Forward360-desktop.zip), which uploads through your computer instead.");
+      if (e.status === 502) throw err(502, "The browser couldn't send the photo to Google. If this keeps happening, publish with the free desktop version (from github.com/views360/forward360/releases), which uploads through your computer instead.");
       throw e;
     }
     const body = { uploadReference: { uploadUrl: up.uploadUrl } };
@@ -1920,7 +1921,8 @@ function setForwardView() {
   renderFileList();
   updateCameraAndOverlays();
   updateInspector();
-  showAlignToast(p.viewPitch ? `✓ Forward view set, looking ${Math.abs(p.viewPitch)}° ${p.viewPitch < 0 ? "down" : "up"}` : "✓ Forward view set");
+  showAlignToast(p.viewPitch ? `✓ Forward view set, looking ${Math.abs(p.viewPitch)}° ${p.viewPitch < 0 ? "down" : "up"}` : "✓ Forward view set",
+    p.viewPitch ? "Most 360° viewers will open the photo at this angle, but Google Maps ignores the tilt and opens it level." : "");
   // With a sequence, Aim all at next pin sets the map direction. A single photo has no next pin, so ask for it.
   if (state.photos.length === 1) showAimPrompt(p);
 }
@@ -1930,12 +1932,18 @@ document.getElementById("viewCrosshair").addEventListener("click", setForwardVie
 document.getElementById("aimAllBtn").addEventListener("click", aimAllAtNextPins);
 
 let alignToastTimer = null;
-function showAlignToast(msg) {
+function showAlignToast(msg, note) {
   const el = document.getElementById("alignToast");
   el.textContent = msg;
+  if (note) {
+    const n = document.createElement("span");
+    n.className = "toast-note";
+    n.textContent = note;
+    el.appendChild(n);
+  }
   el.classList.add("show");
   clearTimeout(alignToastTimer);
-  alignToastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  alignToastTimer = setTimeout(() => el.classList.remove("show"), note ? 6000 : 2200);
 }
 
   async function exportUpdatedJpeg(photo) {
@@ -2983,14 +2991,26 @@ function updateStreetViewArrows() {
   const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // ---- Step 1: is the launcher server running, and does it have FFmpeg? ----
+  // Desktop downloads (GitHub Release); the one for this computer first
+  function desktopDownloadLinks() {
+    const rel = "https://github.com/views360/forward360/releases/latest/download/";
+    const mac = /Mac|iPhone|iPad/i.test(navigator.platform || "") || /Macintosh|Mac OS X/i.test(navigator.userAgent || "");
+    const links = [
+      `<a class="gsv-link" href="${rel}Forward360-Windows.zip"><strong>Download for Windows</strong></a>`,
+      `<a class="gsv-link" href="${rel}Forward360-Mac.zip"><strong>Download for Mac</strong></a>`
+    ];
+    return (mac ? links.reverse() : links).join(" &nbsp;·&nbsp; ");
+  }
+
   async function vxOpen() {
     vxModal.classList.add("open");
     vxShow("vxStepCheck");
     if (HOSTED) {
       $("vxCheckMsg").innerHTML = `
         <p>Extracting JPGs from a video uses FFmpeg on your computer, which a website can't run, so it needs the free desktop version of Forward360.</p>
-        <p><a class="gsv-link" href="Forward360-desktop.zip"><strong>Download Forward360-desktop.zip</strong></a>, unzip it, and open it with the <strong>Start Forward360</strong> launcher inside (the <code>.bat</code> file on Windows or the <code>.command</code> file on Mac). Its README explains setting up FFmpeg.</p>
-        <p class="vx-note">Everything else, including loading photos, setting the forward view and publishing, works here in your browser.</p>`;
+        <p>${desktopDownloadLinks()}</p>
+        <p>Unzip it and double-click the <strong>Start Forward360</strong> launcher inside (the <code>.bat</code> file on Windows or the <code>.command</code> file on Mac). FFmpeg is included, so there's nothing else to install apart from Python or Node.js, if you don't have one already.</p>
+        <p class="vx-note">Everything else, including loading photos, setting the forward view and publishing, works here in your browser. Using Linux, or already have FFmpeg? <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">Other downloads</a>.</p>`;
       return;
     }
     $("vxCheckMsg").innerHTML = "<p>Checking for FFmpeg…</p>";
