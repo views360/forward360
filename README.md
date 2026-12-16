@@ -8,16 +8,19 @@ Position, orient and publish 360° photos to Google Street View: a single photo,
 
 - **Load** a single 360° photo or a whole sequence of 360° JPGs (2:1 equirectangular).
 - **Position** each photo on a satellite or street map, and drag pins to fine-tune.
-- **Orient** each photo by setting its forward view, so Street View opens facing the way you were travelling. For a sequence, *Aim all at next pin* sets a starting direction for every photo in one click.
+- **Orient** each photo by setting its forward view, so Street View opens facing the way you were travelling. For a sequence, *Aim all at next pin* sets a starting direction for every photo in one click, and *Use this forward view for all photos* copies one forward view to the rest.
 - **Check** your photos with a 360° viewer, map view cone, Street View-style arrows and a metadata inspector.
 - **Save** updated JPGs with correct GPS, heading and 360° (GPano) tags, one at a time or as a zip.
 - **Publish** straight to Google Street View, linking photos into a connected path and joining them to photos you published before. Then check, re-link or delete them in **My Street View photos**.
+- **Check before publishing** for photos with no position, duplicates, big gaps and strays, with a button to go to each one.
+- **Undo** any move or forward-view change (Ctrl+Z), and **save your work** as you go or as a project file to carry on later.
+- **Search for a place** on the map to move a misplaced photo straight there.
 
 Your photos stay on your device until you choose to publish them. Publishing goes straight from your browser to Google, with no server in between. See the [privacy policy](https://views360.github.io/forward360/privacy.html).
 
 ## Desktop version: extract photos from a 360° video
 
-Extracting geotagged photos from a 360° video and its GPX track uses FFmpeg on your computer, so it needs the desktop version. FFmpeg is included:
+Extracting geotagged photos from a 360° video and its GPX track uses FFmpeg on your computer, so it needs the desktop version. It can pick the sharpest frame near each spot and leave out dark ones. FFmpeg is included:
 
 | Your computer | Download |
 |---|---|

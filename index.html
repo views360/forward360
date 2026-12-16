@@ -238,6 +238,20 @@
 
     .sidebar-actions { display: flex; align-items: center; gap: 6px; }
     .add-btn { padding: 3px 8px; font-size: 11.5px; }
+    .pub-check { margin: 0 0 12px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
+    .pub-check h4 { margin: 0 0 6px; font-size: 13px; }
+    .pub-check.ok { border-color: rgba(34,197,94,.5); color: #bbf7d0; }
+    .pub-check.issues { border-color: rgba(245,158,11,.6); }
+    .pub-check-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid var(--border); }
+    .pub-check-row:first-of-type { border-top: none; }
+    .pub-check-row button { padding: 2px 8px; font-size: 11.5px; flex: none; }
+    .pub-check-more { color: var(--muted); padding-top: 4px; }
+    .project-bar { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--border); flex-shrink: 0; }
+    .project-bar > * { flex: 1 1 0; justify-content: center; font-size: 12px; padding: 6px 8px; }
+    .restore-banner { display: none; margin: 8px; padding: 9px 10px; border: 1px solid #3b82f6; border-radius: 8px; background: rgba(59,130,246,.12); font-size: 12.5px; line-height: 1.45; flex-shrink: 0; }
+    .restore-banner.show { display: block; }
+    .restore-actions { display: flex; gap: 6px; margin-top: 8px; }
+    .restore-actions button { padding: 4px 10px; font-size: 12px; }
 
     .remove-btn {
       background: transparent;
@@ -446,6 +460,15 @@
     #aimPrompt .aim-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
     #aimPrompt button { padding: 4px 12px; }
     .map-pane.aiming .leaflet-container { cursor: crosshair; }
+    .map-search { background: var(--panel); border: 1px solid var(--border) !important; border-radius: 8px !important; padding: 4px; width: 230px; color: var(--text); }
+    .map-search form { display: flex; gap: 4px; margin: 0; }
+    .map-search input { flex: 1; min-width: 0; background: var(--panel-alt); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 5px 8px; font-size: 12.5px; }
+    .map-search button { padding: 3px 8px; font-size: 13px; }
+    .map-search-results { max-height: 230px; overflow-y: auto; }
+    .map-search-results:empty { display: none; }
+    .map-search-results .msr-item { display: block; width: 100%; text-align: left; justify-content: flex-start; white-space: normal; margin-top: 4px; font-size: 12px; line-height: 1.35; padding: 5px 7px; }
+    .map-search-results .msr-note { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .map-search-results .msr-move { margin-top: 6px; width: 100%; justify-content: center; font-size: 12px; }
     .dir-hidden-note { display: none; color: #fcd34d; }
     .map-pane.dir-hidden .dir-hidden-note { display: inline; }
     .map-legend {
@@ -750,11 +773,12 @@
     <button id="extractVideoBtn" title="Extract geotagged 360° JPGs from a video and its GPX track">🎬 Extract JPGs from video</button>
     <label class="file-btn primary" title="Open one 360° photo or a whole sequence (2:1 equirectangular JPGs)">
       📂 Load 360° JPGs
-      <input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg" multiple />
+      <input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg,.json,application/json" multiple />
     </label>
 
     <button id="prevPhotoBtn" disabled title="Previous photo in sequence">◀ Prev</button>
     <button id="nextPhotoBtn" disabled title="Next photo in sequence">Next ▶</button>
+    <button id="undoBtn" disabled title="Nothing to undo">↶ Undo</button>
 
     <button id="toggleArrowsBtn" class="toggle-active" disabled title="Toggle simulated Street View forward/back arrows inside the 360° view">
       🧭 Street View Arrows: ON
@@ -782,7 +806,18 @@
         </label>
       </div>
     </div>
+    <div class="restore-banner" id="restoreBanner" role="status">
+      <span id="restoreText"></span>
+      <div class="restore-actions"><button class="primary" id="restoreYes">Restore</button><button id="restoreNo">No thanks</button></div>
+    </div>
     <div class="file-list" id="fileList"></div>
+    <div class="project-bar">
+      <button id="saveProjectBtn" disabled title="Save the positions, forward views and tilts of these photos in a small project file, to carry on later or on another computer">💾 Save project</button>
+      <label class="file-btn" title="Open a project file saved by Forward360. Load the same photos before or after opening it.">
+        📂 Open project
+        <input type="file" id="projectInput" accept=".json,application/json" />
+      </label>
+    </div>
   </aside>
 
   <!-- Center 360° Viewer -->
@@ -813,6 +848,7 @@
       <div class="heading-input-group">
         <button id="aimAllBtn" disabled title="Point every photo's forward view towards the next pin on the map">🧭 Aim all at next pin</button>
         <button id="setForwardBtn" disabled class="primary" title="Make the spot under the crosshair the forward view (or click the crosshair)">🎯 Set forward view as image centre</button>
+        <button id="applyForwardAllBtn" disabled title="Give every photo the same forward view as this one (the same spot in the picture, and the same tilt). Useful when the camera was fixed in place on a video walk. Each photo keeps its own direction on the map.">🔁 Use this forward view for all photos</button>
       </div>
     </div>
   </section>
@@ -907,7 +943,7 @@
     <ol>
       <li>Open the desktop version with its launcher (<strong>Start Forward360</strong>). It needs <a class="gsv-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> or <a class="gsv-link" href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> installed, because it runs a small helper on your computer, a local web server, for the video and Google sign-in; if neither is installed, the launcher explains what to do. FFmpeg is included in the Windows and Mac downloads.</li>
       <li>Click <strong>🎬 Extract JPGs from video</strong> and choose the GPX track and the 360° video recorded with it.</li>
-      <li>Check the summary, then choose the image interval (1–10 metres) and whether to save the images in one folder or in batches of 25.</li>
+      <li>Check the summary, then choose the image interval (1–10 metres) and whether to save the images in one folder or in batches of 25. Leave <strong>Pick the sharpest frame near each spot</strong> selected: it swaps blurry frames for a sharper one a moment before or after, and leaves out frames that are nearly black.</li>
       <li>Compare the sharpening options on the preview, pick one, and click <strong>Start extraction</strong>. The JPGs are saved in a <strong>“&lt;video name&gt;_GSV_360”</strong> folder next to the app and open in the app when finished.</li>
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
@@ -916,14 +952,18 @@
     <ol>
       <li>For a sequence, click <strong>🧭 Aim all at next pin</strong> to set an initial forward view for all images, pointing each one towards the next pin on the map. (For a single photo, see the section below instead.)</li>
       <li>Next, check each image in turn. If the white <strong>Forward View</strong> arrow isn't on the road ahead, drag the view until the road ahead is under the crosshair in the middle, then click the crosshair or the <strong>🎯 Set forward view as image centre</strong> button.</li>
+      <li>If the camera was fixed in the same position all the way (on a helmet or pole, say), set the forward view on one photo and click <strong>🔁 Use this forward view for all photos</strong>. Each photo keeps its own direction on the map. Then check a few.</li>
+      <li>Made a mistake? Click <strong>↶ Undo</strong> or press Ctrl+Z (Cmd+Z on a Mac) to undo moves and forward-view changes, one step at a time.</li>
       <li>When the forward view is correct for all images, download all modified images using the <strong>📦 Download All Modified (.zip)</strong> button.</li>
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
 
+    <p class="vx-note"><strong>Saving your work:</strong> your changes are kept in this browser as you go, and when you load the same photos again Forward360 offers to restore them. To keep a copy, or carry on another computer, click <strong>💾 Save project</strong> under the photo list; later, load the photos and click <strong>📂 Open project</strong>.</p>
+
     <h3 class="help-h" id="help-single">A single 360° photo</h3>
     <ol>
       <li>Load it with <strong>📂 Load 360° JPGs</strong>. It must be a 2:1 equirectangular 360° image.</li>
-      <li><strong>Position:</strong> if it has no GPS position, click the map where it was taken. To move it, drag its pin on the map. Switch the map to <strong>Satellite</strong> (top right) to place it precisely.</li>
+      <li><strong>Position:</strong> if it has no GPS position, click the map where it was taken. To move it, drag its pin on the map. If it's far away, type the place into <strong>Search for a place</strong> on the map, pick it, and click <strong>Move the current photo here</strong>. Switch the map to <strong>Satellite</strong> (top right) to place it precisely.</li>
       <li><strong>Orient:</strong> this takes two parts, because the photo and the map each need to know which way is forward. First, drag the photo so a recognisable feature (a building, a gate, the path ahead) is under the crosshair, and click the crosshair: that sets the forward view <em>in the photo</em>. A note then appears over the map: drag the green dot (or simply click that same feature on the map) so the blue camera-view cone is consistent with the image's forward view. That sets the forward direction <em>on the map</em>.</li>
       <li><strong>Looking up or down:</strong> the forward view can start tilted, for example looking down from a tower. Tilt the view to the angle you want before clicking the crosshair (tilts under 5° count as level). Forward360 and other 360° viewers that read this setting open the photo at that angle. Google Maps may still open it level.</li>
       <li>Check the result by turning the view: the blue cone on the map shows where you're looking. Then publish it as below. You can join it to a nearby photo you published before.</li>
@@ -933,6 +973,7 @@
     <h3 class="help-h" id="help-publish">3. Publish to Google Street View</h3>
     <ol>
       <li>Click <strong>🌍 Publish to Street View</strong><span class="desktop-only">. The first time, follow the steps shown to connect your own free Google Cloud project, then sign in with Google.</span><span class="hosted-only"> and sign in with the Google account you want the photos published under. Google asks you to allow Forward360 to publish and manage your Street View photos.</span></li>
+      <li>Look at <strong>Check before publishing</strong>: it points out photos with no position, photos on top of each other, big gaps and photos far from the rest, with a button to go to each one.</li>
       <li>Choose whether to connect the photos in a chain, and optionally join the start or end to a photo you published before. Then click <strong>Publish</strong>. Your forward-view changes are included, even if you haven't downloaded them. Leave <strong>Re-save each photo so its centre is the forward view</strong> selected: Google Maps opens each photo facing the centre of the image, so this is what makes it open facing your forward view.</li>
       <li>Google reviews each photo before it goes live, and links can take up to 4 days to appear. Check progress, headings and links, or delete uploads, with <strong>📋 My Street View photos</strong> in the toolbar. Deleting also takes time: deleted photos can show in Google Maps as empty black images until Google catches up. After deleting photos from a sequence, click <strong>Re-send headings &amp; links</strong> for that sequence to link the photos that are now next to each other.</li>
     </ol>
@@ -1028,6 +1069,11 @@
         </div>
         <label for="vxOffset" title="Use this if the video and the GPX track didn't start at the same moment">Video starts</label>
         <div class="vx-inline"><input type="number" id="vxOffset" value="0" step="0.5" style="width:90px;" /> seconds after the GPX track starts <span class="vx-note">(0 = same moment)</span></div>
+        <span></span>
+        <div>
+          <label class="vx-inline" style="cursor:pointer;"><input type="checkbox" id="vxBestFrame" checked /> Pick the sharpest frame near each spot, and skip very dark frames</label>
+          <div class="vx-note" style="margin:3px 0 0 24px;">Compares the planned frame with one just before and one just after (never more than a quarter of a second away) and keeps the sharpest, with its GPS position worked out for that exact moment. Nearly black frames are left out. Takes up to three times as long.</div>
+        </div>
         <span></span>
         <label class="vx-inline" style="cursor:pointer;"><input type="checkbox" id="vxLoadIntoApp" checked /> Open the frames in the app when finished</label>
       </div>
@@ -1129,6 +1175,7 @@
         <div id="gsvPublishSetup">
           <dl class="vx-summary" id="gsvPubSummary"></dl>
           <div class="vx-warn" id="gsvPubWarnings"></div>
+          <div class="pub-check" id="gsvChecks"></div>
           <div class="vx-form">
             <span></span>
             <label class="vx-inline" style="cursor:pointer;"><input type="checkbox" id="gsvChain" checked /> Connect the photos in a chain (each to the one before and after)</label>
@@ -1875,7 +1922,165 @@ function initForwardViews(photos, trustSaved) {
   });
 }
 
+// ================= Undo =================
+// A snapshot of every photo's position and forward view before each change (up to 100 steps).
+const undoStack = [];
+function pushUndo(label) {
+  if (!state.photos.length) return;
+  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified })) });
+  if (undoStack.length > 100) undoStack.shift();
+  updateUndoBtn();
+}
+function updateUndoBtn() {
+  const b = document.getElementById("undoBtn");
+  if (!b) return;
+  b.disabled = !undoStack.length;
+  b.title = undoStack.length ? `Undo: ${undoStack[undoStack.length - 1].label} (Ctrl+Z)` : "Nothing to undo";
+}
+function clearUndo() { undoStack.length = 0; updateUndoBtn(); }
+function refreshAfterBulkChange() {
+  const p = state.photos[state.activeIndex];
+  if (p) setOffsetLabel(p);
+  renderFileList();
+  rebuildMapPins();
+  updateCameraAndOverlays();
+  updateInspector();
+  document.getElementById("downloadAllBtn").disabled = !state.photos.some(q => q.modified);
+  scheduleAutosave();
+}
+function undoLast() {
+  const u = undoStack.pop();
+  if (!u) return;
+  u.items.forEach(it => {
+    if (!state.photos.includes(it.p)) return;
+    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified });
+  });
+  refreshAfterBulkChange();
+  updateUndoBtn();
+  showAlignToast(`↶ Undone: ${u.label}`);
+}
+
+// ================= Use one forward view for all photos =================
+function applyForwardToAll() {
+  const src = state.photos[state.activeIndex];
+  if (!src || state.photos.length < 2) return;
+  pushUndo("use this forward view for all photos");
+  let n = 0;
+  state.photos.forEach(p => {
+    if (p === src) return;
+    p.yawOffset = src.yawOffset || 0;
+    p.viewPitch = src.viewPitch || 0;
+    p.modified = true;
+    n++;
+  });
+  src.modified = true;
+  refreshAfterBulkChange();
+  showAlignToast(`✓ Forward view copied to ${n} other photo${n === 1 ? "" : "s"}`,
+    "Each keeps its own direction on the map. Check a few, and press Ctrl+Z to undo.");
+}
+
+// ================= Save and resume =================
+// Changes are saved in this browser as you work (by file name and size), and can be saved as a project file.
+const AUTOSAVE_KEY = "forward360.autosave";
+const photoKey = p => `${p.name}|${p.file && p.file.size ? p.file.size : ""}`;
+const round6 = v => (v === null || v === undefined || !isFinite(v)) ? null : Math.round(v * 1e6) / 1e6;
+function photoRecord(p) {
+  return { name: p.name, size: p.file && p.file.size ? p.file.size : null, lat: round6(p.lat), lon: round6(p.lon),
+           heading: round6(p.heading), yawOffset: round6(p.yawOffset || 0), viewPitch: Math.round(p.viewPitch || 0) };
+}
+function readAutosave() {
+  try { const d = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || "null"); return d && d.entries ? d : { entries: {} }; }
+  catch (_) { return { entries: {} }; }
+}
+let autosaveTimer = null;
+function scheduleAutosave() {
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(() => {
+    const changed = state.photos.filter(p => p.modified);
+    if (!changed.length) return;
+    const store = readAutosave(), now = Date.now();
+    changed.forEach(p => { store.entries[photoKey(p)] = { ...photoRecord(p), t: now }; });
+    // Keep the most recent 5000 photos
+    const keys = Object.keys(store.entries);
+    if (keys.length > 5000) keys.sort((a, b) => store.entries[a].t - store.entries[b].t).slice(0, keys.length - 5000).forEach(k => delete store.entries[k]);
+    try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(store)); } catch (_) {}
+  }, 700);
+}
+const recordDiffers = (p, e) =>
+  Math.abs((p.lat ?? 999) - (e.lat ?? 999)) > 1e-6 || Math.abs((p.lon ?? 999) - (e.lon ?? 999)) > 1e-6 ||
+  Math.abs(norm180((p.heading || 0) - (e.heading || 0))) > 0.05 || Math.abs(norm180((p.yawOffset || 0) - (e.yawOffset || 0))) > 0.05 ||
+  Math.round(p.viewPitch || 0) !== Math.round(e.viewPitch || 0);
+function applyRecord(p, e) {
+  if (e.lat !== null && e.lon !== null && e.lat !== undefined) { p.lat = e.lat; p.lon = e.lon; }
+  if (e.heading !== null && e.heading !== undefined) p.heading = norm360(e.heading);
+  p.yawOffset = e.yawOffset || 0;
+  p.viewPitch = e.viewPitch || 0;
+  p.modified = true;
+}
+let restoreOffer = null;
+function hideRestoreBanner() { restoreOffer = null; document.getElementById("restoreBanner").classList.remove("show"); }
+// After photos are loaded: a project waiting for them is applied; otherwise offer earlier work saved in this browser
+function restoreForLoaded(photos) {
+  hideRestoreBanner();
+  if (state.pendingProject) {
+    const n = applyProject(state.pendingProject, photos, false);
+    if (n) showAlignToast(`✓ Restored ${n} photo${n === 1 ? "" : "s"} from the project`);
+    return;
+  }
+  const store = readAutosave();
+  const matches = photos.map(p => [p, store.entries[photoKey(p)]]).filter(([p, e]) => e && recordDiffers(p, e));
+  if (!matches.length) return;
+  const last = new Date(Math.max(...matches.map(([, e]) => e.t || 0)));
+  restoreOffer = matches;
+  document.getElementById("restoreText").textContent =
+    `You worked on ${matches.length === photos.length && matches.length > 1 ? "these photos" : `${matches.length} of these photos`} before (last change ${last.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}). Restore their positions and forward views?`;
+  document.getElementById("restoreBanner").classList.add("show");
+}
+function applyProject(data, photos, withUndo = true) {
+  const byKey = new Map(), byName = new Map();
+  data.photos.forEach(e => { byKey.set(`${e.name}|${e.size || ""}`, e); if (!byName.has(e.name)) byName.set(e.name, e); });
+  const pairs = photos.map(p => [p, byKey.get(photoKey(p)) || byName.get(p.name)]).filter(([, e]) => e);
+  if (!pairs.length) return 0;
+  if (withUndo) pushUndo("open project");
+  pairs.forEach(([p, e]) => applyRecord(p, e));
+  refreshAfterBulkChange();
+  return pairs.length;
+}
+function saveProject() {
+  if (!state.photos.length) return;
+  const data = { app: "Forward360", type: "project", version: 1, saved: new Date().toISOString(), photos: state.photos.map(photoRecord) };
+  const blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  const base = state.photos[0].name.replace(/\.[^.]+$/, "").replace(/[^\w .-]+/g, "_");
+  a.download = `Forward360 project ${base}.json`;
+  a.href = URL.createObjectURL(blob);
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  showAlignToast("✓ Project saved", "To carry on later, load the same photos and click 📂 Open project (or select the project file along with the photos).");
+}
+function parseProject(text) {
+  const data = JSON.parse(text);
+  if (!data || data.app !== "Forward360" || !Array.isArray(data.photos)) throw new Error("not a project");
+  return data;
+}
+async function openProjectFile(file) {
+  let data;
+  try { data = parseProject(await file.text()); }
+  catch (_) { alert(`"${file.name}" isn't a Forward360 project file.`); return; }
+  state.pendingProject = data;
+  hideRestoreBanner();
+  if (!state.photos.length) {
+    alert(`Project opened (${data.photos.length} photo${data.photos.length === 1 ? "" : "s"}).\n\nNow load the same photos with 📂 Load 360° JPGs: their positions, forward views and tilts will be restored automatically.`);
+    return;
+  }
+  const n = applyProject(data, state.photos);
+  const missing = data.photos.length - n;
+  alert(`Restored ${n} of the ${data.photos.length} photo${data.photos.length === 1 ? "" : "s"} in the project.` +
+    (missing ? `\n\n${missing} photo${missing === 1 ? " isn't" : "s aren't"} loaded. Load ${missing === 1 ? "it" : "them"} with ➕ Add and ${missing === 1 ? "it" : "they"}'ll be restored too.` : ""));
+}
+
 function aimAllAtNextPins() {
+  pushUndo("aim all at next pin");
   let count = 0;
   for (let i = 0; i < state.photos.length; i++) {
     const p = state.photos[i];
@@ -1912,6 +2117,7 @@ function syncHeadingInput() {
 function setForwardView() {
   const p = state.photos[state.activeIndex];
   if (!p) return;
+  pushUndo("set forward view");
   p.yawOffset = norm180((p.yawOffset || 0) - state.cameraYawDeg);
   state.cameraYawDeg = 0;
   // Also record whether you're looking up or down (a slight tilt counts as level)
@@ -1930,6 +2136,32 @@ document.getElementById("setForwardBtn").addEventListener("click", setForwardVie
 document.getElementById("viewCrosshair").addEventListener("click", setForwardView);
 
 document.getElementById("aimAllBtn").addEventListener("click", aimAllAtNextPins);
+document.getElementById("undoBtn").addEventListener("click", undoLast);
+document.getElementById("applyForwardAllBtn").addEventListener("click", applyForwardToAll);
+document.getElementById("saveProjectBtn").addEventListener("click", saveProject);
+document.getElementById("projectInput").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (f) await openProjectFile(f);
+});
+document.getElementById("restoreYes").addEventListener("click", () => {
+  const offer = restoreOffer;
+  hideRestoreBanner();
+  if (!offer) return;
+  pushUndo("restore earlier work");
+  offer.forEach(([p, e]) => applyRecord(p, e));
+  refreshAfterBulkChange();
+  showAlignToast(`✓ Restored ${offer.length} photo${offer.length === 1 ? "" : "s"}`);
+});
+document.getElementById("restoreNo").addEventListener("click", hideRestoreBanner);
+// Ctrl+Z / Cmd+Z: undo, except while typing or with a window open
+document.addEventListener("keydown", e => {
+  if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== "z") return;
+  const t = e.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if (document.querySelector(".modal-backdrop.open")) return;
+  e.preventDefault();
+  undoLast();
+});
 
 let alignToastTimer = null;
 function showAlignToast(msg, note) {
@@ -2285,6 +2517,7 @@ function updateStreetViewArrows() {
 
       marker.on("click", () => selectPhoto(idx));
       if (isActive) {
+        marker.on("dragstart", () => pushUndo("move photo"));
         marker.on("dragend", e => {
           const ll = e.target.getLatLng();
           p.lat = ll.lat;
@@ -2326,6 +2559,7 @@ function updateStreetViewArrows() {
         iconSize: [16, 16], iconAnchor: [8, 8]
       })
     }).addTo(coneLayer);
+    handle.on("dragstart", () => pushUndo("turn forward direction"));
     handle.on("drag", e => {
       const ll = e.target.getLatLng();
       if (haversine(photo.lat, photo.lon, ll.lat, ll.lng) < 0.5) return;
@@ -2359,6 +2593,7 @@ function updateStreetViewArrows() {
     if (photo) photo.modified = true;
     renderFileList();
     document.getElementById("downloadAllBtn").disabled = !state.photos.some(p => p.modified);
+    scheduleAutosave();
   }
 
   function renderFileList() {
@@ -2426,7 +2661,8 @@ function updateStreetViewArrows() {
   "toggleInspectorBtn",
   "downloadOneBtn",
   "aimAllBtn",
-  "setForwardBtn"
+  "setForwardBtn",
+  "saveProjectBtn"
 ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = false;
@@ -2437,6 +2673,7 @@ function updateStreetViewArrows() {
 
   document.getElementById("nextPhotoBtn").disabled =
     index === state.photos.length - 1;
+  document.getElementById("applyForwardAllBtn").disabled = state.photos.length < 2;
 
   setOffsetLabel(photo);
   syncHeadingInput();
@@ -2679,9 +2916,22 @@ function updateStreetViewArrows() {
 
   // Replace the whole sequence
   document.getElementById("fileInput").addEventListener("change", async e => {
-    const files = Array.from(e.target.files).sort(sortByName);
+    const picked = Array.from(e.target.files);
     e.target.value = ""; // allow re-loading the same files
-    if (!files.length) return;
+    // A project file chosen along with the photos is applied to them once they're loaded
+    const projectFiles = picked.filter(f => /\.json$/i.test(f.name));
+    if (projectFiles.length) {
+      try { state.pendingProject = parseProject(await projectFiles[0].text()); }
+      catch (_) { alert(`"${projectFiles[0].name}" isn't a Forward360 project file, so it was ignored.`); }
+    }
+    const files = picked.filter(f => !/\.json$/i.test(f.name)).sort(sortByName);
+    if (!files.length) {
+      if (projectFiles.length && state.pendingProject) {
+        if (state.photos.length) { const n = applyProject(state.pendingProject, state.photos); alert(`Restored ${n} of the ${state.pendingProject.photos.length} photos in the project.`); }
+        else alert("Project opened. Now load the same photos with 📂 Load 360° JPGs: their positions, forward views and tilts will be restored automatically.");
+      }
+      return;
+    }
 
     if (state.photos.some(p => p.modified) &&
         !confirm("Loading a new set will discard unsaved changes to the current photos. Continue?")) return;
@@ -2696,7 +2946,9 @@ function updateStreetViewArrows() {
     state.photos.forEach(p => URL.revokeObjectURL(p.url));
     state.photos = keep;
     state.activeIndex = -1;
+    clearUndo();
     await setUpLoadedPhotos(state.photos.slice());
+    restoreForLoaded(state.photos);
 
     const firstWithGps = state.photos.find(p => p.lat !== null && p.lon !== null);
     if (firstWithGps) map.setView([firstWithGps.lat, firstWithGps.lon], 18);
@@ -2725,6 +2977,7 @@ function updateStreetViewArrows() {
     state.photos.push(...added);
     state.photos.sort(sortByName);
     await setUpLoadedPhotos(added);
+    restoreForLoaded(added);
 
     if (skipped) alert(`${skipped} file${skipped === 1 ? " was" : "s were"} skipped because a photo with the same name is already loaded.`);
     if (!toAdd.length) return;
@@ -2807,8 +3060,10 @@ function updateStreetViewArrows() {
     document.getElementById("viewCrosshair").style.display = "none";
     [
       "prevPhotoBtn", "nextPhotoBtn", "toggleArrowsBtn", "toggleInspectorBtn",
-      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "setForwardBtn"
+      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn"
     ].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
+    clearUndo();
+    hideRestoreBanner();
     setOffsetLabel(null);
     document.getElementById("exifInspectorText").textContent = "No file selected.";
     document.getElementById("xmpInspectorText").textContent = "No file selected.";
@@ -2821,9 +3076,78 @@ function updateStreetViewArrows() {
 
   map.on("zoomend", () => updateCameraAndOverlays());
 
+  // ---- Search for a place (OpenStreetMap Nominatim; runs only when you press Enter or the search button) ----
+  const SearchControl = L.Control.extend({
+    options: { position: "topleft" },
+    onAdd() {
+      const div = L.DomUtil.create("div", "map-search leaflet-bar");
+      div.innerHTML = `<form id="mapSearchForm" role="search">
+          <input id="mapSearchInput" type="search" placeholder="Search for a place" aria-label="Search for a place on the map" autocomplete="off" />
+          <button type="submit" title="Search" aria-label="Search">🔍</button>
+        </form>
+        <div class="map-search-results" id="mapSearchResults" aria-live="polite"></div>`;
+      L.DomEvent.disableClickPropagation(div);
+      L.DomEvent.disableScrollPropagation(div);
+      return div;
+    }
+  });
+  map.addControl(new SearchControl());
+  let lastSearchPlace = null;
+  const searchResults = document.getElementById("mapSearchResults");
+  function showMoveHere(place) {
+    lastSearchPlace = place;
+    const p = state.photos[state.activeIndex];
+    searchResults.innerHTML = `<div class="msr-note">${escapeHtml(place.label)}</div>` +
+      (p ? `<button class="msr-move primary" id="msrMove">📍 Move the current photo here</button>` : "") +
+      `<div class="msr-note">Search © OpenStreetMap contributors</div>`;
+  }
+  document.getElementById("mapSearchForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const q = document.getElementById("mapSearchInput").value.trim();
+    if (!q) return;
+    searchResults.innerHTML = `<div class="msr-note">Searching…</div>`;
+    try {
+      const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=" + encodeURIComponent(q) +
+        "&accept-language=" + encodeURIComponent(navigator.language || "en");
+      const res = await fetch(url, { headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(String(res.status));
+      const found = await res.json();
+      if (!found.length) { searchResults.innerHTML = `<div class="msr-note">No places found. Try adding a town or country.</div>`; return; }
+      searchResults.innerHTML = found.map((r, k) => `<button class="msr-item" data-k="${k}">${escapeHtml(r.display_name)}</button>`).join("") +
+        `<div class="msr-note">Search © OpenStreetMap contributors</div>`;
+      searchResults.querySelectorAll(".msr-item").forEach(btn => btn.addEventListener("click", () => {
+        const r = found[Number(btn.dataset.k)];
+        const lat = Number(r.lat), lon = Number(r.lon);
+        if (r.boundingbox && r.boundingbox.length === 4) {
+          const [s, n, w, ea] = r.boundingbox.map(Number);
+          map.fitBounds([[s, w], [n, ea]], { maxZoom: 18 });
+        } else map.setView([lat, lon], 17);
+        showMoveHere({ lat, lon, label: r.display_name });
+      }));
+    } catch (_) {
+      searchResults.innerHTML = `<div class="msr-note">Couldn't search just now. Check your internet connection and try again.</div>`;
+    }
+  });
+  searchResults.addEventListener("click", e => {
+    if (!e.target.closest("#msrMove") || !lastSearchPlace) return;
+    const p = state.photos[state.activeIndex];
+    if (!p) return;
+    pushUndo("move photo to the place you searched for");
+    p.lat = lastSearchPlace.lat;
+    p.lon = lastSearchPlace.lon;
+    p.modified = true;
+    refreshAfterBulkChange();
+    map.setView([p.lat, p.lon], 18);
+    searchResults.innerHTML = `<div class="msr-note">✓ Moved ${escapeHtml(p.name)} here. Drag its pin to fine-tune, or press Ctrl+Z to undo.</div>`;
+  });
+  document.getElementById("mapSearchInput").addEventListener("keydown", e => {
+    if (e.key === "Escape") { e.target.value = ""; searchResults.innerHTML = ""; e.target.blur(); }
+  });
+
   map.on("click", e => {
     const p = state.photos[state.activeIndex];
     if (p && p.lat === null) {
+      pushUndo("place photo");
       p.lat = e.latlng.lat;
       p.lon = e.latlng.lng;
       markModified(p);
@@ -2836,6 +3160,7 @@ function updateStreetViewArrows() {
     // While the note is showing, a click on the map points the forward view at that spot
     if (p && aimState.photo === p && p.lat !== null) {
       if (haversine(p.lat, p.lon, e.latlng.lat, e.latlng.lng) < 0.5) return;
+      pushUndo("point forward direction");
       p.heading = computeBearing(p.lat, p.lon, e.latlng.lat, e.latlng.lng);
       markModified(p);
       updateCameraAndOverlays();
@@ -3255,6 +3580,7 @@ function updateStreetViewArrows() {
     const interval = parseFloat($("vxInterval").value);
     const offset = parseFloat($("vxOffset").value) || 0;
     vx.plan = vxPlan(interval, offset);
+    vx.plan.offset = offset;
     const n = vx.plan.samples.length;
     let text = `≈ ${n} image${n === 1 ? "" : "s"}, one every ${interval} m.`;
     if (vx.plan.dupes) {
@@ -3340,8 +3666,51 @@ function updateStreetViewArrows() {
     return { folder, targets };
   }
 
+  // ---- Sharpest nearby frame: measure sharpness (variance of the Laplacian) and brightness of a frame ----
+  // Measured on a reduced copy, on the middle band of the panorama (away from the sky and the camera mount).
+  const measureCanvas = document.createElement("canvas");
+  async function vxMeasureFrame(bytes) {
+    const W = 1024, H = 512;
+    const blob = new Blob([bytes], { type: "image/jpeg" });
+    let bmp;
+    try { bmp = await createImageBitmap(blob, { resizeWidth: W, resizeHeight: H, resizeQuality: "medium" }); }
+    catch (_) { bmp = await createImageBitmap(blob); }
+    measureCanvas.width = W; measureCanvas.height = H;
+    const ctx = measureCanvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(bmp, 0, 0, W, H);
+    if (bmp.close) bmp.close();
+    const band = ctx.getImageData(0, H / 4, W, H / 2).data, BH = H / 2;
+    const g = new Float32Array(W * BH);
+    let sum = 0;
+    for (let i = 0, j = 0; i < band.length; i += 4, j++) { const v = 0.299 * band[i] + 0.587 * band[i + 1] + 0.114 * band[i + 2]; g[j] = v; sum += v; }
+    let s1 = 0, s2 = 0, n = 0;
+    for (let y = 1; y < BH - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const k = y * W + x, L = 4 * g[k] - g[k - 1] - g[k + 1] - g[k - W] - g[k + W];
+      s1 += L; s2 += L * L; n++;
+    }
+    const mean = s1 / n;
+    return { sharp: s2 / n - mean * mean, bright: sum / (W * BH) };
+  }
+  // The frames to compare for sample i: the planned one, and one either side, staying well clear of the neighbouring samples
+  function vxCandidates(i) {
+    const s = vx.plan.samples[i], { fps, frames } = vx.video;
+    if (!(fps > 0) || s.frameNo === null) return [{ frameNo: s.frameNo, seekT: s.seekT, centre: true }];
+    const prev = vx.plan.samples[i - 1], next = vx.plan.samples[i + 1];
+    const gap = Math.min(prev ? s.frameNo - prev.frameNo : Infinity, next ? next.frameNo - s.frameNo : Infinity);
+    const m = Math.min(Math.round(0.25 * fps), Math.floor((gap - 1) / 2));
+    const list = [{ frameNo: s.frameNo, seekT: s.seekT, centre: true }];
+    if (m >= 1) for (const f of [s.frameNo - m, s.frameNo + m]) {
+      if (f < 0 || (frames && f > frames - 1)) continue;
+      list.push({ frameNo: f, seekT: Math.max(0, f / fps - 0.25 / fps), centre: false });
+    }
+    return list;
+  }
+  const VX_DARK = 18; // average brightness (0-255) below which a frame counts as too dark to use
+
   $("vxStartBtn").addEventListener("click", async () => {
     const samples = vx.plan.samples, n = samples.length;
+    const bestFrame = $("vxBestFrame").checked;
+    let sharperPicked = 0, darkSkipped = 0, saved = 0;
     const mode = $("vxOutMode").value, overlap = parseInt($("vxOverlap").value, 10);
     const sharpen = vxSharpenChoice();
     const loadIntoApp = $("vxLoadIntoApp").checked;
@@ -3363,15 +3732,43 @@ function updateStreetViewArrows() {
       const worker = async () => {
         while (!vx.cancel && !failure && next < n) {
           const i = next++;
-          const s = samples[i];
+          let s = samples[i];
           try {
-            const res = await vxApi(`/api/frame?id=${vx.video.id}&t=${s.seekT.toFixed(3)}&sharpen=${sharpen}`);
-            const meta = vxFrameMeta(i, s);
-            const tagged = buildTaggedJpeg(new Uint8Array(await res.arrayBuffer()), meta);
-            for (const p of targets[i]) {
-              await vxApi(`/api/save?path=${encodeURIComponent(p)}`, { method: "PUT", body: tagged });
+            let bytes, skip = false;
+            if (bestFrame) {
+              // Read each candidate frame, keep the sharpest (the planned one wins near-ties), skip if all too dark
+              let best = null;
+              for (const c of vxCandidates(i)) {
+                if (vx.cancel) break;
+                const res = await vxApi(`/api/frame?id=${vx.video.id}&t=${c.seekT.toFixed(3)}&sharpen=${sharpen}`);
+                const b = new Uint8Array(await res.arrayBuffer());
+                const m = await vxMeasureFrame(b);
+                const score = m.sharp * (c.centre ? 1.1 : 1);
+                if (!best || score > best.score) best = { c, b, m, score };
+              }
+              if (!best) break;
+              if (best.m.bright < VX_DARK) { skip = true; darkSkipped++; }
+              else {
+                bytes = best.b;
+                if (!best.c.centre) {
+                  sharperPicked++;
+                  const st = gpxStateAtTime(best.c.frameNo / vx.video.fps + (vx.plan.offset || 0));
+                  s = { ...s, frameNo: best.c.frameNo, seekT: best.c.seekT, lat: st.lat, lon: st.lon, ele: st.ele, timeUtc: st.t, dist: st.cum };
+                }
+              }
+            } else {
+              const res = await vxApi(`/api/frame?id=${vx.video.id}&t=${s.seekT.toFixed(3)}&sharpen=${sharpen}`);
+              bytes = new Uint8Array(await res.arrayBuffer());
             }
-            if (loadIntoApp) results[i] = { meta, blob: new Blob([tagged], { type: "image/jpeg" }), sample: s };
+            if (!skip) {
+              const meta = vxFrameMeta(i, s);
+              const tagged = buildTaggedJpeg(bytes, meta);
+              for (const p of targets[i]) {
+                await vxApi(`/api/save?path=${encodeURIComponent(p)}`, { method: "PUT", body: tagged });
+              }
+              saved++;
+              if (loadIntoApp) results[i] = { meta, blob: new Blob([tagged], { type: "image/jpeg" }), sample: s };
+            }
           } catch (err) {
             failure = failure || new Error(`Frame ${i + 1}: ${err.message}`);
             return;
@@ -3399,7 +3796,9 @@ function updateStreetViewArrows() {
     } else if (vx.cancel) {
       html = `<p>Stopped after ${done} of ${n} frames. The frames saved so far are in ${savedHtml}.</p>`;
     } else {
-      html = `<p>✓ ${n} geotagged frames saved to ${savedHtml}.</p>` +
+      html = `<p>✓ ${saved} geotagged frame${saved === 1 ? "" : "s"} saved to ${savedHtml}.</p>` +
+        (bestFrame ? `<p class="vx-note">Sharpest frame: a sharper frame just before or after was picked for ${sharperPicked} of the ${n} spots` +
+          (darkSkipped ? `, and ${darkSkipped} spot${darkSkipped === 1 ? " was" : "s were"} skipped because ${darkSkipped === 1 ? "it was" : "they were"} too dark.` : ".") + `</p>` : "") +
         (mode === "batches" ? `<p>They're split into batches of 25 with ${overlap} overlapping frame${overlap > 1 ? "s" : ""}.</p>` : "") +
         (vx.plan.dupes ? `<p class="vx-note">${vx.plan.dupes} points were skipped because the video had no new frame there.</p>` : "");
     }
@@ -3430,6 +3829,8 @@ function updateStreetViewArrows() {
       savedByThisApp: true
     }));
     state.activeIndex = -1;
+    clearUndo();
+    state.pendingProject = null;
     initForwardViews(state.photos, () => true);
     const first = state.photos.find(p => p.lat !== null);
     if (first) map.setView([first.lat, first.lon], 18);
@@ -3663,6 +4064,16 @@ function updateStreetViewArrows() {
     return !gsv.cancel;
   }
 
+  // Google's share links (…/@lat,lng,3a,75y,51.09h/data=…) have no tilt, so Google Maps opens them looking straight
+  // down (its tilt is 0 = down, 90 = level, 180 = up). Rewrite the view part: heading = forward view, tilt from the photo.
+  function gsvViewLink(link, heading, pitch) {
+    const m = /^(https:\/\/www\.google\.[a-z.]+\/maps\/@-?[\d.]+,-?[\d.]+),3a,([\d.]+)y,([\d.]+)h(?:,[\d.]+t)?(\/data=.*)$/.exec(link || "");
+    if (!m) return link;
+    const h = heading !== null && heading !== undefined && isFinite(heading) ? norm360(heading).toFixed(2) : m[3]; // else keep the link's own heading
+    const tilt = Math.max(0, Math.min(180, 90 + (Number(pitch) || 0)));
+    return `${m[1]},3a,${m[2]}y,${h}h,${tilt.toFixed(0)}t${m[4]}`;
+  }
+
   // Google's daily limit (unlike the per-minute one) won't clear by waiting a minute
   const gsvIsDailyLimit = err => err && err.status === 429 && /per day|daily/i.test(err.message || "");
   const gsvDailyLimitError = () => new Error(HOSTED && HOSTED_GOOGLE_CLIENT_ID
@@ -3750,6 +4161,7 @@ function updateStreetViewArrows() {
     if (skipped.shape) w.push(`⚠ ${skipped.shape} photo${skipped.shape > 1 ? "s aren't" : " isn't"} 2:1 like a 360° photo and will be skipped.`);
     if (skipped.big) w.push(`⚠ ${skipped.big} photo${skipped.big > 1 ? "s are" : " is"} over Google's 75 MB limit and will be skipped.`);
     $("gsvPubWarnings").innerHTML = w.map(t => `<div>${escapeHtml(t)}</div>`).join("");
+    gsvRenderChecks();
     $("gsvPublishBtn").textContent = `Publish ${ok.length} photo${ok.length === 1 ? "" : "s"}`;
     $("gsvPublishBtn").disabled = !ok.length;
     $("gsvChain").disabled = ok.length < 2;
@@ -3836,7 +4248,7 @@ function updateStreetViewArrows() {
             if (ex.resaveFailed) resaveFailed++;
             const photo = await (await vxApi(`/api/gsv/upload?lat=${p.lat}&lng=${p.lon}`, { method: "PUT", body: ex.blob })).json();
             p.gsvPhotoId = photo.photoId.id;
-            results[i] = { name: p.name, photoId: p.gsvPhotoId, lat: p.lat, lon: p.lon, heading: Number(ex.heading.toFixed(2)), forward: Number(norm360(p.heading).toFixed(2)), resaved: !!ex.resaved };
+            results[i] = { name: p.name, photoId: p.gsvPhotoId, lat: p.lat, lon: p.lon, heading: Number(ex.heading.toFixed(2)), forward: Number(norm360(p.heading).toFixed(2)), pitch: Math.round(p.viewPitch || 0), resaved: !!ex.resaved };
             break;
           } catch (err) {
             if (gsvIsDailyLimit(err)) { failure = failure || gsvDailyLimitError(); return; }
@@ -3989,11 +4401,14 @@ function updateStreetViewArrows() {
     const byId = new Map(list.map(p => [p.photoId.id, p]));
     const expected = new Map();
     gsv.log.runs.forEach(r => r.photos.forEach(ph => { if (typeof ph.heading === "number") expected.set(ph.photoId, ph.heading); }));
-    const forwardOf = new Map();
+    const forwardOf = new Map(), pitchOf = new Map();
     const loadedByKey = new Map(state.photos.filter(p => p.lat !== null && p.lon !== null).map(p => [pKey(p.name, p.lat, p.lon), p]));
     gsv.log.runs.forEach(r => r.photos.forEach(ph => {
+      const lp = loadedByKey.get(pKey(ph.name, ph.lat, ph.lon));
       if (typeof ph.forward === "number") forwardOf.set(ph.photoId, ph.forward);
-      else { const lp = loadedByKey.get(pKey(ph.name, ph.lat, ph.lon)); if (lp) forwardOf.set(ph.photoId, norm360(lp.heading)); }
+      else if (lp) forwardOf.set(ph.photoId, norm360(lp.heading));
+      if (typeof ph.pitch === "number") pitchOf.set(ph.photoId, ph.pitch);
+      else if (lp) pitchOf.set(ph.photoId, Math.round(lp.viewPitch || 0));
     }));
     const headingWrong = p => {
       const g = googleHeading(p), e = expected.get(p.photoId.id);
@@ -4066,7 +4481,7 @@ function updateStreetViewArrows() {
         <td>${headingHtml}</td>
         <td><span class="gsv-status ${cls}">${label}</span></td>
         <td>${(p.connections || []).length}</td>
-        <td>${p.shareLink ? `<a class="gsv-link" href="${escapeHtml(p.shareLink)}" target="_blank" rel="noopener">Open</a>` : ""}</td>
+        <td>${p.shareLink ? `<a class="gsv-link" href="${escapeHtml(gsvViewLink(p.shareLink, fwd !== undefined ? fwd : g, pitchOf.get(p.photoId.id) || 0))}" target="_blank" rel="noopener" title="Opens in Google Maps facing the forward view${pitchOf.get(p.photoId.id) ? `, tilted ${Math.abs(pitchOf.get(p.photoId.id))}° ${pitchOf.get(p.photoId.id) < 0 ? "down" : "up"}` : ", level"}">Open</a>` : ""}</td>
       </tr>`;
     }).join("");
     $("gsvListInfo").textContent = list.length
@@ -4124,6 +4539,67 @@ function updateStreetViewArrows() {
     if (failed) $("gsvPhotosError").textContent = `${failed} photo${failed > 1 ? "s" : ""} couldn't be deleted.`;
     else $("gsvListInfo").textContent = "✓ Deletion requested. Google can take a while to finish, so deleted photos may still show up for now." +
       (gsv.log.runs.some(r => r.chain) ? " To link the remaining photos across the gaps, click “Re-send headings & links” for the sequence above." : "");
+  });
+
+  // ---- Check before publishing: positions and spacing that would cause problems on Google ----
+  function gsvRunChecks() {
+    const groups = { gps: [], dup: [], gap: [], stray: [] };
+    const placed = [];
+    state.photos.forEach((p, i) => { if (p.lat === null || p.lon === null) groups.gps.push({ i, text: `Photo ${i + 1} (${p.name}) has no position on the map.` }); else placed.push(i); });
+    const d = [];
+    for (let k = 1; k < placed.length; k++) {
+      const a = state.photos[placed[k - 1]], b = state.photos[placed[k]];
+      d.push(haversine(a.lat, a.lon, b.lat, b.lon));
+    }
+    const sorted = d.slice().sort((x, y) => x - y);
+    const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
+    const fmt = m => m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${m < 10 ? m.toFixed(1) : Math.round(m)} m`;
+    const strayLimit = Math.max(150, median * 8);
+    const stray = new Set();
+    placed.forEach((idx, k) => {
+      const prev = k > 0 ? d[k - 1] : null, next = k < d.length ? d[k] : null;
+      const far = prev !== null && next !== null ? prev > strayLimit && next > strayLimit
+        : (prev ?? next) !== null && (prev ?? next) > Math.max(500, median * 20) && placed.length > 2;
+      if (far) {
+        stray.add(idx);
+        groups.stray.push({ i: idx, text: `Photo ${idx + 1} is ${fmt(Math.min(prev ?? Infinity, next ?? Infinity))} from its neighbours, far more than the rest. Check it's in the right place.` });
+      }
+    });
+    for (let k = 1; k < placed.length; k++) {
+      const i0 = placed[k - 1], i1 = placed[k], dist = d[k - 1];
+      if (stray.has(i0) || stray.has(i1)) continue;
+      if (dist < 0.5) groups.dup.push({ i: i1, text: `Photos ${i0 + 1} and ${i1 + 1} are at the same spot (${fmt(dist)} apart). Google may reject one of them.` });
+      else if (dist > 30) groups.gap.push({ i: i1, text: `Photos ${i0 + 1} and ${i1 + 1} are ${fmt(dist)} apart. Google may not link them.` });
+    }
+    return groups;
+  }
+  function gsvRenderChecks() {
+    const el = $("gsvChecks");
+    const g = gsvRunChecks();
+    const all = [...g.stray, ...g.gps, ...g.dup, ...g.gap];
+    if (!state.photos.length) { el.innerHTML = ""; el.className = "pub-check"; return; }
+    if (!all.length) {
+      el.className = "pub-check ok";
+      el.innerHTML = `<h4>✓ Check before publishing</h4><div>No problems found with the photos' positions and spacing.</div>`;
+      return;
+    }
+    el.className = "pub-check issues";
+    const rows = [];
+    for (const list of [g.stray, g.gps, g.dup, g.gap]) {
+      list.slice(0, 5).forEach(it => rows.push(`<div class="pub-check-row"><span>⚠ ${escapeHtml(it.text)}</span><button data-goto="${it.i}">Go to photo ${it.i + 1}</button></div>`));
+      if (list.length > 5) rows.push(`<div class="pub-check-more">…and ${list.length - 5} more like this.</div>`);
+    }
+    el.innerHTML = `<h4>Check before publishing: ${all.length} thing${all.length === 1 ? "" : "s"} to look at</h4>${rows.join("")}` +
+      `<div class="pub-check-more">You can still publish; these are only warnings.</div>`;
+  }
+  $("gsvChecks").addEventListener("click", e => {
+    const b = e.target.closest("[data-goto]");
+    if (!b) return;
+    const i = Number(b.dataset.goto);
+    gsvClose();
+    selectPhoto(i);
+    const p = state.photos[i];
+    if (p && p.lat !== null) map.setView([p.lat, p.lon], Math.max(map.getZoom(), 18));
   });
 
   function gsvClose() {
