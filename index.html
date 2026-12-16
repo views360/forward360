@@ -475,6 +475,7 @@
     .map-search form { display: flex; gap: 4px; margin: 0; }
     .map-search input { flex: 1; min-width: 0; background: var(--panel-alt); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 5px 8px; font-size: 12.5px; }
     .map-search button { padding: 3px 8px; font-size: 13px; }
+    .map-search-top { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 1000; margin: 0 !important; width: min(300px, calc(100% - 130px)); box-shadow: 0 4px 14px rgba(0,0,0,.4); }
     .map-search-results { max-height: 230px; overflow-y: auto; }
     .map-search-results:empty { display: none; }
     .map-search-results .msr-item { display: block; width: 100%; text-align: left; justify-content: flex-start; white-space: normal; margin-top: 4px; font-size: 12px; line-height: 1.35; padding: 5px 7px; }
@@ -869,11 +870,11 @@
   <section class="map-pane">
     <div id="map"></div>
     <div id="dirInfo" role="dialog" aria-labelledby="dirInfoTitle">
-      <h4 id="dirInfoTitle">The green dot/line: direction of travel</h4>
-      <p>For a sequence of photos, the green line displayed on the map for the active photo indicates the direction of travel (following the road or path ahead) and should more or less align with the dotted connector line. Reset the direction of travel for all photos by clicking <b>Aim all at next pin</b>. Adjust the direction of travel for an individual photo by moving the green dot.</p>
-      <p>Moving the green dot rotates how Google orients the photo on the map. It doesn't rotate the photo in the viewer. The orange cone must correspond with the central area in the photo viewer. If it doesn't, the photo will appear incorrectly rotated in Google Maps.</p>
-      <p>For a single photo, the green line should point in the same direction as the area under the crosshairs in the photo view.</p>
-      <p>The photo forward view adjustment set using the crosshairs is for correcting the alignment of individual photos when the camera's compass has drifted or the camera has rotated during recording. The forward view tells Google which part of the photo should point along the direction of travel.</p>
+      <h4 id="dirInfoTitle">The green dot/line: Direction of travel</h4>
+      <p>The green line shows the direction of travel and should roughly follow the dotted connector between photos. Click <b>Aim all at next pin</b> to reset all directions, or move the green dot to adjust individual photos.</p>
+      <p>Moving the green dot changes the photo's orientation in Google Maps, not in the viewer. The orange cone must align with the centre of the photo viewer to avoid incorrect rotation.</p>
+      <p>For single photos, the green line should point towards the area beneath the crosshairs.</p>
+      <p>Use the crosshairs to correct the forward view when the camera's compass has drifted or the camera has rotated during recording. This determines which part of the photo faces the direction of travel in Google Maps.</p>
       <div class="dir-info-actions"><label><input type="checkbox" id="dirInfoHide" /> Don't show this again</label><button class="primary" id="dirInfoOk">Got it</button></div>
     </div>
     <div id="aimPrompt" role="status" aria-live="polite">
@@ -3114,6 +3115,8 @@ function updateStreetViewArrows() {
     }
   });
   map.addControl(new SearchControl());
+  // Leaflet has no top-centre corner, so lift the search box out of the left corner and centre it over the map
+  (() => { const el = document.querySelector(".map-search"); el.classList.add("map-search-top"); map.getContainer().appendChild(el); })();
   let lastSearchPlace = null;
   const searchResults = document.getElementById("mapSearchResults");
   function showMoveHere(place) {
