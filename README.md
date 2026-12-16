@@ -26,7 +26,7 @@ Extracting geotagged photos from a 360° video and its GPX track uses FFmpeg on 
 | Linux, or you already have FFmpeg | [Forward360-desktop.zip](https://github.com/views360/forward360/releases/latest/download/Forward360-desktop.zip) |
 
 1. Unzip it into a folder of its own.
-2. Install [Python 3.7+](https://www.python.org/downloads/) or [Node.js 14+](https://nodejs.org/) if you don't already have one of them.
+2. Make sure [Python 3.7+](https://www.python.org/downloads/) or [Node.js 14+](https://nodejs.org/) is installed. You only need one. The desktop version runs a small helper (a local web server) on your computer for video extraction and Google sign-in, and Python or Node.js is what runs it. If neither is installed, the launcher explains what to do and opens the Python download page. On Windows, select **Add python.exe to PATH** in the Python installer.
 3. Double-click `Windows_Start_Forward360.bat` (Windows) or `Mac_Start_Forward360.command` (Mac). The first time, your computer may ask you to confirm running something downloaded from the internet: the included `README.txt` explains how.
 
 The desktop version does everything the website does, plus video extraction. All downloads are on the [Releases page](https://github.com/views360/forward360/releases).

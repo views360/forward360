@@ -905,7 +905,7 @@
     <p class="vx-note">Skip this part if you already have 360° JPGs, a sequence or a single photo: load them with <strong>📂 Load 360° JPGs</strong> instead.</p>
     <p class="vx-note hosted-only">Extraction runs FFmpeg on your computer, so it needs the free desktop version, which includes FFmpeg: download it for <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Windows.zip">Windows</a> or <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Mac.zip">Mac</a>, unzip it, and double-click the Start Forward360 launcher inside. Everything else works here in the browser.</p>
     <ol>
-      <li>Make sure the app was opened with the launcher, and that FFmpeg is set up: <code>ffmpeg.exe</code> and <code>ffprobe.exe</code> in the app's folder on Windows, or <code>brew install ffmpeg</code> on a Mac.</li>
+      <li>Open the desktop version with its launcher (<strong>Start Forward360</strong>). It needs <a class="gsv-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> or <a class="gsv-link" href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> installed, because it runs a small helper on your computer, a local web server, for the video and Google sign-in; if neither is installed, the launcher explains what to do. FFmpeg is included in the Windows and Mac downloads.</li>
       <li>Click <strong>🎬 Extract JPGs from video</strong> and choose the GPX track and the 360° video recorded with it.</li>
       <li>Check the summary, then choose the image interval (1–10 metres) and whether to save the images in one folder or in batches of 25.</li>
       <li>Compare the sharpening options on the preview, pick one, and click <strong>Start extraction</strong>. The JPGs are saved in a <strong>“&lt;video name&gt;_GSV_360”</strong> folder next to the app and open in the app when finished.</li>
@@ -3009,7 +3009,8 @@ function updateStreetViewArrows() {
       $("vxCheckMsg").innerHTML = `
         <p>Extracting JPGs from a video uses FFmpeg on your computer, which a website can't run, so it needs the free desktop version of Forward360.</p>
         <p>${desktopDownloadLinks()}</p>
-        <p>Unzip it and double-click the <strong>Start Forward360</strong> launcher inside (the <code>.bat</code> file on Windows or the <code>.command</code> file on Mac). FFmpeg is included, so there's nothing else to install apart from Python or Node.js, if you don't have one already.</p>
+        <p>Unzip it and double-click the <strong>Start Forward360</strong> launcher inside (the <code>.bat</code> file on Windows or the <code>.command</code> file on Mac). FFmpeg is included.</p>
+        <p class="vx-note">The desktop version also needs <a class="gsv-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> or <a class="gsv-link" href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> (free; you only need one, and many computers already have it). It runs a small helper on your computer, a local web server, that handles the video and Google sign-in. If neither is installed, the launcher explains what to do and opens the download page. On Windows, select “Add python.exe to PATH” in the Python installer.</p>
         <p class="vx-note">Everything else, including loading photos, setting the forward view and publishing, works here in your browser. Using Linux, or already have FFmpeg? <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">Other downloads</a>.</p>`;
       return;
     }
