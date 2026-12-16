@@ -682,7 +682,7 @@
       .sv-arrow-btn svg { width: 44px; height: 25px; }
       .map-legend { display: none; }
       #aimPrompt { width: calc(100% - 100px); font-size: 12.5px; }
-      #dirInfo { width: calc(100% - 20px); font-size: 12px; }
+      #dirInfo { width: calc(100% - 20px); font-size: 12px; max-height: calc(100% - 70px); overflow-y: auto; }
       .empty-state { padding: 16px; font-size: 13px; }
 
       .inspector-drawer { max-height: 40dvh; }
@@ -869,10 +869,11 @@
   <section class="map-pane">
     <div id="map"></div>
     <div id="dirInfo" role="dialog" aria-labelledby="dirInfoTitle">
-      <h4 id="dirInfoTitle">The green dot: direction of travel</h4>
-      <p>The green line tells Google which compass direction is <em>forward</em> for this photo. Point it along your direction of travel: the road or path ahead (for a single photo, the spot you put under the crosshair).</p>
-      <p>Moving it turns the whole photo on the map, so the picture itself doesn't change. The orange cone shows where you're looking right now, and turns with it.</p>
-      <p>The forward view you set <em>in the photo</em> with the crosshair is separate: a per-photo correction for which part of the picture is ahead, for example if the camera turned or drifted during recording. The green dot doesn't change it.</p>
+      <h4 id="dirInfoTitle">The green dot/line: direction of travel</h4>
+      <p>For a sequence of photos, the green line displayed on the map for the active photo indicates the direction of travel (following the road or path ahead) and should more or less align with the dotted connector line. Reset the direction of travel for all photos by clicking <b>Aim all at next pin</b>. Adjust the direction of travel for an individual photo by moving the green dot.</p>
+      <p>Moving the green dot rotates how Google orients the photo on the map. It doesn't rotate the photo in the viewer. The orange cone must correspond with the central area in the photo viewer. If it doesn't, the photo will appear incorrectly rotated in Google Maps.</p>
+      <p>For a single photo, the green line should point in the same direction as the area under the crosshairs in the photo view.</p>
+      <p>The photo forward view adjustment set using the crosshairs is for correcting the alignment of individual photos when the camera's compass has drifted or the camera has rotated during recording. The forward view tells Google which part of the photo should point along the direction of travel.</p>
       <div class="dir-info-actions"><label><input type="checkbox" id="dirInfoHide" /> Don't show this again</label><button class="primary" id="dirInfoOk">Got it</button></div>
     </div>
     <div id="aimPrompt" role="status" aria-live="polite">
@@ -971,7 +972,7 @@
     <ol>
       <li>For a sequence, click <strong>🧭 Aim all at next pin</strong> to set an initial forward view for all images, pointing each one towards the next pin on the map. (For a single photo, see the section below instead.)</li>
       <li>Next, check each image in turn. If the white <strong>Forward View</strong> arrow isn't on the road ahead, drag the view until the road ahead is under the crosshair in the middle, then click the crosshair or the <strong>🎯 Set forward view as image centre</strong> button.</li>
-      <li><strong>Two parts to the direction:</strong> on the map, the green line is the <em>direction of travel</em>: it tells Google which compass direction is forward, so it should point along the road or path ahead (<strong>Aim all at next pin</strong> sets it for you). In the photo, the forward view (the crosshair) is a per-photo correction for which part of the picture is ahead, for example if the camera turned or drifted while recording. Moving the green dot turns the whole photo on the map and doesn't change the picture; the orange cone shows where you're looking now.</li>
+      <li><strong>Two parts to the direction:</strong> on the map, the green dot and line tell Google which compass direction your forward view faces, so the photo lines up with the map. Point it along the road or path ahead (<strong>Aim all at next pin</strong> sets it for you). Get this right and, in Street View, the arrow to the next photo sits on the road ahead; get it wrong and the arrow points off to the side. The orange cone shows where you're looking now, and moving the dot doesn't change the picture itself. The forward view (the crosshair in the image view) is separate: it corrects rotation in that one photo, for example if the camera turned or drifted while recording. Neither changes the other.</li>
       <li>If the camera was fixed in the same position all the way (on a helmet or pole, say), set the forward view on one photo and click <strong>🔁 Use this forward view for all photos</strong>. Each photo keeps its own direction on the map. Then check a few.</li>
       <li>Made a mistake? Click <strong>↶ Undo</strong> or press Ctrl+Z (Cmd+Z on a Mac) to undo moves and forward-view changes, one step at a time.</li>
       <li>When the forward view is correct for all images, download all modified images using the <strong>📦 Download All Modified (.zip)</strong> button.</li>
@@ -985,7 +986,7 @@
       <li>Load it with <strong>📂 Load 360° JPGs</strong>. It must be a 2:1 equirectangular 360° image.</li>
       <li><strong>Position:</strong> if it has no GPS position, click the map where it was taken. To move it, drag its pin on the map. If it's far away, type the place into <strong>Search for a place</strong> on the map, pick it, and click <strong>Move the current photo here</strong>. Switch the map to <strong>Satellite</strong> (top right) to place it precisely.</li>
       <li><strong>Orient:</strong> this takes two parts, because the photo and the map each need to know which way is forward. First, drag the photo so a recognisable feature (a building, a gate, the path ahead) is under the crosshair, and click the crosshair: that sets the forward view <em>in the photo</em>. A note then appears over the map: drag the green dot (or simply click that same feature on the map) so the orange camera-view cone is consistent with the image's forward view. That sets the forward direction <em>on the map</em>.</li>
-      <li><strong>Looking up or down:</strong> the forward view can start tilted, for example looking down from a tower. Tilt the view to the angle you want before clicking the crosshair (tilts under 5° count as level). Forward360 and other 360° viewers that read this setting open the photo at that angle. Google Maps may still open it level.</li>
+      <li><strong>Looking up or down:</strong> the forward view can start tilted, for example looking down from a tower. Tilt the view to the angle you want before clicking the crosshair (tilts under 5° count as level). Forward360 and other 360° viewers that read this setting open the photo at that angle. Google Maps may open it level when people find the photo themselves, but Forward360's Open links include the tilt.</li>
       <li>Check the result by turning the view: the orange cone on the map shows where you're looking. Then publish it as below. You can join it to a nearby photo you published before.</li>
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
@@ -2148,7 +2149,7 @@ function setForwardView() {
   updateCameraAndOverlays();
   updateInspector();
   showAlignToast(p.viewPitch ? `✓ Forward view set, looking ${Math.abs(p.viewPitch)}° ${p.viewPitch < 0 ? "down" : "up"}` : "✓ Forward view set",
-    p.viewPitch ? "Most 360° viewers will open the photo at this angle, but Google Maps ignores the tilt and opens it level." : "");
+    p.viewPitch ? "Most 360° viewers will open the photo at this tilt, but Google Maps may ignore it. Forward360's Open links include it." : "");
   // With a sequence, Aim all at next pin sets the map direction. A single photo has no next pin, so ask for it.
   if (state.photos.length === 1) showAimPrompt(p);
 }
@@ -3217,7 +3218,7 @@ function updateStreetViewArrows() {
       ? "Now drag the green dot on the map so the orange camera-view cone is consistent with the image's forward view."
       : "Now click the map where this photo was taken.";
     document.getElementById("aimPromptTip").textContent = placed
-      ? "Or click the spot on the map that's under the crosshair in the photo."
+      ? "Or click the area on the map pointed to by the photo's Forward View arrow."
       : "Then you'll point its forward view at the same spot on the map.";
     document.getElementById("aimPrompt").classList.add("show");
     document.querySelector(".map-pane").classList.add("aiming");
