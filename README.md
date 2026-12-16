@@ -1,6 +1,6 @@
 # Forward360
 
-Position, orient, and publish 360° photos to Google Street View: a single photo, a whole sequence, or frames extracted from a 360° video.
+Position, orient and publish 360° photos to Google Street View: a single photo, a whole sequence, or frames extracted from a 360° video.
 
 **▶ Use it now: [views360.github.io/forward360](https://views360.github.io/forward360/)**. Nothing to install, and it works on computers, tablets and phones.
 
@@ -23,7 +23,6 @@ Extracting geotagged photos from a 360° video and its GPX track uses FFmpeg on 
 |---|---|
 | Windows | **[Forward360-Windows.zip](https://github.com/views360/forward360/releases/latest/download/Forward360-Windows.zip)** |
 | Mac (Apple Silicon or Intel) | **[Forward360-Mac.zip](https://github.com/views360/forward360/releases/latest/download/Forward360-Mac.zip)** |
-| Linux, or you already have FFmpeg | [Forward360-desktop.zip](https://github.com/views360/forward360/releases/latest/download/Forward360-desktop.zip) |
 
 1. Unzip it into a folder of its own.
 2. Make sure [Python 3.7+](https://www.python.org/downloads/) or [Node.js 14+](https://nodejs.org/) is installed. You only need one. The desktop version runs a small helper (a local web server) on your computer for video extraction and Google sign-in, and Python or Node.js is what runs it. If neither is installed, the launcher explains what to do and opens the Python download page. On Windows, select **Add python.exe to PATH** in the Python installer.
