@@ -456,6 +456,17 @@
       box-shadow: 0 8px 24px rgba(0,0,0,.5); padding: 10px 12px; font-size: 13px; line-height: 1.45; color: #ecfdf5;
     }
     #aimPrompt.show { display: block; }
+    #dirInfo {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 1150; display: none;
+      width: min(460px, calc(100% - 100px)); max-height: calc(100% - 20px); overflow-y: auto;
+      background: rgba(23, 26, 33, 0.97); border: 1px solid #10b981; border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 12px 14px; font-size: 12.5px; line-height: 1.5;
+    }
+    #dirInfo.show { display: block; }
+    #dirInfo h4 { margin: 0 0 6px; font-size: 13.5px; color: #6ee7b7; }
+    #dirInfo p { margin: 0 0 7px; }
+    .dir-info-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+    .dir-info-actions label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--muted); }
     #aimPrompt .aim-tip { display: block; margin-top: 4px; font-size: 12px; color: #a7f3d0; }
     #aimPrompt .aim-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
     #aimPrompt button { padding: 4px 12px; }
@@ -671,6 +682,7 @@
       .sv-arrow-btn svg { width: 44px; height: 25px; }
       .map-legend { display: none; }
       #aimPrompt { width: calc(100% - 100px); font-size: 12.5px; }
+      #dirInfo { width: calc(100% - 20px); font-size: 12px; }
       .empty-state { padding: 16px; font-size: 13px; }
 
       .inspector-drawer { max-height: 40dvh; }
@@ -856,6 +868,13 @@
   <!-- Right Map Pane -->
   <section class="map-pane">
     <div id="map"></div>
+    <div id="dirInfo" role="dialog" aria-labelledby="dirInfoTitle">
+      <h4 id="dirInfoTitle">The green dot: direction of travel</h4>
+      <p>The green line tells Google which compass direction is <em>forward</em> for this photo. Point it along your direction of travel: the road or path ahead (for a single photo, the spot you put under the crosshair).</p>
+      <p>Moving it turns the whole photo on the map, so the picture itself doesn't change. The orange cone shows where you're looking right now, and turns with it.</p>
+      <p>The forward view you set <em>in the photo</em> with the crosshair is separate: a per-photo correction for which part of the picture is ahead, for example if the camera turned or drifted during recording. The green dot doesn't change it.</p>
+      <div class="dir-info-actions"><label><input type="checkbox" id="dirInfoHide" /> Don't show this again</label><button class="primary" id="dirInfoOk">Got it</button></div>
+    </div>
     <div id="aimPrompt" role="status" aria-live="polite">
       <span id="aimPromptText"></span>
       <span class="aim-tip" id="aimPromptTip"></span>
@@ -863,8 +882,8 @@
     </div>
     <div class="map-legend">
       <div><span class="dot" style="background:#3b82f6;"></span>Active Photo Pin (drag to move)</div>
-      <div><span class="dot" style="background:#10b981;"></span>Forward View direction (drag its end to turn it)<span class="dir-hidden-note"> · zoom in to see it</span></div>
-      <div><span class="dot" style="background:#60a5fa;"></span>Live 360° Camera View Cone</div>
+      <div><span class="dot" style="background:#10b981;"></span>Direction of travel (drag its dot to point it along the way ahead)<span class="dir-hidden-note"> · zoom in to see it</span></div>
+      <div><span class="dot" style="background:#f97316;"></span>Where you're looking now (the view cone)</div>
     </div>
   </section>
 </div>
@@ -952,6 +971,7 @@
     <ol>
       <li>For a sequence, click <strong>🧭 Aim all at next pin</strong> to set an initial forward view for all images, pointing each one towards the next pin on the map. (For a single photo, see the section below instead.)</li>
       <li>Next, check each image in turn. If the white <strong>Forward View</strong> arrow isn't on the road ahead, drag the view until the road ahead is under the crosshair in the middle, then click the crosshair or the <strong>🎯 Set forward view as image centre</strong> button.</li>
+      <li><strong>Two parts to the direction:</strong> on the map, the green line is the <em>direction of travel</em>: it tells Google which compass direction is forward, so it should point along the road or path ahead (<strong>Aim all at next pin</strong> sets it for you). In the photo, the forward view (the crosshair) is a per-photo correction for which part of the picture is ahead, for example if the camera turned or drifted while recording. Moving the green dot turns the whole photo on the map and doesn't change the picture; the orange cone shows where you're looking now.</li>
       <li>If the camera was fixed in the same position all the way (on a helmet or pole, say), set the forward view on one photo and click <strong>🔁 Use this forward view for all photos</strong>. Each photo keeps its own direction on the map. Then check a few.</li>
       <li>Made a mistake? Click <strong>↶ Undo</strong> or press Ctrl+Z (Cmd+Z on a Mac) to undo moves and forward-view changes, one step at a time.</li>
       <li>When the forward view is correct for all images, download all modified images using the <strong>📦 Download All Modified (.zip)</strong> button.</li>
@@ -964,9 +984,9 @@
     <ol>
       <li>Load it with <strong>📂 Load 360° JPGs</strong>. It must be a 2:1 equirectangular 360° image.</li>
       <li><strong>Position:</strong> if it has no GPS position, click the map where it was taken. To move it, drag its pin on the map. If it's far away, type the place into <strong>Search for a place</strong> on the map, pick it, and click <strong>Move the current photo here</strong>. Switch the map to <strong>Satellite</strong> (top right) to place it precisely.</li>
-      <li><strong>Orient:</strong> this takes two parts, because the photo and the map each need to know which way is forward. First, drag the photo so a recognisable feature (a building, a gate, the path ahead) is under the crosshair, and click the crosshair: that sets the forward view <em>in the photo</em>. A note then appears over the map: drag the green dot (or simply click that same feature on the map) so the blue camera-view cone is consistent with the image's forward view. That sets the forward direction <em>on the map</em>.</li>
+      <li><strong>Orient:</strong> this takes two parts, because the photo and the map each need to know which way is forward. First, drag the photo so a recognisable feature (a building, a gate, the path ahead) is under the crosshair, and click the crosshair: that sets the forward view <em>in the photo</em>. A note then appears over the map: drag the green dot (or simply click that same feature on the map) so the orange camera-view cone is consistent with the image's forward view. That sets the forward direction <em>on the map</em>.</li>
       <li><strong>Looking up or down:</strong> the forward view can start tilted, for example looking down from a tower. Tilt the view to the angle you want before clicking the crosshair (tilts under 5° count as level). Forward360 and other 360° viewers that read this setting open the photo at that angle. Google Maps may still open it level.</li>
-      <li>Check the result by turning the view: the blue cone on the map shows where you're looking. Then publish it as below. You can join it to a nearby photo you published before.</li>
+      <li>Check the result by turning the view: the orange cone on the map shows where you're looking. Then publish it as below. You can join it to a nearby photo you published before.</li>
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
 
@@ -2552,7 +2572,7 @@ function updateStreetViewArrows() {
     const line = L.polyline([origin, tip], { color: "#10b981", weight: 4 }).addTo(coneLayer);
     const handle = L.marker(tip, {
       draggable: true, zIndexOffset: 2000,
-      title: "Drag to change which way the forward view faces",
+      title: "Drag to point along the direction of travel",
       icon: L.divIcon({
         className: "",
         html: '<div style="width:16px;height:16px;border-radius:50%;background:#10b981;border:2px solid #fff;box-shadow:0 0 5px rgba(0,0,0,.8);cursor:grab;"></div>',
@@ -2571,7 +2591,8 @@ function updateStreetViewArrows() {
       markModified(photo);
       updateCameraAndOverlays();
       updateInspector();
-      showAlignToast(`✓ Forward view now faces ${Math.round(photo.heading) % 360}° ${compassPoint(photo.heading)}`);
+      showAlignToast(`✓ Direction of travel set to ${Math.round(photo.heading) % 360}° ${compassPoint(photo.heading)}`);
+      showDirInfo();
     });
 
     // camera.fov is vertical; convert to horizontal FOV for the map cone
@@ -2579,10 +2600,10 @@ function updateStreetViewArrows() {
     const leftEdge = destinationPoint(photo.lat, photo.lon, lookBearing - halfFov, 20);
     const rightEdge = destinationPoint(photo.lat, photo.lon, lookBearing + halfFov, 20);
     L.polygon([origin, leftEdge, rightEdge], {
-      color: "#60a5fa",
+      color: "#fb923c",
       weight: 1,
-      fillColor: "#3b82f6",
-      fillOpacity: 0.25
+      fillColor: "#f97316",
+      fillOpacity: 0.28
     }).addTo(coneLayer);
   }
 
@@ -3166,16 +3187,34 @@ function updateStreetViewArrows() {
       updateCameraAndOverlays();
       updateInspector();
       hideAimPrompt();
-      showAlignToast(`✓ Forward view now faces ${Math.round(p.heading) % 360}° ${compassPoint(p.heading)}`);
+      showAlignToast(`✓ Direction of travel set to ${Math.round(p.heading) % 360}° ${compassPoint(p.heading)}`);
     }
   });
+
+  // ---- First drag of the green dot: explain what it does (once per session, unless turned off) ----
+  let dirInfoShown = false;
+  function showDirInfo() {
+    if (dirInfoShown) return;
+    try { if (localStorage.getItem("forward360.hideDirInfo") === "1") return; } catch (_) {}
+    dirInfoShown = true;
+    document.getElementById("dirInfoHide").checked = false;
+    document.getElementById("dirInfo").classList.add("show");
+  }
+  document.getElementById("dirInfoOk").addEventListener("click", () => {
+    if (document.getElementById("dirInfoHide").checked) { try { localStorage.setItem("forward360.hideDirInfo", "1"); } catch (_) {} }
+    document.getElementById("dirInfo").classList.remove("show");
+  });
+  if (window.L && L.DomEvent) {
+    L.DomEvent.disableClickPropagation(document.getElementById("dirInfo"));
+    L.DomEvent.disableScrollPropagation(document.getElementById("dirInfo"));
+  }
 
   // ---- Single photo: after setting the forward view in the photo, set its direction on the map ----
   function showAimPrompt(photo) {
     aimState.photo = photo;
     const placed = photo.lat !== null && photo.lon !== null;
     document.getElementById("aimPromptText").textContent = placed
-      ? "Now drag the green dot on the map so the blue camera-view cone is consistent with the image's forward view."
+      ? "Now drag the green dot on the map so the orange camera-view cone is consistent with the image's forward view."
       : "Now click the map where this photo was taken.";
     document.getElementById("aimPromptTip").textContent = placed
       ? "Or click the spot on the map that's under the crosshair in the photo."
