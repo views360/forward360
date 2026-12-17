@@ -85,9 +85,45 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+      flex: 1;
+      min-height: 30px;
     }
+    /* Icon ribbon: one line style, coloured by job (photos blue, moving grey, undo amber, saving green, Google orange) */
+    .icon-btn { width: 36px; height: 32px; padding: 0 !important; justify-content: center; }
+    .icon-btn .ic { display: block; }
+    .icon-btn.with-label { width: auto; padding: 0 11px 0 8px !important; gap: 6px; font-size: 13px; font-weight: 600; }
+    .ic-file, .icon-btn.ic-file { color: #60a5fa; }
+    .ic-nav  { color: #cbd5e1; }
+    .ic-edit, .icon-btn.ic-edit { color: #fbbf24; }
+    .ic-save, .icon-btn.ic-save { color: #34d399; }
+    .ic-gsv  { color: #fb923c; }
+    .ic-help, .icon-btn.ic-help { color: #e5e7eb; }
+    .icon-btn:hover:not(:disabled) { border-color: currentColor; }
+    .inl { display: inline-flex; vertical-align: -3px; }
+    .tb-sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
+    .menu-wrap { position: relative; flex: none; display: flex; align-items: center; min-height: 30px; }
+    #menuBtn { height: 32px; }
+    #appMenu {
+      display: none; position: absolute; top: calc(100% + 6px); right: 0; z-index: 4500; width: 290px;
+      max-height: calc(100vh - 70px); overflow-y: auto; padding: 6px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 14px 34px rgba(0,0,0,.55);
+    }
+    header.menu-open #appMenu { display: block; }
+    #appMenu .am-h { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 8px 3px; }
+    #appMenu button, #appMenu a {
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border: 0; background: none;
+      border-radius: 6px; font-size: 13px; color: var(--text); text-decoration: none; text-align: left; white-space: normal;
+    }
+    #appMenu button:hover:not(:disabled), #appMenu a:hover { background: var(--panel-alt); }
+    #appMenu .am-ic { width: 22px; display: inline-flex; justify-content: center; flex: none; font-size: 15px; }
+    #appMenu kbd { margin-left: auto; font-size: 10.5px; color: var(--muted); font-family: inherit; }
+    /* Drag handles between the three panels */
+    .col-handle { position: absolute; top: 0; bottom: 0; width: 10px; margin-left: -5px; z-index: 900; cursor: col-resize; touch-action: none; }
+    .col-handle::after { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: transparent; transition: background .15s; }
+    .col-handle:hover::after, .col-handle.dragging::after { background: var(--accent); }
+    body.col-resizing, body.col-resizing * { cursor: col-resize !important; user-select: none; }
 
     button, .file-btn {
       background: var(--panel-alt);
@@ -238,6 +274,7 @@
 
     .sidebar-actions { display: flex; align-items: center; gap: 6px; }
     .add-btn { padding: 3px 8px; font-size: 11.5px; }
+    .sort-select { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 4px; font-size: 11.5px; max-width: 128px; cursor: pointer; }
     .pub-check { margin: 0 0 12px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
     .pub-check h4 { margin: 0 0 6px; font-size: 13px; }
     .pub-check.ok { border-color: rgba(34,197,94,.5); color: #bbf7d0; }
@@ -421,6 +458,7 @@
     .heading-input-group {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
       font-size: 12px;
     }
@@ -463,6 +501,39 @@
       box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 12px 14px; font-size: 12.5px; line-height: 1.5;
     }
     #dirInfo.show { display: block; }
+    #nadirPanel {
+      position: absolute; top: 10px; right: 10px; z-index: 1200; display: none; width: 300px; max-height: calc(100% - 80px); overflow-y: auto;
+      background: rgba(23, 26, 33, 0.97); border: 1px solid #f97316; border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 12px 14px; font-size: 12.5px; line-height: 1.45; color: var(--text);
+    }
+    #nadirPanel.show { display: block; }
+    #nadirPanel h4 { cursor: move; touch-action: none; user-select: none; margin: -12px -14px 8px; padding: 10px 14px 6px; position: sticky; top: -12px; z-index: 1; background: rgb(23, 26, 33); border-radius: 10px 10px 0 0; }
+    #nadirPanel.moved { position: fixed; right: auto; max-height: calc(100vh - 20px); }
+    #nadirPanel h4 .drag-hint { font-weight: 400; font-size: 11px; color: var(--muted); margin-left: 6px; }
+    #nadirPanel h4 {  font-size: 13.5px; color: #fdba74; display: flex; justify-content: space-between; align-items: center; }
+    #nadirPanel .modal-x { position: static; }
+    #nadirPanel .nadir-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+    #nadirPanel label.nadir-check { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    #nadirPanel input[type=range] { flex: 1; min-width: 120px; }
+    #nadirPanel input[type=color] { width: 36px; height: 26px; padding: 0; border: 1px solid var(--border); background: none; border-radius: 4px; }
+    #nadirPanel select { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font-size: 12.5px; width: 100%; }
+    #nadirPanel .nadir-preview-wrap { display: flex; gap: 10px; align-items: center; }
+    #nadirPreview { width: 84px; height: 84px; border-radius: 50%; background: repeating-conic-gradient(#2a2f3a 0% 25%, #1d212a 0% 50%) 50% / 14px 14px; flex: none; }
+    #nadirPanel .nadir-note { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; }
+    #nadirPanel button { font-size: 12.5px; padding: 5px 9px; }
+    /* On/off switches under the viewer */
+    button.tgl { gap: 8px; }
+    button.tgl .sw { position: relative; width: 28px; height: 16px; border-radius: 8px; background: #3a4150; border: 1px solid #4b5563; flex: none; transition: background .15s, border-color .15s; }
+    button.tgl .sw::after { content: ""; position: absolute; top: 1px; left: 1px; width: 12px; height: 12px; border-radius: 50%; background: #9ca3af; transition: transform .15s, background .15s; }
+    button.tgl.on { border-color: var(--green); color: #6ee7b7; }
+    button.tgl.on .sw { background: rgba(16, 185, 129, .35); border-color: var(--green); }
+    button.tgl.on .sw::after { transform: translateX(12px); background: #34d399; }
+    #nadirBtn.on { border-color: #f97316; color: #fdba74; }
+    #nadirBtn.on .sw { background: rgba(249, 115, 22, .3); border-color: #f97316; }
+    #nadirBtn.on .sw::after { background: #fb923c; }
+    .tgl-group { display: inline-flex; }
+    .tgl-group #nadirBtn { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .tgl-group .tgl-gear { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: 0; padding: 6px 9px; }
     #dirInfo h4 { margin: 0 0 6px; font-size: 13.5px; color: #6ee7b7; }
     #dirInfo p { margin: 0 0 7px; }
     .dir-info-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
@@ -471,11 +542,10 @@
     #aimPrompt .aim-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
     #aimPrompt button { padding: 4px 12px; }
     .map-pane.aiming .leaflet-container { cursor: crosshair; }
-    .map-search { background: var(--panel); border: 1px solid var(--border) !important; border-radius: 8px !important; padding: 4px; width: 230px; color: var(--text); }
+    .map-search { background: var(--panel); border: 1px solid var(--border) !important; border-radius: 8px !important; padding: 3px; width: auto; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.35); }
     .map-search form { display: flex; gap: 4px; margin: 0; }
     .map-search input { flex: 1; min-width: 0; background: var(--panel-alt); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 5px 8px; font-size: 12.5px; }
     .map-search button { padding: 3px 8px; font-size: 13px; }
-    .map-search-top { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 1000; margin: 0 !important; width: min(300px, calc(100% - 130px)); box-shadow: 0 4px 14px rgba(0,0,0,.4); }
     .map-search-results { max-height: 230px; overflow-y: auto; }
     .map-search-results:empty { display: none; }
     .map-search-results .msr-item { display: block; width: 100%; text-align: left; justify-content: flex-start; white-space: normal; margin-top: 4px; font-size: 12px; line-height: 1.35; padding: 5px 7px; }
@@ -483,19 +553,49 @@
     .map-search-results .msr-move { margin-top: 6px; width: 100%; justify-content: center; font-size: 12px; }
     .dir-hidden-note { display: none; color: #fcd34d; }
     .map-pane.dir-hidden .dir-hidden-note { display: inline; }
-    .map-legend {
-      position: absolute;
-      bottom: 24px;
-      left: 10px;
-      background: rgba(15, 17, 21, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 10px;
-      font-size: 11px;
-      color: var(--muted);
-      z-index: 1000;
-      line-height: 1.5;
+    /* Map controls: one height (--ctl), dark like the rest of the app */
+    #map { --ctl: 32px; }
+    /* Same height for buttons and fields throughout */
+    .heading-input-group button, .project-bar button, .project-bar .file-btn, .sidebar-header .file-btn { height: 32px; box-sizing: border-box; }
+    .map-legend { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.5; box-shadow: 0 2px 8px rgba(0,0,0,.35); max-width: min(330px, calc(100vw - 112px)); }
+    .map-legend summary { height: calc(var(--ctl) - 2px); display: flex; align-items: center; gap: 7px; padding: 0 11px; cursor: pointer; color: var(--text); font-size: 12.5px; list-style: none; white-space: nowrap; }
+    .map-legend summary::-webkit-details-marker { display: none; }
+    .map-legend summary::after { content: "▴"; font-size: 10px; color: var(--muted); }
+    .map-legend[open] summary::after { content: "▾"; }
+    .map-legend .legend-dots { display: inline-flex; gap: 2px; }
+    .map-legend .legend-dots .dot { width: 7px; height: 7px; margin: 0; }
+    .map-legend .legend-body { padding: 0 11px 8px; }
+    #map .leaflet-bottom.leaflet-left { display: flex; align-items: flex-end; }
+    /* Search and Aim all side by side along the top; the search box narrows to make room */
+    #map .leaflet-top.leaflet-left { display: flex; align-items: flex-start; right: 10px; }
+    #map .leaflet-top.leaflet-left .map-search { flex: 0 1 290px; min-width: 140px; }
+    #map .leaflet-top.leaflet-left #aimAllBtn { flex: none; }
+    #map .leaflet-top.leaflet-left .leaflet-control { margin-right: 0; }
+    #map .leaflet-bottom.leaflet-left .leaflet-control { margin-right: 0; }
+    #map .leaflet-bottom .leaflet-control { margin-bottom: 10px; }
+    #map.leaflet-touch .leaflet-bar, #map .leaflet-bar, #map.leaflet-touch .leaflet-control-layers, #map .leaflet-control-layers {
+      border: 1px solid var(--border); border-radius: 8px; background: var(--panel); box-shadow: 0 2px 8px rgba(0,0,0,.35); background-clip: padding-box;
     }
+    #map.leaflet-touch .leaflet-bar a, #map .leaflet-bar a {
+      width: calc(var(--ctl) - 2px); height: calc(var(--ctl) - 2px); line-height: calc(var(--ctl) - 2px);
+      background: var(--panel); color: var(--text); border-bottom-color: var(--border); font-size: 19px;
+    }
+    #map .leaflet-bar a:hover { background: var(--panel-alt); }
+    #map .leaflet-bar a.leaflet-disabled { background: var(--panel); color: #4b5563; }
+    #map.leaflet-touch .leaflet-bar a:first-child, #map .leaflet-bar a:first-child { border-top-left-radius: 7px; border-top-right-radius: 7px; }
+    #map.leaflet-touch .leaflet-bar a:last-child, #map .leaflet-bar a:last-child { border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; border-bottom: none; }
+    #map.leaflet-touch .leaflet-control-layers-toggle, #map .leaflet-control-layers-toggle {
+      width: calc(var(--ctl) - 2px); height: calc(var(--ctl) - 2px); background-size: 19px 19px; background-position: center;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5e7eb' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3 2.5 8 12 13l9.5-5z'/%3E%3Cpath d='m2.5 12 9.5 5 9.5-5'/%3E%3Cpath d='m2.5 16 9.5 5 9.5-5'/%3E%3C/svg%3E");
+    }
+    #map .leaflet-control-layers-expanded { color: var(--text); padding: 6px 10px; }
+    #map .leaflet-control-layers-expanded label { margin: 3px 0; }
+    .map-ctl-btn { height: var(--ctl); padding: 0 11px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,.35); color: var(--text); font-size: 12.5px; gap: 6px; }
+    .map-ctl-btn svg { color: #f87171; }
+    .map-ctl-btn:disabled svg { color: inherit; }
+    #map .map-search { height: auto; }
+    .map-search form { height: calc(var(--ctl) - 8px); }
+    .map-search input, .map-search button { height: 100%; box-sizing: border-box; }
     .dot {
       display: inline-block;
       width: 9px;
@@ -589,7 +689,8 @@
     .splash .splash-lead { color: var(--text); font-size: 14px; margin-bottom: 14px; }
     .splash-steps { display: grid; gap: 10px; margin: 0 0 16px; }
     .splash-step { display: flex; gap: 12px; align-items: flex-start; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
-    .splash-step .icon { font-size: 20px; line-height: 1.2; }
+    .splash-step .icon { font-size: 20px; line-height: 1.2; flex: none; width: 26px; }
+    .splash-step .icon svg { display: block; }
     .splash-step strong { display: block; color: var(--text); margin-bottom: 2px; }
     .splash-step span { color: var(--muted); font-size: 12.5px; }
     .modal { max-height: calc(100vh - 40px); overflow-y: auto; }
@@ -644,19 +745,12 @@
       .juice-link { width: 32px; height: 32px; }
       .brand { flex: 1; min-width: 0; gap: 6px; }
       .mobile-bar { display: flex; gap: 6px; flex: none; }
-      .mobile-bar button { padding: 7px 10px; font-size: 13px; }
-      .toolbar-group {
-        display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 4000;
-        grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px;
-        background: var(--panel); border-bottom: 1px solid var(--border);
-        box-shadow: 0 12px 30px rgba(0,0,0,.5);
-        max-height: calc(100dvh - 60px); overflow-y: auto;
-      }
-      header.menu-open .toolbar-group { display: grid; }
-      .toolbar-group button, .toolbar-group .file-btn {
-        white-space: normal; text-align: left; justify-content: flex-start;
-        font-size: 13px; padding: 10px; min-height: 42px;
-      }
+      .mobile-bar button, #menuBtn { padding: 7px 10px; font-size: 13px; height: auto; }
+      .toolbar-group { display: none; }
+      .menu-wrap { position: static; }
+      #appMenu { position: absolute; top: 100%; left: 0; right: 0; width: auto; border-radius: 0 0 10px 10px; max-height: calc(100dvh - 60px); }
+      #appMenu button, #appMenu a { padding: 10px 8px; font-size: 14px; }
+      .col-handle { display: none; }
 
       .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.15fr) minmax(0, 0.85fr); }
       aside {
@@ -674,15 +768,16 @@
       .viewer-pane { border-right: none; border-bottom: 1px solid var(--border); }
       .viewer-controls { padding: 6px 8px; }
       .heading-input-group { width: 100%; }
-      .heading-input-group button { flex: 1 1 0; white-space: normal; justify-content: center; text-align: center; min-height: 38px; font-size: 12px; }
+      .heading-input-group button { height: auto; flex: 1 1 calc(33% - 6px); white-space: normal; justify-content: center; text-align: center; min-height: 38px; font-size: 12px; }
       .compass-hud { top: 6px; padding: 4px 10px; gap: 10px; font-size: 11px; }
       .compass-val { font-size: 12.5px; }
       #travelArrow { top: calc(50% + 50px); font-size: 34px; }
       #svNextArrow { top: calc(50% + 22px); }
       #svPrevArrow { top: calc(50% + 108px); }
       .sv-arrow-btn svg { width: 44px; height: 25px; }
-      .map-legend { display: none; }
       #aimPrompt { width: calc(100% - 100px); font-size: 12.5px; }
+      #nadirPanel { left: 8px; right: 8px; width: auto; top: 8px; max-height: calc(100% - 16px); }
+      #nadirPanel.moved { width: calc(100vw - 16px); max-height: 70vh; }
       #dirInfo { width: calc(100% - 20px); font-size: 12px; max-height: calc(100% - 70px); overflow-y: auto; }
       .empty-state { padding: 16px; font-size: 13px; }
 
@@ -774,34 +869,55 @@
 <header>
   <div class="brand">
     <span><span class="f360-logo" aria-hidden="true"></span>Forward360</span>
-    <button id="helpBtn" title="Show the getting-started instructions" style="margin-left:6px;" aria-label="How to use">❔<span class="btn-label"> How to use</span></button>
+    <button id="helpBtn" class="icon-btn ic-help" title="How to use" aria-label="How to use"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 1 1 5.1 3.1c-1 .5-1.7 1.2-1.7 2.4v.6"/><circle cx="12" cy="18.6" r="0.9" fill="currentColor" stroke="none"/></svg></button>
     <a class="juice-link" href="https://buymeacoffee.com/kelvinahill" target="_blank" rel="noopener" title="Buy me some juice" aria-label="Buy me some juice"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M19 3 L23 3" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/><path d="M21 3 L18 14" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/><path d="M8 9 H24 L22 28 a2 2 0 0 1 -2 2 H12 a2 2 0 0 1 -2 -2 Z" fill="rgba(255,255,255,0.12)" stroke="#e5e7eb" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 14 H22.8 L21.4 28 a1.4 1.4 0 0 1 -1.4 1.3 H12 a1.4 1.4 0 0 1 -1.4 -1.3 Z" fill="#f59e0b"/><path d="M9.2 14 H22.8 L22.6 16 H9.4 Z" fill="#fbbf24"/><circle cx="24.5" cy="10" r="4.2" fill="#fb923c" stroke="#fff7ed" stroke-width="1"/><path d="M24.5 6.3 V13.7 M20.8 10 H28.2 M21.9 7.4 L27.1 12.6 M27.1 7.4 L21.9 12.6" stroke="#fed7aa" stroke-width="0.8"/></svg></a>
   </div>
   <div class="mobile-bar">
     <button id="photosBtn" aria-controls="photoDrawer" aria-expanded="false">📷 Photos</button>
-    <button id="menuBtn" aria-controls="toolbar" aria-expanded="false">☰ Menu</button>
   </div>
 
-  <div class="toolbar-group" id="toolbar">
-    <button id="extractVideoBtn" title="Extract geotagged 360° JPGs from a video and its GPX track">🎬 Extract JPGs from video</button>
-    <label class="file-btn primary" title="Open one 360° photo or a whole sequence (2:1 equirectangular JPGs)">
-      📂 Load 360° JPGs
-      <input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg,.json,application/json" multiple />
-    </label>
-
-    <button id="prevPhotoBtn" disabled title="Previous photo in sequence">◀ Prev</button>
-    <button id="nextPhotoBtn" disabled title="Next photo in sequence">Next ▶</button>
-    <button id="undoBtn" disabled title="Nothing to undo">↶ Undo</button>
-
-    <button id="toggleArrowsBtn" class="toggle-active" disabled title="Toggle simulated Street View forward/back arrows inside the 360° view">
-      🧭 Street View Arrows: ON
-    </button>
-
-    <button id="toggleInspectorBtn" disabled>🔍 Metadata Inspector</button>
-    <button id="downloadOneBtn" class="success" disabled>💾 Save Current JPG</button>
-    <button id="downloadAllBtn" disabled>📦 Download All Modified (.zip)</button>
-    <button id="publishGsvBtn" title="Publish the loaded photos to Google Street View">🌍 Publish to Street View</button>
-    <button id="myGsvBtn" title="See the photos on your Street View account: status, headings, links and delete">📋 My Street View photos</button>
+  <div class="toolbar-group" id="toolbar" role="toolbar" aria-label="Main tools">
+    <label class="file-btn icon-btn ic-file with-label" title="Load 360° JPGs (one photo or a whole sequence)" aria-label="Load 360° JPGs"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg><span class="ib-label">Load</span><input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg,.json,application/json" multiple /></label>
+    <button id="extractVideoBtn" class="icon-btn ic-file" title="Extract JPGs from video (360° video + GPX track)" aria-label="Extract JPGs from video"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <button id="prevPhotoBtn" class="icon-btn ic-nav" disabled title="Previous photo" aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="nextPhotoBtn" class="icon-btn ic-nav" disabled title="Next photo" aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="undoBtn" class="icon-btn ic-edit" disabled title="Undo (nothing to undo yet)" aria-label="Undo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <button id="downloadOneBtn" class="icon-btn ic-save" disabled title="Save current JPG (this photo, with your changes)" aria-label="Save current JPG"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="14" height="11" rx="1.5"/><circle cx="7" cy="7.5" r="1.3"/><path d="M3 13l4-4 3 3 2-2 4 4"/><path d="M19 10.5v9M15.8 16.5l3.2 3.2 3.2-3.2"/></svg></button>
+    <button id="downloadAllBtn" class="icon-btn ic-save" disabled title="Download all modified photos (.zip)" aria-label="Download all modified photos as a zip"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 2.5v1.5M11 4v1.5M9.5 5.5V7M11 7v1.5M9.5 8.5V10" stroke-width="1.5"/><rect x="8.6" y="10.5" width="3.3" height="3.5" rx="0.6"/><path d="M15 13.5v5.5M12.8 17l2.2 2.2 2.2-2.2" stroke-width="1.6"/></svg></button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <button id="publishGsvBtn" class="icon-btn ic-gsv" title="Publish to Street View" aria-label="Publish to Street View"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></button>
+    <button id="myGsvBtn" class="icon-btn ic-gsv" title="My Street View photos (status, headings, links and delete)" aria-label="My Street View photos"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></button>
+  </div>
+  <div class="menu-wrap">
+    <button id="menuBtn" aria-controls="appMenu" aria-expanded="false" title="Menu: all options" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg><span class="menu-label">Menu</span></button>
+    <nav id="appMenu" aria-label="All options">
+      <div class="am-h">Photos</div>
+      <button data-proxy="fileInput"><span class="am-ic ic-file"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span>Load 360° JPGs</button>
+      <button data-proxy="extractVideoBtn"><span class="am-ic ic-file"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span>Extract JPGs from video</button>
+      <button data-proxy="projectInput"><span class="am-ic">📂</span>Open project</button>
+      <button data-proxy="saveProjectBtn"><span class="am-ic">💾</span>Save project</button>
+      <div class="am-h">Move and edit</div>
+      <button data-proxy="prevPhotoBtn"><span class="am-ic ic-nav"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>Previous photo</button>
+      <button data-proxy="nextPhotoBtn"><span class="am-ic ic-nav"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>Next photo</button>
+      <button data-proxy="undoBtn"><span class="am-ic ic-edit"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>Undo <kbd>Ctrl+Z</kbd></button>
+      <button data-proxy="aimAllBtn"><span class="am-ic" style="color:#cbd5e1"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span>Aim all at next pin</button>
+      <button data-proxy="setForwardBtn"><span class="am-ic">🎯</span>Set forward view (as image centre)</button>
+      <button data-proxy="applyForwardAllBtn"><span class="am-ic">🔁</span>Replicate forward view on all photos</button>
+      <button data-proxy="toggleArrowsBtn" data-live-label="1"><span class="am-ic">➤</span><span class="am-text">Street View arrows</span></button>
+      <button data-proxy="nadirBtn" data-live-label="nadir"><span class="am-ic">⭕</span><span class="am-text">Nadir patch</span></button>
+      <button data-proxy="nadirSettingsBtn"><span class="am-ic">⚙</span>Nadir patch settings</button>
+      <button data-proxy="toggleInspectorBtn"><span class="am-ic">🔍</span>Metadata inspector</button>
+      <div class="am-h">Save and publish</div>
+      <button data-proxy="downloadOneBtn"><span class="am-ic ic-save"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="14" height="11" rx="1.5"/><circle cx="7" cy="7.5" r="1.3"/><path d="M3 13l4-4 3 3 2-2 4 4"/><path d="M19 10.5v9M15.8 16.5l3.2 3.2 3.2-3.2"/></svg></span>Save current JPG</button>
+      <button data-proxy="downloadAllBtn"><span class="am-ic ic-save"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 2.5v1.5M11 4v1.5M9.5 5.5V7M11 7v1.5M9.5 8.5V10" stroke-width="1.5"/><rect x="8.6" y="10.5" width="3.3" height="3.5" rx="0.6"/><path d="M15 13.5v5.5M12.8 17l2.2 2.2 2.2-2.2" stroke-width="1.6"/></svg></span>Download all modified (.zip)</button>
+      <button data-proxy="publishGsvBtn"><span class="am-ic ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span>Publish to Street View</button>
+      <button data-proxy="myGsvBtn"><span class="am-ic ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></span>My Street View photos</button>
+      <div class="am-h">Help</div>
+      <button data-proxy="helpBtn"><span class="am-ic ic-help"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 1 1 5.1 3.1c-1 .5-1.7 1.2-1.7 2.4v.6"/><circle cx="12" cy="18.6" r="0.9" fill="currentColor" stroke="none"/></svg></span>How to use</button>
+      <a href="https://buymeacoffee.com/kelvinahill" target="_blank" rel="noopener"><span class="am-ic">🧃</span>Buy me some juice</a>
+    </nav>
   </div>
 </header>
 
@@ -812,7 +928,10 @@
     <div class="sidebar-header">
       <span id="fileCountLabel">0 photos loaded</span>
       <div class="sidebar-actions">
-        <span title="Sorted alphabetically by filename">Sequence Order</span>
+        <select id="sortMode" class="sort-select" aria-label="Order of the photos" title="Order of the photos. It's the route: Previous and Next follow it, Aim all points each photo at the next one, and published photos are linked in this order.">
+          <option value="name">Sort: filename</option>
+          <option value="time">Sort: time taken</option>
+        </select>
         <label class="file-btn add-btn" title="Add more 360° JPGs to the current sequence">
           ➕ Add
           <input type="file" id="addFileInput" accept=".jpg,.jpeg,image/jpeg" multiple />
@@ -843,7 +962,7 @@
       <button id="viewCrosshair" style="display:none;" title="Set forward view as image centre" aria-label="Set forward view as image centre"></button>
       <div id="alignToast"></div>
       <div class="empty-state" id="emptyState">
-        <p>Click <strong>🎬 Extract JPGs from video</strong> above to make a sequence from a 360° video and its GPX track, or <strong>📂 Load 360° JPGs</strong> to open a sequence you already have or a single 360° photo. Your photos stay on your device until you choose to publish them.</p>
+        <p>Click <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</strong> at the top to open a sequence of 360° JPGs or a single 360° photo, or <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Extract JPGs from video</strong> to make a sequence from a 360° video and its GPX track. Your photos stay on your device until you choose to publish them.</p>
       </div>
 
 
@@ -859,16 +978,54 @@
 
     <div class="viewer-controls">
       <div class="heading-input-group">
-        <button id="aimAllBtn" disabled title="Point every photo's forward view towards the next pin on the map">🧭 Aim all at next pin</button>
-        <button id="setForwardBtn" disabled class="primary" title="Make the spot under the crosshair the forward view (or click the crosshair)">🎯 Set forward view as image centre</button>
-        <button id="applyForwardAllBtn" disabled title="Give every photo the same forward view as this one (the same spot in the picture, and the same tilt). Useful when the camera was fixed in place on a video walk. Each photo keeps its own direction on the map.">🔁 Use this forward view for all photos</button>
+        <button id="setForwardBtn" disabled class="primary" title="Set forward view as image centre: make the spot under the crosshair this photo's forward view (or click the crosshair)">🎯 Set view</button>
+        <button id="applyForwardAllBtn" disabled title="Replicate this forward view on all photos: gives every photo the same forward view as this one (the same spot in the picture, and the same tilt). Useful when the camera was fixed in place on a video walk. Each photo keeps its own direction on the map.">🔁 Replicate view</button>
+        <button id="toggleArrowsBtn" class="tgl on" role="switch" aria-checked="true" disabled title="Street View arrows: show or hide the simulated forward/back arrows in the 360° view, like the ones Google shows between connected photos (on)">Arrows <span class="sw" aria-hidden="true"></span></button>
+        <button id="toggleInspectorBtn" disabled title="Metadata inspector: show this photo's location, direction and other data saved in the file">🔍 Metadata</button>
+        <span class="tgl-group"><button id="nadirBtn" class="tgl" role="switch" aria-checked="false" disabled title="Nadir patch: turn on or off adding your logo or a plain disc at the bottom of photos, covering the tripod or pole (off)">Nadir <span class="sw" aria-hidden="true"></span></button><button id="nadirSettingsBtn" class="tgl-gear" disabled title="Nadir patch settings: logo, colour, size, direction and which photos" aria-label="Nadir patch settings">⚙</button></span>
       </div>
+    </div>
+    <div id="nadirPanel" role="dialog" aria-labelledby="nadirTitle">
+      <h4 title="Drag to move"><span><span id="nadirTitle">⭕ Nadir patch</span><span class="drag-hint">⠿ drag to move</span></span><button class="modal-x" id="nadirClose" title="Close" aria-label="Close nadir patch">✕</button></h4>
+      <div style="margin:0 0 6px;">Covers the tripod or pole at the bottom of each photo with your logo or a plain disc.</div>
+      <label class="nadir-check"><input type="checkbox" id="nadirOn" /> <strong>Add a nadir patch when downloading or publishing</strong></label>
+      <div class="nadir-row"><select id="nadirScope" aria-label="Which photos get the patch"></select></div>
+      <p class="nadir-note" style="margin-top:0;">Only photos loaded in Forward360 now, and only when you download or publish them. Photos already on Google Maps are never changed.</p>
+      <div class="nadir-row nadir-preview-wrap">
+        <canvas id="nadirPreview" width="168" height="168" aria-label="Nadir patch preview"></canvas>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <button id="nadirLogoBtn">🖼 Choose logo…</button>
+          <button id="nadirLogoRemove" style="display:none;">Remove logo</button>
+          <input type="file" id="nadirLogoInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;" />
+        </div>
+      </div>
+      <div class="nadir-row">
+        <label class="nadir-check"><input type="checkbox" id="nadirBgOn" checked /> Background disc</label>
+        <input type="color" id="nadirBg" value="#111827" aria-label="Background disc colour" />
+      </div>
+      <div class="nadir-row">
+        <span>Size</span><input type="range" id="nadirSize" min="8" max="40" step="1" value="20" aria-label="Nadir patch size" /><span id="nadirSizeLabel"></span>
+      </div>
+      <div class="nadir-row">
+        <select id="nadirOrient" aria-label="Which way the logo faces">
+          <option value="travel">Top of logo faces the direction of travel</option>
+          <option value="north">Top of logo faces north</option>
+          <option value="custom">Turn the logo to any angle</option>
+        </select>
+      </div>
+      <div class="nadir-row" id="nadirAngleRow" style="display:none;">
+        <span>Turn</span><input type="range" id="nadirAngle" min="-180" max="180" step="1" value="0" aria-label="Turn the logo" /><span id="nadirAngleLabel" style="min-width:34px;text-align:right;"></span>
+        <div class="nadir-note" style="margin:0;width:100%;">Measured clockwise from the direction of travel (the forward view). Look down while you turn it.</div>
+      </div>
+      <div class="nadir-row"><button id="nadirLookDown">👇 Look down to check</button></div>
+      <p class="nadir-note">Saving or publishing with a patch re-saves each photo at high quality; your original files aren't changed. Google allows a logo in the bottom quarter of a 360° photo (or the top, not both).</p>
     </div>
   </section>
 
   <!-- Right Map Pane -->
   <section class="map-pane">
     <div id="map"></div>
+    <button id="aimAllBtn" class="map-ctl-btn" disabled title="Aim all at next pin: point every photo's direction of travel (its green line) towards the next photo's pin on the map, as a starting point for a sequence. You can still fine-tune each photo afterwards." aria-label="Aim all at next pin"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><span>Aim all</span></button>
     <div id="dirInfo" role="dialog" aria-labelledby="dirInfoTitle">
       <h4 id="dirInfoTitle">The green dot/line: Direction of travel</h4>
       <p>The green line shows the direction of travel and should roughly follow the dotted connector between photos. Click <b>Aim all at next pin</b> to reset all directions, or move the green dot to adjust individual photos.</p>
@@ -882,11 +1039,14 @@
       <span class="aim-tip" id="aimPromptTip"></span>
       <div class="aim-actions"><button id="aimPromptDone">Done</button></div>
     </div>
-    <div class="map-legend">
+    <details class="map-legend" id="mapLegend">
+      <summary title="Show what the map's colours mean"><span class="legend-dots"><span class="dot" style="background:#3b82f6;"></span><span class="dot" style="background:#10b981;"></span><span class="dot" style="background:#f97316;"></span></span>Map legend</summary>
+      <div class="legend-body">
       <div><span class="dot" style="background:#3b82f6;"></span>Active Photo Pin (drag to move)</div>
       <div><span class="dot" style="background:#10b981;"></span>Direction of travel (drag its dot to point it along the way ahead)<span class="dir-hidden-note"> · zoom in to see it</span></div>
       <div><span class="dot" style="background:#f97316;"></span>Where you're looking now (the view cone)</div>
-    </div>
+      </div>
+    </details>
   </section>
 </div>
 
@@ -910,13 +1070,13 @@
     <h2 id="splashTitle"><span class="f360-logo" aria-hidden="true"></span>Forward360</h2>
     <p class="splash-lead">Turn 360° photos and videos into correctly positioned, correctly oriented Google Street View images. Your photos stay on your device until you choose to publish them.</p>
     <div class="splash-steps">
-      <div class="splash-step"><div class="icon">📂</div><div><strong>Upload or extract</strong><span>Upload a single 360° photo or a whole sequence of 360° JPGs, or extract geotagged 360° JPGs from a 360° video and its GPX track at the spacing you choose<span class="hosted-only"> (with the free <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">desktop version</a>)</span>.</span></div></div>
-      <div class="splash-step"><div class="icon">🎯</div><div><strong>Position and orient</strong><span>Check each photo's place on the map and set its forward view, for a whole sequence or a single 360° photo.</span></div></div>
-      <div class="splash-step"><div class="icon">🌍</div><div><strong>Publish</strong><span>Upload to Google Street View, link the photos into a connected path, and manage what you've published.</span></div></div>
+      <div class="splash-step"><div class="icon ic-file"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></div><div><strong>Upload or extract</strong><span>Upload a single 360° photo or a whole sequence of 360° JPGs, or extract geotagged 360° JPGs from a 360° video and its GPX track at the spacing you choose<span class="hosted-only"> (with the free <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">desktop version</a>)</span>.</span></div></div>
+      <div class="splash-step"><div class="icon" style="color:#f87171"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></div><div><strong>Position and orient</strong><span>Check each photo's place on the map and set its forward view, for a whole sequence or a single 360° photo.</span></div></div>
+      <div class="splash-step"><div class="icon ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></div><div><strong>Publish</strong><span>Upload to Google Street View, link the photos into a connected path, and manage what you've published.</span></div></div>
     </div>
     <div class="modal-footer">
       <label><input type="checkbox" id="splashDontShow" /> Don't show this again</label>
-      <span class="vx-buttons"><button id="splashHelpBtn">❔ How to use</button><button class="primary" id="splashCloseBtn">Get started</button></span>
+      <span class="vx-buttons"><button id="splashHelpBtn"><span class="inl"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 1 1 5.1 3.1c-1 .5-1.7 1.2-1.7 2.4v.6"/><circle cx="12" cy="18.6" r="0.9" fill="currentColor" stroke="none"/></svg></span> How to use</button><button class="primary" id="splashCloseBtn">Get started</button></span>
     </div>
     <p class="app-links">Free and open source (AGPL-3.0) · <a href="https://github.com/views360/forward360" target="_blank" rel="noopener">Source code</a> · <a href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">Privacy</a><span class="hosted-only"> · <a href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">Desktop version</a></span></p>
   </div>
@@ -954,16 +1114,19 @@
         <li><a href="#help-extract" data-help-jump="help-extract">Extract JPGs from a 360° video</a></li>
         <li><a href="#help-forward" data-help-jump="help-forward">Set the forward view</a></li>
         <li><a href="#help-single" data-help-jump="help-single">A single 360° photo</a></li>
+        <li><a href="#help-nadir" data-help-jump="help-nadir">Nadir patch (logo or tripod cap)</a></li>
         <li><a href="#help-publish" data-help-jump="help-publish">Publish to Google Street View</a></li>
       </ul>
     </nav>
 
+    <p class="vx-note"><strong>Finding your way:</strong> the tools are the coloured icons along the top: point at one to see its name. <strong>☰ Menu</strong> on the right lists every option by name. Drag the handles between the photo list, the viewer and the map to make a panel wider or narrower (double-click a handle to reset).</p>
+
     <h3 class="help-h" id="help-extract">1. Extract JPGs from a 360° video</h3>
-    <p class="vx-note">Skip this part if you already have 360° JPGs, a sequence or a single photo: load them with <strong>📂 Load 360° JPGs</strong> instead.</p>
+    <p class="vx-note">Skip this part if you already have 360° JPGs, a sequence or a single photo: load them with <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load 360° JPGs</strong> instead.</p>
     <p class="vx-note hosted-only">Extraction runs FFmpeg on your computer, so it needs the free desktop version, which includes FFmpeg: download it for <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Windows.zip">Windows</a> or <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Mac.zip">Mac</a>, unzip it, and double-click the Start Forward360 launcher inside. Everything else works here in the browser.</p>
     <ol>
       <li>Open the desktop version with its launcher (<strong>Start Forward360</strong>). It needs <a class="gsv-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> or <a class="gsv-link" href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> installed, because it runs a small helper on your computer, a local web server, for the video and Google sign-in; if neither is installed, the launcher explains what to do. FFmpeg is included in the Windows and Mac downloads.</li>
-      <li>Click <strong>🎬 Extract JPGs from video</strong> and choose the GPX track and the 360° video recorded with it.</li>
+      <li>Click <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Extract JPGs from video</strong> and choose the GPX track and the 360° video recorded with it.</li>
       <li>Check the summary, then choose the image interval (1–10 metres) and whether to save the images in one folder or in batches of 25. Leave <strong>Pick the sharpest frame near each spot</strong> selected: it swaps blurry frames for a sharper one a moment before or after, and leaves out frames that are nearly black.</li>
       <li>Compare the sharpening options on the preview, pick one, and click <strong>Start extraction</strong>. The JPGs are saved in a <strong>“&lt;video name&gt;_GSV_360”</strong> folder next to the app and open in the app when finished.</li>
     </ol>
@@ -971,12 +1134,13 @@
 
     <h3 class="help-h" id="help-forward">2. Set the forward view</h3>
     <ol>
-      <li>For a sequence, click <strong>🧭 Aim all at next pin</strong> to set an initial forward view for all images, pointing each one towards the next pin on the map. (For a single photo, see the section below instead.)</li>
-      <li>Next, check each image in turn. If the white <strong>Forward View</strong> arrow isn't on the road ahead, drag the view until the road ahead is under the crosshair in the middle, then click the crosshair or the <strong>🎯 Set forward view as image centre</strong> button.</li>
+      <li>First check the order of the photos: it's the route. <strong>Previous</strong> and <strong>Next</strong> follow it, <strong>Aim all</strong> points each photo at the next one, and published photos are linked in this order. Choose <strong>Sort: filename</strong> or <strong>Sort: time taken</strong> at the top of the photo list (time taken uses the time saved in each photo, which helps if files were renamed or came from two cameras; photos without one are listed last).</li>
+      <li>For a sequence, click <strong>Aim all</strong> (top of the map, next to the search box) to set an initial forward view for all images, pointing each one towards the next pin on the map. (For a single photo, see the section below instead.)</li>
+      <li>Next, check each image in turn. If the white <strong>Forward View</strong> arrow isn't on the road ahead, drag the view until the road ahead is under the crosshair in the middle, then click the crosshair or the <strong>🎯 Set view</strong> button (set forward view as image centre).</li>
       <li><strong>Two parts to the direction:</strong> on the map, the green dot and line tell Google which compass direction your forward view faces, so the photo lines up with the map. Point it along the road or path ahead (<strong>Aim all at next pin</strong> sets it for you). Get this right and, in Street View, the arrow to the next photo sits on the road ahead; get it wrong and the arrow points off to the side. The orange cone shows where you're looking now, and moving the dot doesn't change the picture itself. The forward view (the crosshair in the image view) is separate: it corrects rotation in that one photo, for example if the camera turned or drifted while recording. Neither changes the other.</li>
-      <li>If the camera was fixed in the same position all the way (on a helmet or pole, say), set the forward view on one photo and click <strong>🔁 Use this forward view for all photos</strong>. Each photo keeps its own direction on the map. Then check a few.</li>
-      <li>Made a mistake? Click <strong>↶ Undo</strong> or press Ctrl+Z (Cmd+Z on a Mac) to undo moves and forward-view changes, one step at a time.</li>
-      <li>When the forward view is correct for all images, download all modified images using the <strong>📦 Download All Modified (.zip)</strong> button.</li>
+      <li>If the camera was fixed in the same position all the way (on a helmet or pole, say), set the forward view on one photo and click <strong>🔁 Replicate view</strong>. Each photo keeps its own direction on the map. Then check a few.</li>
+      <li>Made a mistake? Click <strong><span class="inl ic-edit"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span> Undo</strong> or press Ctrl+Z (Cmd+Z on a Mac) to undo moves and forward-view changes, one step at a time.</li>
+      <li>When the forward view is correct for all images, download all modified images using the <strong><span class="inl ic-save"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 2.5v1.5M11 4v1.5M9.5 5.5V7M11 7v1.5M9.5 8.5V10" stroke-width="1.5"/><rect x="8.6" y="10.5" width="3.3" height="3.5" rx="0.6"/><path d="M15 13.5v5.5M12.8 17l2.2 2.2 2.2-2.2" stroke-width="1.6"/></svg></span> Download all modified (.zip)</strong> button at the top.</li>
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
 
@@ -984,7 +1148,7 @@
 
     <h3 class="help-h" id="help-single">A single 360° photo</h3>
     <ol>
-      <li>Load it with <strong>📂 Load 360° JPGs</strong>. It must be a 2:1 equirectangular 360° image.</li>
+      <li>Load it with <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load 360° JPGs</strong>. It must be a 2:1 equirectangular 360° image.</li>
       <li><strong>Position:</strong> if it has no GPS position, click the map where it was taken. To move it, drag its pin on the map. If it's far away, type the place into <strong>Search for a place</strong> on the map, pick it, and click <strong>Move the current photo here</strong>. Switch the map to <strong>Satellite</strong> (top right) to place it precisely.</li>
       <li><strong>Orient:</strong> this takes two parts, because the photo and the map each need to know which way is forward. First, drag the photo so a recognisable feature (a building, a gate, the path ahead) is under the crosshair, and click the crosshair: that sets the forward view <em>in the photo</em>. A note then appears over the map: drag the green dot (or simply click that same feature on the map) so the orange camera-view cone is consistent with the image's forward view. That sets the forward direction <em>on the map</em>.</li>
       <li><strong>Looking up or down:</strong> the forward view can start tilted, for example looking down from a tower. Tilt the view to the angle you want before clicking the crosshair (tilts under 5° count as level). Forward360 and other 360° viewers that read this setting open the photo at that angle. Google Maps may open it level when people find the photo themselves, but Forward360's Open links include the tilt.</li>
@@ -992,12 +1156,23 @@
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
 
+    <h3 class="help-h" id="help-nadir">Nadir patch (logo or tripod cap)</h3>
+    <ol>
+      <li>Click the <strong>Nadir</strong> switch under the photo to cover the tripod or pole at the bottom of each photo with your logo or a plain disc. Its settings open with it; the <strong>⚙</strong> beside the switch opens them again.</li>
+      <li>Click <strong>Choose logo…</strong> to pick a PNG or JPG (a round logo with a transparent background works best), or leave it out for a plain disc. Choose the disc colour and size, and whether the top of the logo faces the direction of travel, north, or any angle you choose (useful for a single photo: look down and turn it until it's the right way up).</li>
+      <li>Choose which photos get it: all the photos loaded in Forward360, or just one. It's only added when you download or publish them, and photos already on Google Maps are never changed. <strong>Publish to Street View</strong> shows how many photos will get it before you publish.</li>
+      <li>Click <strong>👇 Look down to check</strong> to see it in the viewer. Drag the panel by its title to move it out of the way, over the map if you like. Your settings are remembered in this browser.</li>
+      <li>Adding a patch re-saves each photo at high quality; your original files aren't changed. Google allows a logo in the bottom quarter of a 360° photo (or the top, not both).</li>
+      <li>On a phone or tablet, very large photos may be too big to redraw. Forward360 tells you if that happens, and those photos are saved or published without the patch. A computer is the most reliable choice.</li>
+    </ol>
+    <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
+
     <h3 class="help-h" id="help-publish">3. Publish to Google Street View</h3>
     <ol>
-      <li>Click <strong>🌍 Publish to Street View</strong><span class="desktop-only">. The first time, follow the steps shown to connect your own free Google Cloud project, then sign in with Google.</span><span class="hosted-only"> and sign in with the Google account you want the photos published under. Google asks you to allow Forward360 to publish and manage your Street View photos.</span></li>
+      <li>Click <strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</strong><span class="desktop-only">. The first time, follow the steps shown to connect your own free Google Cloud project, then sign in with Google.</span><span class="hosted-only"> and sign in with the Google account you want the photos published under. Google asks you to allow Forward360 to publish and manage your Street View photos.</span></li>
       <li>Look at <strong>Check before publishing</strong>: it points out photos with no position, photos on top of each other, big gaps and photos far from the rest, with a button to go to each one.</li>
       <li>Choose whether to connect the photos in a chain, and optionally join the start or end to a photo you published before. Then click <strong>Publish</strong>. Your forward-view changes are included, even if you haven't downloaded them. Leave <strong>Re-save each photo so its centre is the forward view</strong> selected: Google Maps opens each photo facing the centre of the image, so this is what makes it open facing your forward view.</li>
-      <li>Google reviews each photo before it goes live, and links can take up to 4 days to appear. Check progress, headings and links, or delete uploads, with <strong>📋 My Street View photos</strong> in the toolbar. Deleting also takes time: deleted photos can show in Google Maps as empty black images until Google catches up. After deleting photos from a sequence, click <strong>Re-send headings &amp; links</strong> for that sequence to link the photos that are now next to each other.</li>
+      <li>Google reviews each photo before it goes live, and links can take up to 4 days to appear. Check progress, headings and links, or delete uploads, with <strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></span> My Street View photos</strong> in the toolbar. Deleting also takes time: deleted photos can show in Google Maps as empty black images until Google catches up. After deleting photos from a sequence, click <strong>Re-send headings &amp; links</strong> for that sequence to link the photos that are now next to each other.</li>
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
     <div class="modal-footer">
@@ -1020,6 +1195,19 @@
         <button id="savedIgnoreBtn">Start from image centre</button>
         <button class="primary" id="savedUseBtn">Use saved forward view</button>
       </span>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="nadirPhoneModal" role="dialog" aria-modal="true" aria-labelledby="nadirPhoneTitle">
+  <div class="modal">
+    <h2 id="nadirPhoneTitle">📱 Nadir patch on a phone or tablet</h2>
+    <p>To add the patch, Forward360 has to redraw each whole photo. Photos from most 360° cameras are very large, and phone and tablet browsers often can't redraw images that big.</p>
+    <p>If a photo is too large, Forward360 will tell you, and that photo will be saved or published without the patch. For the most reliable results, add nadir patches on a computer.</p>
+    <p id="nadirPhoneBig" class="vx-warn" style="display:none;"></p>
+    <div class="modal-footer">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--muted);"><input type="checkbox" id="nadirPhoneHide" /> Don't show this again</label>
+      <button class="primary" id="nadirPhoneOk">OK</button>
     </div>
   </div>
 </div>
@@ -1957,7 +2145,7 @@ function updateUndoBtn() {
   const b = document.getElementById("undoBtn");
   if (!b) return;
   b.disabled = !undoStack.length;
-  b.title = undoStack.length ? `Undo: ${undoStack[undoStack.length - 1].label} (Ctrl+Z)` : "Nothing to undo";
+  b.title = undoStack.length ? `Undo: ${undoStack[undoStack.length - 1].label} (Ctrl+Z)` : "Undo (nothing to undo yet)";
 }
 function clearUndo() { undoStack.length = 0; updateUndoBtn(); }
 function refreshAfterBulkChange() {
@@ -1967,7 +2155,7 @@ function refreshAfterBulkChange() {
   rebuildMapPins();
   updateCameraAndOverlays();
   updateInspector();
-  document.getElementById("downloadAllBtn").disabled = !state.photos.some(q => q.modified);
+  document.getElementById("downloadAllBtn").disabled = !canDownloadAll();
   scheduleAutosave();
 }
 function undoLast() {
@@ -2092,7 +2280,7 @@ async function openProjectFile(file) {
   state.pendingProject = data;
   hideRestoreBanner();
   if (!state.photos.length) {
-    alert(`Project opened (${data.photos.length} photo${data.photos.length === 1 ? "" : "s"}).\n\nNow load the same photos with 📂 Load 360° JPGs: their positions, forward views and tilts will be restored automatically.`);
+    alert(`Project opened (${data.photos.length} photo${data.photos.length === 1 ? "" : "s"}).\n\nNow load the same photos with Load 360° JPGs (the folder icon at the top): their positions, forward views and tilts will be restored automatically.`);
     return;
   }
   const n = applyProject(data, state.photos);
@@ -2200,17 +2388,43 @@ function showAlignToast(msg, note) {
   alignToastTimer = setTimeout(() => el.classList.remove("show"), note ? 6000 : 2200);
 }
 
-  async function exportUpdatedJpeg(photo) {
+  // Plain export: new location/direction data only, picture untouched (no quality loss).
+  async function exportTaggedOnly(photo) {
     const buf = await photo.file.arrayBuffer();
     return new Blob([buildTaggedJpeg(new Uint8Array(buf), photo)], { type: "image/jpeg" });
   }
 
-  // Re-save a photo so the centre of the picture is the forward view: shift the equirectangular image
-  // sideways (it wraps around), re-encode it, and tag it with heading = forward view and no correction.
-  // Photos already centred on the forward view are exported unchanged (no quality loss).
-  async function exportForwardCentred(photo) {
-    const offset = norm180(photo.yawOffset || 0);
-    if (Math.abs(offset) < 0.05) return { blob: await exportUpdatedJpeg(photo), heading: exportHeading(photo) };
+  // Downloads. With a nadir patch the picture is redrawn; if this device can't, say so rather than quietly leaving it out.
+  async function exportUpdatedJpeg(photo) {
+    if (!nadirFor(photo)) return exportTaggedOnly(photo);
+    const r = await renderEditedJpeg(photo, false);
+    if (r.failed) throw new Error(`${photo.name}: this device couldn't redraw a photo this large (${photo.width || "?"} × ${photo.height || "?"} pixels), so the nadir patch couldn't be added. Try Forward360 on a computer, or turn the nadir patch off to download without it.`);
+    return r.blob;
+  }
+
+  // Publishing. centre = re-save so the picture's centre is the forward view. If the picture can't be
+  // redrawn on this device, the photo is sent with only its data updated and the result says so.
+  async function exportForUpload(photo, centre) {
+    const offset = centre ? norm180(photo.yawOffset || 0) : 0;
+    if (!nadirFor(photo) && Math.abs(offset) < 0.05) return { blob: await exportTaggedOnly(photo), heading: exportHeading(photo) };
+    const r = await renderEditedJpeg(photo, centre);
+    if (r.failed) return { blob: await exportTaggedOnly(photo), heading: exportHeading(photo), resaveFailed: Math.abs(offset) >= 0.05, nadirFailed: nadirFor(photo) };
+    return r;
+  }
+  async function exportForwardCentred(photo) { return exportForUpload(photo, true); }
+
+  // Only one full-size photo is redrawn at a time, so publishing several at once doesn't run out of memory.
+  let editChain = Promise.resolve();
+  function renderEditedJpeg(photo, centre) {
+    const job = editChain.then(() => renderEditedJpegNow(photo, centre));
+    editChain = job.catch(() => {});
+    return job;
+  }
+
+  // Redraw a photo: optionally shift it so the forward view is in the middle (it wraps around), add the
+  // nadir patch, re-encode at high quality, and tag it.
+  async function renderEditedJpegNow(photo, centre) {
+    const offset = centre ? norm180(photo.yawOffset || 0) : 0;
     const bitmap = await createImageBitmap(photo.file);
     const w = bitmap.width, h = bitmap.height;
     const canvas = document.createElement("canvas");
@@ -2220,8 +2434,8 @@ function showAlignToast(msg, note) {
     // brings the forward view (offset degrees left of centre) to the middle.
     const shift = Math.round((offset / 360) * w);
     ctx.drawImage(bitmap, shift, 0);
-    ctx.drawImage(bitmap, shift > 0 ? shift - w : shift + w, 0);
-    // Some computers can't hold a canvas this big and quietly produce a blank picture instead of an error.
+    if (shift) ctx.drawImage(bitmap, shift > 0 ? shift - w : shift + w, 0);
+    // Some devices can't hold a canvas this big and quietly produce a blank picture instead of an error.
     // Compare a tiny copy of the result with a tiny copy of the original before trusting it.
     const brightness = src => {
       const t = document.createElement("canvas"); t.width = 64; t.height = 32;
@@ -2232,15 +2446,115 @@ function showAlignToast(msg, note) {
     };
     const before = brightness(bitmap), after = brightness(canvas);
     bitmap.close();
-    if (before > 8 && after < before * 0.25) {
-      canvas.width = canvas.height = 0;
-      return { blob: await exportUpdatedJpeg(photo), heading: exportHeading(photo), resaveFailed: true };
+    if (before > 8 && after < before * 0.25) { canvas.width = canvas.height = 0; return { failed: true }; }
+    const out = centre ? { ...photo, yawOffset: 0, width: w, height: h } : photo;
+    if (nadirFor(photo)) {
+      try { applyNadir(ctx, w, h, exportHeading(out), nadirTopBearing(photo)); }
+      catch (err) { canvas.width = canvas.height = 0; return { failed: true }; }
     }
-    const jpeg = await new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error("Couldn't re-save the photo")), "image/jpeg", 0.95));
+    let jpeg;
+    try { jpeg = await new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error("Couldn't re-save the photo")), "image/jpeg", 0.95)); }
+    catch (err) { canvas.width = canvas.height = 0; return { failed: true }; }
     canvas.width = canvas.height = 0; // free the memory
-    const centred = { ...photo, yawOffset: 0, width: w, height: h };
-    const bytes = buildTaggedJpeg(new Uint8Array(await jpeg.arrayBuffer()), centred);
-    return { blob: new Blob([bytes], { type: "image/jpeg" }), heading: exportHeading(centred), resaved: true };
+    const bytes = buildTaggedJpeg(new Uint8Array(await jpeg.arrayBuffer()), out);
+    return { blob: new Blob([bytes], { type: "image/jpeg" }), heading: exportHeading(out), resaved: true, nadir: nadirFor(photo) };
+  }
+
+  // =========================================================================
+  // NADIR PATCH: a logo or plain disc over the tripod at the bottom of each photo
+  // =========================================================================
+  const NADIR_KEY = "forward360.nadir";
+  const nadir = Object.assign({ on: false, logo: null, bgOn: true, bg: "#111827", size: 20, orient: "travel", angle: 0, scope: "all", onlyKey: null },
+    (() => { try { return JSON.parse(localStorage.getItem(NADIR_KEY) || "{}"); } catch (e) { return {}; } })());
+  const NADIR_S = 1024;                      // the patch is drawn at 1024 × 1024 and sampled from there
+  const nadirPatch = document.createElement("canvas");
+  nadirPatch.width = nadirPatch.height = NADIR_S;
+  let nadirPatchData = null, nadirLogoImg = null;
+
+  function nadirActive() { return !!(nadir.on && (nadir.logo || nadir.bgOn)); }
+  // Which photos get the patch: every photo loaded in Forward360, or just one chosen photo.
+  function nadirFor(photo) { return nadirActive() && !!photo && (nadir.scope !== "one" || nadir.onlyKey === photoKey(photo)); }
+  function nadirTopBearing(photo) {
+    if (nadir.orient === "north") return 0;
+    return norm360((photo.heading || 0) + (nadir.orient === "custom" ? (nadir.angle || 0) : 0));
+  }
+  function saveNadirSettings() {
+    try { localStorage.setItem(NADIR_KEY, JSON.stringify(nadir)); }
+    catch (e) { const keep = nadir.logo; nadir.logo = null; try { localStorage.setItem(NADIR_KEY, JSON.stringify(nadir)); } catch (e2) {} nadir.logo = keep; }
+  }
+
+  function drawNadirPatch() {
+    const c = nadirPatch.getContext("2d"), S = NADIR_S;
+    c.clearRect(0, 0, S, S);
+    c.save();
+    c.beginPath(); c.arc(S / 2, S / 2, S / 2 - 1, 0, Math.PI * 2); c.clip();
+    if (nadir.bgOn) { c.fillStyle = nadir.bg; c.fillRect(0, 0, S, S); }
+    if (nadir.logo && nadirLogoImg && nadirLogoImg.naturalWidth) {
+      // On a background disc, fit the logo inside the circle; on its own (usually a round logo), fill the circle.
+      const box = nadir.bgOn ? S * 0.68 : S;
+      const k = Math.min(box / nadirLogoImg.naturalWidth, box / nadirLogoImg.naturalHeight);
+      const lw = nadirLogoImg.naturalWidth * k, lh = nadirLogoImg.naturalHeight * k;
+      c.imageSmoothingQuality = "high";
+      c.drawImage(nadirLogoImg, (S - lw) / 2, (S - lh) / 2, lw, lh);
+    }
+    c.restore();
+    nadirPatchData = c.getImageData(0, 0, S, S).data;
+    const pv = document.getElementById("nadirPreview");
+    if (pv) { const pc = pv.getContext("2d"); pc.clearRect(0, 0, pv.width, pv.height); pc.drawImage(nadirPatch, 0, 0, pv.width, pv.height); }
+    if (nadirPreview.tex) nadirPreview.tex.needsUpdate = true;
+  }
+
+  function loadNadirLogo() {
+    return new Promise(res => {
+      if (!nadir.logo) { nadirLogoImg = null; return res(); }
+      const img = new Image();
+      img.onload = () => { nadirLogoImg = img; res(); };
+      img.onerror = () => { nadirLogoImg = null; res(); };
+      img.src = nadir.logo;
+    });
+  }
+
+  // Paint the patch into the bottom of an equirectangular picture. centreBearing = compass bearing of the
+  // picture's centre; topBearing = the bearing the top of the logo faces. The patch looks like a flat
+  // disc lying on the ground under the camera, size = its radius in degrees from straight down.
+  function applyNadir(ctx, w, h, centreBearing, topBearing) {
+    if (!nadirPatchData) drawNadirPatch();
+    const S = NADIR_S, P = nadirPatchData, deg = Math.PI / 180;
+    const alpha = Math.min(40, Math.max(5, nadir.size));
+    const tanA = Math.tan(alpha * deg);
+    const y0 = Math.max(0, Math.floor(h * (1 - alpha / 180)) - 2);
+    const bandH = h - y0;
+    const img = ctx.getImageData(0, y0, w, bandH);
+    const d = img.data;
+    const sinA = new Float32Array(w), cosA = new Float32Array(w);
+    for (let x = 0; x < w; x++) {
+      const a = (centreBearing + ((x + 0.5) / w - 0.5) * 360 - topBearing) * deg;
+      sinA[x] = Math.sin(a); cosA[x] = Math.cos(a);
+    }
+    const half = (S - 1) / 2;
+    for (let yy = 0; yy < bandH; yy++) {
+      const phi = 180 - ((y0 + yy + 0.5) / h) * 180;  // degrees up from straight down
+      if (phi >= alpha + 0.5) continue;
+      const rho = Math.tan(phi * deg) / tanA;
+      if (rho > 1.01) continue;
+      let o = yy * w * 4;
+      for (let x = 0; x < w; x++, o += 4) {
+        const px = (rho * sinA[x] + 1) * half, py = (1 - rho * cosA[x]) * half;
+        const x0 = px | 0, y1 = py | 0;
+        if (x0 < 0 || y1 < 0 || x0 >= S - 1 || y1 >= S - 1) continue;
+        const fx = px - x0, fy = py - y1;
+        const i00 = (y1 * S + x0) * 4, i10 = i00 + 4, i01 = i00 + S * 4, i11 = i01 + 4;
+        const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
+        const a00 = P[i00 + 3] * w00, a10 = P[i10 + 3] * w10, a01 = P[i01 + 3] * w01, a11 = P[i11 + 3] * w11;
+        const A = a00 + a10 + a01 + a11;            // 0..255
+        if (A < 0.5) continue;
+        const inv = 1 / A, k = A / 255, ik = 1 - k;
+        d[o]     = d[o] * ik     + (P[i00] * a00 + P[i10] * a10 + P[i01] * a01 + P[i11] * a11) * inv * k;
+        d[o + 1] = d[o + 1] * ik + (P[i00 + 1] * a00 + P[i10 + 1] * a10 + P[i01 + 1] * a01 + P[i11 + 1] * a11) * inv * k;
+        d[o + 2] = d[o + 2] * ik + (P[i00 + 2] * a00 + P[i10 + 2] * a10 + P[i01 + 2] * a01 + P[i11 + 2] * a11) * inv * k;
+      }
+    }
+    ctx.putImageData(img, 0, y0);
   }
 
   // Returns the JPEG bytes with fresh EXIF (GPS, heading, capture time) and XMP (GPano) segments.
@@ -2416,6 +2730,7 @@ function showAlignToast(msg, note) {
     const currentLookBearing = norm360(active.heading + state.cameraYawDeg);
 
     updateTravelArrow();
+    if (nadirPreview) updateNadirPreview();
     updateMapCone(active, currentLookBearing);
     updateStreetViewArrows();
   }
@@ -2495,9 +2810,21 @@ function updateStreetViewArrows() {
   const map = L.map("map", {
     center: [51.505, -0.09],
     zoom: 16,
-    layers: [satLayer]
+    layers: [satLayer],
+    zoomControl: false
   });
-  L.control.layers({ "Satellite": satLayer, "OpenStreetMap": osmLayer }).addTo(map);
+  // Laid out like Google Maps: search top left, layers and the legend bottom left, Aim all and zoom bottom right.
+  // (Leaflet stacks bottom-corner controls upwards, so each is added before the one that sits above it.)
+  const MapButtonControl = L.Control.extend({
+    onAdd() {
+      const el = this.options.el;
+      L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el);
+      return el;
+    }
+  });
+  new MapButtonControl({ position: "bottomleft", el: document.getElementById("mapLegend") }).addTo(map);
+  L.control.layers({ "Satellite": satLayer, "OpenStreetMap": osmLayer }, null, { position: "bottomleft" }).addTo(map);
+  L.control.zoom({ position: "bottomright" }).addTo(map);
 
   let markersLayer = L.layerGroup().addTo(map);
   let coneLayer = L.layerGroup().addTo(map);
@@ -2615,7 +2942,7 @@ function updateStreetViewArrows() {
   function markModified(photo) {
     if (photo) photo.modified = true;
     renderFileList();
-    document.getElementById("downloadAllBtn").disabled = !state.photos.some(p => p.modified);
+    document.getElementById("downloadAllBtn").disabled = !canDownloadAll();
     scheduleAutosave();
   }
 
@@ -2685,7 +3012,9 @@ function updateStreetViewArrows() {
   "downloadOneBtn",
   "aimAllBtn",
   "setForwardBtn",
-  "saveProjectBtn"
+  "saveProjectBtn",
+  "nadirBtn",
+  "nadirSettingsBtn"
 ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = false;
@@ -2735,6 +3064,7 @@ function updateStreetViewArrows() {
   renderFileList();
   rebuildMapPins();
   updateInspector();
+  syncNadirUi();
 }
 
 
@@ -2820,6 +3150,42 @@ function updateStreetViewArrows() {
   document.addEventListener("keydown", e => { if (e.key === "Escape" && helpModal.classList.contains("open")) closeHelp(); });
 
   const sortByName = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true });
+
+  // ---- Photo order: by filename, or by the time each photo was taken (EXIF DateTimeOriginal) ----
+  let sortMode = (() => { try { return localStorage.getItem("forward360.sort") === "time" ? "time" : "name"; } catch (e) { return "name"; } })();
+  function photoTakenMs(p) {
+    const t = p.exifExtra && p.exifExtra.dateTimeOriginal;
+    const m = t && /^(\d{4}):(\d\d):(\d\d)[ T](\d\d):(\d\d):(\d\d)/.exec(t);
+    if (!m) return null;
+    const ms = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
+    return isNaN(ms) || +m[1] < 1990 ? null : ms;
+  }
+  // Photos without a capture time go after the rest; ties (same second) fall back to the filename.
+  function comparePhotos(a, b) {
+    if (sortMode === "time") {
+      const ta = photoTakenMs(a), tb = photoTakenMs(b);
+      if (ta !== null && tb !== null && ta !== tb) return ta - tb;
+      if ((ta === null) !== (tb === null)) return ta === null ? 1 : -1;
+    }
+    return sortByName(a, b);
+  }
+  function sortPhotos() { state.photos.sort(comparePhotos); }
+  function untimedCount() { return state.photos.filter(p => photoTakenMs(p) === null).length; }
+  document.getElementById("sortMode").value = sortMode;
+  document.getElementById("sortMode").addEventListener("change", e => {
+    sortMode = e.target.value;
+    try { localStorage.setItem("forward360.sort", sortMode); } catch (err) {}
+    if (!state.photos.length) return;
+    const active = state.photos[state.activeIndex];
+    const before = state.photos.map(photoKey).join("|");
+    sortPhotos();
+    const changed = before !== state.photos.map(photoKey).join("|");
+    selectPhoto(Math.max(0, state.photos.indexOf(active)));
+    const missing = sortMode === "time" ? untimedCount() : 0;
+    showAlignToast(changed ? `✓ Sorted by ${sortMode === "time" ? "time taken" : "filename"}` : `Already in ${sortMode === "time" ? "time" : "filename"} order`,
+      missing ? `${missing} photo${missing === 1 ? " has" : "s have"} no capture time, so ${missing === 1 ? "it's" : "they're"} listed last, by filename.` :
+      (changed ? "If you used Aim all, click it again so each photo points at its new next photo." : ""));
+  });
 
   async function readPhoto(file) {
     // Metadata lives at the start of a JPEG, so only read the first 4 MB; the full file is read on export.
@@ -2951,7 +3317,7 @@ function updateStreetViewArrows() {
     if (!files.length) {
       if (projectFiles.length && state.pendingProject) {
         if (state.photos.length) { const n = applyProject(state.pendingProject, state.photos); alert(`Restored ${n} of the ${state.pendingProject.photos.length} photos in the project.`); }
-        else alert("Project opened. Now load the same photos with 📂 Load 360° JPGs: their positions, forward views and tilts will be restored automatically.");
+        else alert("Project opened. Now load the same photos with Load 360° JPGs (the folder icon at the top): their positions, forward views and tilts will be restored automatically.");
       }
       return;
     }
@@ -2968,6 +3334,7 @@ function updateStreetViewArrows() {
 
     state.photos.forEach(p => URL.revokeObjectURL(p.url));
     state.photos = keep;
+    sortPhotos();
     state.activeIndex = -1;
     clearUndo();
     await setUpLoadedPhotos(state.photos.slice());
@@ -2981,7 +3348,7 @@ function updateStreetViewArrows() {
     if (wasEmpty) maybeShowHelpOnFirstLoad();
   });
 
-  // Add photos to the existing sequence (kept in filename order)
+  // Add photos to the existing sequence (kept in the chosen order)
   document.getElementById("addFileInput").addEventListener("change", async e => {
     const files = Array.from(e.target.files);
     e.target.value = "";
@@ -2998,7 +3365,7 @@ function updateStreetViewArrows() {
     read.filter(p => !added.includes(p)).forEach(p => URL.revokeObjectURL(p.url));
     if (!added.length && read.length) return;
     state.photos.push(...added);
-    state.photos.sort(sortByName);
+    sortPhotos();
     await setUpLoadedPhotos(added);
     restoreForLoaded(added);
 
@@ -3073,7 +3440,7 @@ function updateStreetViewArrows() {
       if (idx < state.activeIndex) state.activeIndex--;
       selectPhoto(state.activeIndex, true);
     }
-    document.getElementById("downloadAllBtn").disabled = !state.photos.some(ph => ph.modified);
+    document.getElementById("downloadAllBtn").disabled = !canDownloadAll();
   }
 
   function resetToEmpty() {
@@ -3083,7 +3450,7 @@ function updateStreetViewArrows() {
     document.getElementById("viewCrosshair").style.display = "none";
     [
       "prevPhotoBtn", "nextPhotoBtn", "toggleArrowsBtn", "toggleInspectorBtn",
-      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn"
+      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn"
     ].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
     clearUndo();
     hideRestoreBanner();
@@ -3115,8 +3482,7 @@ function updateStreetViewArrows() {
     }
   });
   map.addControl(new SearchControl());
-  // Leaflet has no top-centre corner, so lift the search box out of the left corner and centre it over the map
-  (() => { const el = document.querySelector(".map-search"); el.classList.add("map-search-top"); map.getContainer().appendChild(el); })();
+  new MapButtonControl({ position: "topleft", el: document.getElementById("aimAllBtn") }).addTo(map);
   let lastSearchPlace = null;
   const searchResults = document.getElementById("mapSearchResults");
   function showMoveHere(place) {
@@ -3245,8 +3611,10 @@ function updateStreetViewArrows() {
 
   document.getElementById("toggleArrowsBtn").addEventListener("click", e => {
     state.showSvArrows = !state.showSvArrows;
-    e.target.textContent = `🧭 Street View Arrows: ${state.showSvArrows ? "ON" : "OFF"}`;
-    e.target.classList.toggle("toggle-active", state.showSvArrows);
+    const b = e.currentTarget;
+    b.classList.toggle("on", state.showSvArrows);
+    b.setAttribute("aria-checked", String(state.showSvArrows));
+    b.title = b.title.replace(/\((on|off)\)$/, state.showSvArrows ? "(on)" : "(off)");
     updateStreetViewArrows();
   });
 
@@ -3260,7 +3628,7 @@ function updateStreetViewArrows() {
   function setMenu(open) {
     headerEl.classList.toggle("menu-open", open);
     menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.textContent = open ? "✕ Close" : "☰ Menu";
+    if (open) syncAppMenu();
   }
   function setDrawer(open) {
     photoDrawer.classList.toggle("open", open);
@@ -3270,14 +3638,93 @@ function updateStreetViewArrows() {
   menuBtn.addEventListener("click", () => { setDrawer(false); setMenu(!headerEl.classList.contains("menu-open")); });
   photosBtn.addEventListener("click", () => { setMenu(false); setDrawer(!photoDrawer.classList.contains("open")); });
   drawerScrim.addEventListener("click", () => setDrawer(false));
-  // Close the menu once something in it is chosen (after the click has done its job, so file pickers still open)
-  document.getElementById("toolbar").addEventListener("click", e => {
-    if (headerEl.classList.contains("menu-open") && e.target.closest("button, label")) setTimeout(() => setMenu(false), 300);
+  // Each menu item presses the matching button (or opens the matching file picker), so they always behave the same.
+  // Items mirror their button: greyed out when it is, and the arrows item shows ON/OFF.
+  function syncAppMenu() {
+    document.querySelectorAll("#appMenu [data-proxy]").forEach(item => {
+      const target = document.getElementById(item.dataset.proxy);
+      if (!target) return;
+      item.disabled = !!target.disabled;
+      if (item.dataset.liveLabel === "nadir") item.querySelector(".am-text").textContent = `Nadir patch: ${target.classList.contains("on") ? "ON" : "OFF"}`;
+      else if (item.dataset.liveLabel) item.querySelector(".am-text").textContent = `Street View arrows: ${target.classList.contains("on") ? "ON" : "OFF"}`;
+    });
+  }
+  document.getElementById("appMenu").addEventListener("click", e => {
+    const item = e.target.closest("button[data-proxy], a");
+    if (!item) return;
+    if (item.dataset.proxy) {
+      const target = document.getElementById(item.dataset.proxy);
+      if (target && !target.disabled) target.click();
+    }
+    setMenu(false);
   });
   document.addEventListener("click", e => {
-    if (headerEl.classList.contains("menu-open") && !headerEl.contains(e.target)) setMenu(false);
+    if (headerEl.classList.contains("menu-open") && !e.target.closest(".menu-wrap")) setMenu(false);
   });
+
+  // ---- Adjustable panel widths: drag the handles between the photo list, the viewer and the map ----
+  (() => {
+    const ws = document.querySelector(".workspace"), side = document.getElementById("photoDrawer"), mapPane = document.querySelector(".map-pane");
+    const KEY = "forward360.columns";
+    const mk = which => {
+      const h = document.createElement("div");
+      h.className = "col-handle"; h.dataset.which = which;
+      h.title = "Drag to resize the panels (double-click to reset)";
+      h.setAttribute("role", "separator"); h.setAttribute("aria-orientation", "vertical");
+      ws.appendChild(h); return h;
+    };
+    const hSide = mk("side"), hMap = mk("map");
+    let cols = null;
+    try { cols = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    const narrow = () => window.matchMedia("(max-width: 820px), (max-width: 1000px) and (max-height: 520px)").matches;
+    const MIN_SIDE = 170, MIN_VIEW = 320, MIN_MAP = 260;
+    function apply() {
+      if (narrow()) { ws.style.gridTemplateColumns = ""; return place(); }
+      if (cols) {
+        const W = ws.clientWidth;
+        let sw = Math.max(MIN_SIDE, Math.min(cols.side, W * 0.4));
+        let mw = Math.max(MIN_MAP, Math.min(cols.map, W - sw - MIN_VIEW));
+        ws.style.gridTemplateColumns = `${Math.round(sw)}px minmax(${MIN_VIEW}px, 1fr) ${Math.round(mw)}px`;
+      } else ws.style.gridTemplateColumns = "";
+      place();
+    }
+    function place() {
+      const wr = ws.getBoundingClientRect();
+      hSide.style.left = (side.getBoundingClientRect().right - wr.left) + "px";
+      hMap.style.left = (mapPane.getBoundingClientRect().left - wr.left) + "px";
+    }
+    let drag = null;
+    const down = e => {
+      const h = e.currentTarget;
+      drag = { which: h.dataset.which, id: e.pointerId, h,
+               side: side.getBoundingClientRect().width, map: mapPane.getBoundingClientRect().width };
+      h.setPointerCapture(e.pointerId); h.classList.add("dragging"); document.body.classList.add("col-resizing");
+      e.preventDefault();
+    };
+    const move = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const wr = ws.getBoundingClientRect(), x = e.clientX - wr.left;
+      cols = { side: drag.side, map: drag.map };
+      if (drag.which === "side") cols.side = Math.max(MIN_SIDE, Math.min(x, wr.width - drag.map - MIN_VIEW));
+      else cols.map = Math.max(MIN_MAP, Math.min(wr.width - x, wr.width - drag.side - MIN_VIEW));
+      apply();
+    };
+    const up = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag.h.classList.remove("dragging"); document.body.classList.remove("col-resizing"); drag = null;
+      try { localStorage.setItem(KEY, JSON.stringify(cols)); } catch (err) {}
+    };
+    [hSide, hMap].forEach(h => {
+      h.addEventListener("pointerdown", down); h.addEventListener("pointermove", move);
+      h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+      h.addEventListener("dblclick", () => { cols = null; try { localStorage.removeItem(KEY); } catch (e) {} apply(); });
+    });
+    window.addEventListener("resize", apply);
+    if (window.ResizeObserver) new ResizeObserver(place).observe(ws);
+    apply();
+  })();
   document.addEventListener("keydown", e => { if (e.key === "Escape") { setMenu(false); setDrawer(false); } });
+  menuBtn.addEventListener("keydown", e => { if (e.key === "ArrowDown") { setMenu(true); const f = document.querySelector("#appMenu button:not(:disabled)"); if (f) f.focus(); } });
   // Choosing a photo in the drawer closes it so the photo can be seen
   document.getElementById("fileList").addEventListener("click", e => {
     if (photoDrawer.classList.contains("open") && e.target.closest(".file-item") && !e.target.closest(".remove-btn")) setDrawer(false);
@@ -3303,7 +3750,7 @@ function updateStreetViewArrows() {
   });
 
   document.getElementById("downloadAllBtn").addEventListener("click", async () => {
-    const modifiedPhotos = state.photos.filter(p => p.modified);
+    const modifiedPhotos = state.photos.filter(p => p.modified || nadirFor(p));
     if (!modifiedPhotos.length) return;
     const zip = new JSZip();
     try {
@@ -3312,6 +3759,184 @@ function updateStreetViewArrows() {
     const content = await zip.generateAsync({ type: "blob" });
     downloadBlob(content, "Forward360-modified-photos.zip");
   });
+
+  function canDownloadAll() { return state.photos.length > 0 && state.photos.some(q => q.modified || nadirFor(q)); }
+
+  // ---- Nadir patch: preview in the viewer, settings panel, phone warning ----
+  // The preview is a flat disc just below the camera, attached to the photo sphere so it turns with the
+  // picture. A flat disc seen from the centre covers exactly the same area as the patch painted on export.
+  var nadirPreview = { mesh: null, tex: null };
+  function updateNadirPreview() {
+    const photo = state.photos[state.activeIndex];
+    if (!nadirFor(photo)) { if (nadirPreview.mesh) nadirPreview.mesh.visible = false; return; }
+    if (!nadirPreview.mesh) {
+      if (!nadirPatchData) drawNadirPatch();
+      nadirPreview.tex = new THREE.CanvasTexture(nadirPatch);
+      const N = 96, pos = new Float32Array((N + 2) * 3), uv = new Float32Array((N + 2) * 2), idx = [];
+      for (let k = 0; k < N; k++) idx.push(0, k + 1, k + 2);
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+      g.setIndex(idx);
+      const m = new THREE.MeshBasicMaterial({ map: nadirPreview.tex, transparent: true, depthTest: false, side: THREE.DoubleSide });
+      nadirPreview.mesh = new THREE.Mesh(g, m);
+      nadirPreview.mesh.renderOrder = 5;
+      nadirPreview.N = N;
+      sphereMesh.add(nadirPreview.mesh);
+    }
+    const N = nadirPreview.N, g = nadirPreview.mesh.geometry;
+    const pos = g.attributes.position.array, uv = g.attributes.uv.array;
+    const depth = 200, R = depth * Math.tan(Math.min(40, Math.max(5, nadir.size)) * Math.PI / 180);
+    // In the sphere's own frame, picture column u faces (cos 2πu, sin 2πu) in x/z.
+    const uT = (nadirTopBearing(photo) - exportHeading(photo)) / 360 + 0.5, psi = 2 * Math.PI * uT;
+    const tx = Math.cos(psi), tz = Math.sin(psi), rx = -Math.sin(psi), rz = Math.cos(psi);
+    const put = (i, lx, ly) => {
+      pos[i * 3] = R * (lx * rx + ly * tx); pos[i * 3 + 1] = -depth; pos[i * 3 + 2] = R * (lx * rz + ly * tz);
+      uv[i * 2] = (lx + 1) / 2; uv[i * 2 + 1] = (ly + 1) / 2;
+    };
+    put(0, 0, 0);
+    for (let k = 0; k <= N; k++) { const t = (k / N) * Math.PI * 2; put(k + 1, Math.cos(t), Math.sin(t)); }
+    g.attributes.position.needsUpdate = true; g.attributes.uv.needsUpdate = true;
+    g.computeBoundingSphere();
+    nadirPreview.mesh.visible = true;
+  }
+
+  const isPhoneLike = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || window.matchMedia("(pointer: coarse)").matches;
+  function maybeWarnNadirPhone() {
+    if (!isPhoneLike() || localStorage.getItem("forward360.hideNadirPhone") === "1") return;
+    const big = state.photos.filter(p => (p.width || 0) * (p.height || 0) > 16.7e6);
+    const el = document.getElementById("nadirPhoneBig");
+    if (big.length) {
+      const mp = Math.round(Math.max(...big.map(p => p.width * p.height)) / 1e6);
+      el.textContent = `${big.length === state.photos.length ? "Your photos are" : `${big.length} of your photos are`} up to ${mp} megapixels, which is more than many phones can redraw.`;
+      el.style.display = "";
+    } else el.style.display = "none";
+    document.getElementById("nadirPhoneModal").classList.add("open");
+  }
+  document.getElementById("nadirPhoneOk").addEventListener("click", () => {
+    if (document.getElementById("nadirPhoneHide").checked) localStorage.setItem("forward360.hideNadirPhone", "1");
+    document.getElementById("nadirPhoneModal").classList.remove("open");
+  });
+
+  function syncNadirUi() {
+    const $n = id => document.getElementById(id);
+    $n("nadirOn").checked = nadir.on;
+    $n("nadirBgOn").checked = nadir.bgOn;
+    $n("nadirBg").value = nadir.bg;
+    $n("nadirBg").disabled = !nadir.bgOn;
+    $n("nadirSize").value = nadir.size;
+    $n("nadirSizeLabel").textContent = `${nadir.size}° (${Math.round(nadir.size / 180 * 100)}% of the height)`;
+    $n("nadirOrient").value = nadir.orient;
+    $n("nadirAngleRow").style.display = nadir.orient === "custom" ? "" : "none";
+    $n("nadirAngle").value = nadir.angle || 0;
+    $n("nadirAngleLabel").textContent = `${nadir.angle || 0}°`;
+    $n("nadirLogoRemove").style.display = nadir.logo ? "" : "none";
+    $n("nadirLogoBtn").textContent = nadir.logo ? "🖼 Change logo…" : "🖼 Choose logo…";
+    // Scope choices: all loaded photos, the photo already chosen, or the photo on screen now
+    const active = state.photos[state.activeIndex];
+    const chosen = nadir.onlyKey && state.photos.find(p => photoKey(p) === nadir.onlyKey);
+    const opts = [["all", `All ${state.photos.length} photo${state.photos.length === 1 ? "" : "s"} loaded in Forward360`]];
+    if (chosen) opts.push(["chosen", `Only ${chosen.name}`]);
+    if (active && active !== chosen) opts.push(["current", `Only this photo (${active.name})`]);
+    const sel = $n("nadirScope");
+    sel.innerHTML = opts.map(([v, t]) => `<option value="${v}">${escapeHtml(t)}</option>`).join("");
+    sel.value = nadir.scope === "one" && chosen ? "chosen" : "all";
+    const n = state.photos.filter(nadirFor).length;
+    const nb = $n("nadirBtn");
+    nb.classList.toggle("on", nadirActive());
+    nb.setAttribute("aria-checked", String(nadirActive()));
+    nb.title = "Nadir patch: turn on or off adding your logo or a plain disc at the bottom of photos, covering the tripod or pole " +
+      (nadirActive() ? `(on: ${n === state.photos.length && nadir.scope !== "one" ? "all photos" : `${n} photo${n === 1 ? "" : "s"}`})` : "(off)");
+    if (state.photos.length) $n("downloadAllBtn").disabled = !canDownloadAll();
+  }
+  function nadirChanged() { saveNadirSettings(); drawNadirPatch(); syncNadirUi(); updateNadirPreview(); }
+
+  // The switch turns the patch on or off (opening the settings when it's switched on); the gear opens the settings.
+  document.getElementById("nadirBtn").addEventListener("click", () => {
+    nadir.on = !nadirActive();
+    if (nadir.on && !nadir.logo && !nadir.bgOn) nadir.bgOn = true; // something to show
+    nadirChanged();
+    if (nadir.on) { document.getElementById("nadirPanel").classList.add("show"); maybeWarnNadirPhone(); }
+  });
+  document.getElementById("nadirSettingsBtn").addEventListener("click", () => document.getElementById("nadirPanel").classList.toggle("show"));
+  // Drag the panel by its title bar, anywhere in the window (over the map, say), so the photo stays visible.
+  (() => {
+    const panel = document.getElementById("nadirPanel"), bar = panel.querySelector("h4");
+    let start = null;
+    const place = (x, y) => {
+      const w = panel.offsetWidth, h = panel.offsetHeight;
+      panel.style.left = Math.min(Math.max(0, x), window.innerWidth - Math.min(w, 120)) + "px";
+      panel.style.top = Math.min(Math.max(0, y), window.innerHeight - 40) + "px";
+    };
+    bar.addEventListener("pointerdown", e => {
+      if (e.target.closest("button")) return;
+      const r = panel.getBoundingClientRect();
+      if (panel.parentElement !== document.body) document.body.appendChild(panel); // so it can leave the viewer
+      panel.classList.add("moved");
+      place(r.left, r.top);
+      start = { dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId };
+      bar.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    bar.addEventListener("pointermove", e => { if (start && e.pointerId === start.id) place(e.clientX - start.dx, e.clientY - start.dy); });
+    const end = e => {
+      if (!start || e.pointerId !== start.id) return;
+      start = null;
+      try { sessionStorage.setItem("forward360.nadirPos", JSON.stringify({ l: panel.style.left, t: panel.style.top })); } catch (err) {}
+    };
+    bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+    // Put it back where it was last left during this visit
+    try {
+      const pos = JSON.parse(sessionStorage.getItem("forward360.nadirPos") || "null");
+      if (pos) { document.body.appendChild(panel); panel.classList.add("moved"); panel.style.left = pos.l; panel.style.top = pos.t; }
+    } catch (err) {}
+    window.addEventListener("resize", () => { if (panel.classList.contains("moved")) place(parseFloat(panel.style.left) || 0, parseFloat(panel.style.top) || 0); });
+  })();
+  document.getElementById("nadirClose").addEventListener("click", () => document.getElementById("nadirPanel").classList.remove("show"));
+  ["pointerdown", "mousedown", "touchstart", "wheel"].forEach(ev =>
+    document.getElementById("nadirPanel").addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+  document.getElementById("nadirOn").addEventListener("change", e => {
+    nadir.on = e.target.checked; nadirChanged();
+    if (nadir.on) maybeWarnNadirPhone();
+  });
+  document.getElementById("nadirBgOn").addEventListener("change", e => { nadir.bgOn = e.target.checked; nadirChanged(); });
+  document.getElementById("nadirBg").addEventListener("input", e => { nadir.bg = e.target.value; nadirChanged(); });
+  document.getElementById("nadirSize").addEventListener("input", e => { nadir.size = Number(e.target.value); nadirChanged(); });
+  document.getElementById("nadirScope").addEventListener("change", e => {
+    const v = e.target.value, active = state.photos[state.activeIndex];
+    if (v === "all") nadir.scope = "all";
+    else if (v === "current" && active) { nadir.scope = "one"; nadir.onlyKey = photoKey(active); }
+    else nadir.scope = "one";
+    nadirChanged();
+  });
+  document.getElementById("nadirOrient").addEventListener("change", e => { nadir.orient = e.target.value; nadirChanged(); });
+  document.getElementById("nadirAngle").addEventListener("input", e => { nadir.angle = Number(e.target.value); nadirChanged(); });
+  document.getElementById("nadirLookDown").addEventListener("click", () => {
+    state.cameraPitchDeg = -85; updateCameraAndOverlays();
+    // On a phone the panel covers the photo, so get it out of the way
+    if (window.matchMedia("(max-width: 760px)").matches) document.getElementById("nadirPanel").classList.remove("show");
+  });
+  document.getElementById("nadirLogoBtn").addEventListener("click", () => document.getElementById("nadirLogoInput").click());
+  document.getElementById("nadirLogoRemove").addEventListener("click", async () => { nadir.logo = null; await loadNadirLogo(); nadirChanged(); });
+  document.getElementById("nadirLogoInput").addEventListener("change", async e => {
+    const f = e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    // Keep a 1024-pixel copy of the logo, so it fits in the browser's storage and loads quickly.
+    const url = URL.createObjectURL(f);
+    const img = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = url; });
+    URL.revokeObjectURL(url);
+    if (!img || !img.naturalWidth) { alert("Couldn't open that image. Try a PNG or JPG file."); return; }
+    const k = Math.min(1, NADIR_S / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    nadir.logo = c.toDataURL("image/png");
+    await loadNadirLogo();
+    if (!nadir.on) { nadir.on = true; maybeWarnNadirPhone(); }
+    nadirChanged();
+  });
+  loadNadirLogo().then(() => { drawNadirPatch(); syncNadirUi(); updateNadirPreview(); });
 
   function downloadBlob(blob, name) {
     const a = document.createElement("a");
@@ -3850,10 +4475,10 @@ function updateStreetViewArrows() {
     if (usable.length) {
       if (state.photos.some(p => p.modified) &&
           !confirm("Open the new frames in the app? Unsaved changes to the photos currently loaded will be lost.")) {
-        html += `<p>The frames weren't opened in the app. You can load them from the folder with <strong>📂 Load 360° JPGs</strong>.</p>`;
+        html += `<p>The frames weren't opened in the app. You can load them from the folder with <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load 360° JPGs</strong>.</p>`;
       } else {
         vxOpenInApp(usable);
-        html += `<p>The frames are open in the app. Check the forward view of each one, then use <strong>📦 Download All Modified</strong> for any you change.</p>`;
+        html += `<p>The frames are open in the app. Check the forward view of each one, then use <strong><span class="inl ic-save"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 2.5v1.5M11 4v1.5M9.5 5.5V7M11 7v1.5M9.5 8.5V10" stroke-width="1.5"/><rect x="8.6" y="10.5" width="3.3" height="3.5" rx="0.6"/><path d="M15 13.5v5.5M12.8 17l2.2 2.2 2.2-2.2" stroke-width="1.6"/></svg></span> Download all modified</strong> for any you change.</p>`;
       }
     }
     $("vxDoneMsg").innerHTML = html;
@@ -3871,6 +4496,7 @@ function updateStreetViewArrows() {
       fileHeading: meta.heading,
       savedByThisApp: true
     }));
+    sortPhotos();
     state.activeIndex = -1;
     clearUndo();
     state.pendingProject = null;
@@ -4188,6 +4814,7 @@ function updateStreetViewArrows() {
     $("gsvRepublishLabel").textContent = `Publish the ${nAgain} photo${nAgain > 1 ? "s" : ""} recorded as already published again`;
     $("gsvPubSummary").innerHTML = [
       ["Ready to publish", `${ok.length} of ${state.photos.length} loaded photo${state.photos.length === 1 ? "" : "s"}`],
+      ["Nadir patch", (() => { const n = ok.filter(nadirFor).length; return n ? `added to ${n === ok.length ? (n === 1 ? "this photo" : `all ${n} of these photos`) : `${n} of these photos`}` : "none"; })()],
       // Visitors using the website's built-in sign-in share one allowance, so the figure means nothing to them
       ...(HOSTED && HOSTED_GOOGLE_CLIENT_ID ? [] : [["Daily allowance", `uses about ${calls} of your 2,000 Street View API requests for today`]])
     ].map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>`).join("");
@@ -4277,7 +4904,7 @@ function updateStreetViewArrows() {
     let done = 0, failure = null, next = 0;
     const t0 = performance.now();
     $("gsvRunMsg").textContent = `Uploading ${ok.length} photos to Google…`;
-    let throttled = false, waiting = null, resaveFailed = 0;
+    let throttled = false, waiting = null, resaveFailed = 0, nadirFailed = 0;
     const say = msg => { $("gsvRunDetail").textContent = msg; };
     const worker = async (workerNo) => {
       while (!gsv.cancel && !failure && next < ok.length) {
@@ -4287,8 +4914,9 @@ function updateStreetViewArrows() {
           try {
             if (waiting) await waiting;
             // includes your forward-view corrections; optionally re-saved so the centre is the forward view
-            const ex = rotate ? await exportForwardCentred(p) : { blob: await exportUpdatedJpeg(p), heading: exportHeading(p) };
+            const ex = await exportForUpload(p, rotate);
             if (ex.resaveFailed) resaveFailed++;
+            if (ex.nadirFailed) nadirFailed++;
             const photo = await (await vxApi(`/api/gsv/upload?lat=${p.lat}&lng=${p.lon}`, { method: "PUT", body: ex.blob })).json();
             p.gsvPhotoId = photo.photoId.id;
             results[i] = { name: p.name, photoId: p.gsvPhotoId, lat: p.lat, lon: p.lon, heading: Number(ex.heading.toFixed(2)), forward: Number(norm360(p.heading).toFixed(2)), pitch: Math.round(p.viewPitch || 0), resaved: !!ex.resaved };
@@ -4322,6 +4950,7 @@ function updateStreetViewArrows() {
     else if (gsv.cancel) html += `<p>Stopped after ${run.photos.length} of ${ok.length} photos.</p>`;
     if (run.photos.length) {
       html += `<p>✓ ${run.photos.length} photo${run.photos.length === 1 ? "" : "s"} uploaded to Google Street View.</p>`;
+      if (nadirFailed) html += `<p class="vx-warn">⚠ ${nadirFailed} photo${nadirFailed > 1 ? "s were" : " was"} published without the nadir patch, because this device couldn't redraw photos this large. To add it, delete ${nadirFailed > 1 ? "them" : "it"} in 📋 My Street View photos and publish again from a computer.</p>`;
       if (resaveFailed) html += `<p class="vx-warn">⚠ ${resaveFailed} photo${resaveFailed > 1 ? "s" : ""} couldn't be re-saved with the forward view at the centre (this computer's browser couldn't handle images this large), so ${resaveFailed > 1 ? "they were" : "it was"} sent unchanged instead. ${resaveFailed > 1 ? "They'll" : "It'll"} still face the right way in Street View.</p>`;
       const wantsLinks = run.chain || run.joinStart || run.joinEnd || run.continueFrom || run.continueTo;
       {
