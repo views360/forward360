@@ -282,7 +282,7 @@
 
     .sidebar-actions { display: flex; align-items: center; gap: 6px; }
     .add-btn { padding: 3px 8px; font-size: 11.5px; }
-    .sort-select { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 4px; font-size: 11.5px; max-width: 128px; cursor: pointer; }
+    .sort-select { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 4px; font-size: 11.5px; max-width: 140px; cursor: pointer; }
     .pub-check { margin: 0 0 12px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
     .pub-check h4 { margin: 0 0 6px; font-size: 13px; }
     .pub-check.ok { border-color: rgba(34,197,94,.5); color: #bbf7d0; }
@@ -521,6 +521,7 @@
     #levelPanel { position: absolute; top: 10px; right: 10px; z-index: 1200; display: none; width: 300px; max-height: calc(100% - 80px); overflow-y: auto;
       background: rgba(23, 26, 33, 0.97); border: 1px solid #38bdf8; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 12px 14px; font-size: 12.5px; line-height: 1.45; color: var(--text); }
     #levelPanel.show { display: block; }
+    #levelBtn.level-open { border-color: #38bdf8; color: #7dd3fc; }
     #levelPanel h4 { margin: 0 0 8px; font-size: 13.5px; color: #7dd3fc; display: flex; justify-content: space-between; align-items: center; }
     #levelPanel .modal-x { position: static; }
     #levelPanel .nadir-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
@@ -603,10 +604,10 @@
     #map { --ctl: 32px; }
     /* Same height for buttons and fields throughout */
     .heading-input-group button, .project-bar button, .project-bar .file-btn, .sidebar-header .file-btn { height: 32px; box-sizing: border-box; }
-    .heading-input-group { gap: 5px; }
-    .heading-input-group button { padding-left: 9px; padding-right: 9px; }
+    .heading-input-group { gap: 4px; }
+    .heading-input-group button { padding-left: 7px; padding-right: 7px; font-size: 12px; }
     .heading-input-group button.tgl { gap: 6px; }
-    .tgl-group .tgl-gear { padding: 6px 8px; }
+    .tgl-group .tgl-gear { padding: 6px 7px; }
     .map-legend { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.5; box-shadow: 0 2px 8px rgba(0,0,0,.35); max-width: min(330px, calc(100vw - 112px)); }
     .map-legend summary { height: calc(var(--ctl) - 2px); display: flex; align-items: center; gap: 7px; padding: 0 11px; cursor: pointer; color: var(--text); font-size: 12.5px; list-style: none; white-space: nowrap; }
     .map-legend summary::-webkit-details-marker { display: none; }
@@ -641,8 +642,9 @@
     #map .leaflet-control-layers-expanded { color: var(--text); padding: 6px 10px; }
     #map .leaflet-control-layers-expanded label { margin: 3px 0; }
     .map-ctl-btn { height: var(--ctl); padding: 0 11px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,.35); color: var(--text); font-size: 12.5px; gap: 6px; }
-    .map-ctl-btn svg { color: #f87171; }
-    .map-ctl-btn:disabled svg { color: inherit; }
+    .map-ctl-btn .aim-ic { font-size: 15px; line-height: 1; }
+    .map-ctl-btn:disabled .aim-ic { filter: grayscale(1); opacity: .6; }
+    #setForwardBtn .sv-ic { display: inline-flex; vertical-align: -3px; }
     #map .map-search { height: auto; }
     .map-search form { height: calc(var(--ctl) - 8px); }
     .map-search input, .map-search button { height: 100%; box-sizing: border-box; }
@@ -731,7 +733,30 @@
     .modal .help-toc li { margin: 2px 0; }
     .help-toc a, .help-top { color: #93c5fd; text-decoration: none; cursor: pointer; }
     .help-toc a:hover, .help-top:hover { text-decoration: underline; }
-    .help-top { display: block; text-align: right; font-size: 12px; margin: -6px 0 4px; }
+    .help-top { display: block; text-align: right; font-size: 12px; margin: 2px 0 4px; }
+    /* How to use: a manual grouped by panel, with search */
+    #helpModal .modal { width: min(700px, calc(100vw - 32px)); }
+    .help-search { position: sticky; top: calc(-1 * var(--mpad-y)); z-index: 2; background: var(--panel); padding: 6px 0 8px; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+    #helpSearch { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+    #helpSearch:focus { outline: none; border-color: var(--accent); }
+    #helpSearchInfo { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .help-toc-grid { columns: 2; column-gap: 18px; }
+    @media (max-width: 560px) { .help-toc-grid { columns: 1; } }
+    .hsec { margin: 0 0 6px; }
+    .hsec .help-h { font-size: 15px; border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-top: 18px; }
+    .hsec-intro { color: var(--muted); font-size: 12.5px; margin: 4px 0 6px; }
+    .hitem { padding: 6px 0 2px; }
+    .hitem h4 { margin: 0 0 2px; font-size: 13.5px; color: var(--text); }
+    .hitem p, .hitem ul, .hitem ol { margin: 0 0 6px; }
+    .hitem ul, .hitem ol { padding-left: 20px; }
+    .hitem mark { background: rgba(250, 204, 21, .35); color: inherit; border-radius: 2px; padding: 0 1px; }
+    #helpModal.searching .help-toc, #helpModal.searching .help-top, #helpModal.searching .hsec-intro { display: none; }
+    /* While searching, entries are listed best match first, each labelled with its panel */
+    #helpBody { display: flex; flex-direction: column; }
+    #helpModal.searching .hsec { display: contents; }
+    #helpModal.searching .hsec .help-h { display: none; }
+    #helpModal.searching .hitem { border-bottom: 1px solid var(--border); padding: 8px 0 4px; }
+    #helpModal.searching .hitem::before { content: attr(data-sec); display: block; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 1px; }
     .splash h2 { font-size: 19px; margin-bottom: 4px; }
     .compat-list { max-height: 30vh; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; font-size: 12.5px; }
     .compat-list div { padding: 2px 0; }
@@ -972,10 +997,10 @@
       <button data-proxy="prevPhotoBtn"><span class="am-ic ic-nav"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>Previous photo</button>
       <button data-proxy="nextPhotoBtn"><span class="am-ic ic-nav"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>Next photo</button>
       <button data-proxy="undoBtn"><span class="am-ic ic-edit"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>Undo <kbd>Ctrl+Z</kbd></button>
-      <button data-proxy="aimAllBtn"><span class="am-ic" style="color:#cbd5e1"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span>Aim all at next pin</button>
+      <button data-proxy="aimAllBtn"><span class="am-ic" style="color:#cbd5e1">🎯</span>Aim all at next pin</button>
       <button data-proxy="levelBtn"><span class="am-ic">⊟</span>Level the horizon<kbd>L</kbd></button>
       <button data-proxy="smoothBtn"><span class="am-ic">〰</span>Smooth the route (GPS wobble)</button>
-      <button data-proxy="setForwardBtn"><span class="am-ic">🎯</span>Set forward view (as image centre)</button>
+      <button data-proxy="setForwardBtn"><span class="am-ic" style="color:#cbd5e1"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span>Set forward view (as image centre)</button>
       <button data-proxy="applyForwardAllBtn"><span class="am-ic">🔁</span>Replicate forward view on all photos</button>
       <button data-proxy="toggleArrowsBtn" data-live-label="1"><span class="am-ic">➤</span><span class="am-text">Street View arrows</span></button>
       <button data-proxy="skipBtn" data-live-label="skip"><span class="am-ic">⊘</span><span class="am-text">Leave this photo out</span><kbd>X</kbd></button>
@@ -1004,7 +1029,9 @@
       <div class="sidebar-actions">
         <select id="sortMode" class="sort-select" aria-label="Order of the photos" title="Order of the photos. It's the route: Previous and Next follow it, Aim all points each photo at the next one, and published photos are linked in this order.">
           <option value="name">Sort: filename</option>
+          <option value="name-rev">Filename, reversed</option>
           <option value="time">Sort: time taken</option>
+          <option value="time-rev">Time taken, reversed</option>
         </select>
         <label class="file-btn add-btn" title="Add more 360° JPGs to the current sequence">
           ➕ Add
@@ -1037,7 +1064,6 @@
       <div id="alignToast"></div>
       <button id="skipBtn" hidden></button>
       <button id="smoothBtn" hidden></button>
-      <button id="levelBtn" hidden></button>
       <div id="blurBar" role="status"><span id="blurBarText"></span><span class="blur-shape" role="group" aria-label="Shape"><button data-shape="rect" title="Rectangle: number plates, signs, windows" aria-label="Rectangle"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="1.5"/></svg></button><button data-shape="oval" title="Oval: faces" aria-label="Oval"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="10" cy="10" rx="6.5" ry="7.5"/></svg></button></span><span class="blur-bar-btns"><button id="blurUndoBtn" title="Undo (Ctrl+Z)">↶</button><button id="blurClearBtn">Clear all</button><button id="blurDoneBtn" class="primary">Done</button></span></div>
       <div id="blurDraw"></div>
       <div id="levelGuide" aria-hidden="true"><div class="lg-h"></div><div class="lg-h lg-h2"></div><div class="lg-h lg-h3"></div><div class="lg-v"></div></div>
@@ -1058,10 +1084,11 @@
 
     <div class="viewer-controls">
       <div class="heading-input-group">
-        <button id="setForwardBtn" disabled class="primary" title="Set forward view as image centre: make the spot under the crosshair this photo's forward view (or click the crosshair). Shortcut: F">🎯 Set view</button>
+        <button id="setForwardBtn" disabled class="primary" title="Set forward view as image centre: make the spot under the crosshair this photo's forward view (or click the crosshair). Shortcut: F"><span class="sv-ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span> Set view</button>
         <button id="applyForwardAllBtn" disabled title="Replicate this forward view on all photos: gives every photo the same forward view as this one (the same spot in the picture, and the same tilt). Useful when the camera was fixed in place on a video walk. Each photo keeps its own direction on the map.">🔁 Replicate view</button>
         <button id="toggleArrowsBtn" class="tgl on" role="switch" aria-checked="true" disabled title="Street View arrows: show or hide the simulated forward/back arrows in the 360° view, like the ones Google shows between connected photos (on)">Arrows <span class="sw" aria-hidden="true"></span></button>
         <button id="blurBtn" class="tgl" role="switch" aria-checked="false" disabled title="Blur faces and number plates: turn on, then drag a box over each one in the photo. Click a box to remove it. The blur is added when you save or publish. Shortcut: B">Blur <span class="sw" aria-hidden="true"></span></button>
+        <button id="levelBtn" disabled title="Level the horizon: straighten a photo that leans, with Lean and Tilt sliders and guide lines. Shortcut: L">⊟ Level</button>
         <button id="toggleInspectorBtn" disabled title="Metadata inspector: show this photo's location, direction and other data saved in the file">🔍 Metadata</button>
         <span class="tgl-group"><button id="nadirBtn" class="tgl" role="switch" aria-checked="false" disabled title="Nadir patch: turn on or off adding your logo or a plain disc at the bottom of photos, covering the tripod or pole (off)">Nadir <span class="sw" aria-hidden="true"></span></button><button id="nadirSettingsBtn" class="tgl-gear" disabled title="Nadir patch settings: logo, colour, size, direction and which photos" aria-label="Nadir patch settings">⚙</button></span>
       </div>
@@ -1115,7 +1142,7 @@
   <!-- Right Map Pane -->
   <section class="map-pane">
     <div id="map"></div>
-    <button id="aimAllBtn" class="map-ctl-btn" disabled title="Aim all at next pin: point every photo's direction of travel (its green line) towards the next photo's pin on the map, as a starting point for a sequence. You can still fine-tune each photo afterwards." aria-label="Aim all at next pin"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><span>Aim all</span></button>
+    <button id="aimAllBtn" class="map-ctl-btn" disabled title="Aim all at next pin: point every photo's direction of travel (its green line) towards the next photo's pin on the map, as a starting point for a sequence. You can still fine-tune each photo afterwards." aria-label="Aim all at next pin"><span class="aim-ic" aria-hidden="true">🎯</span><span>Aim all</span></button>
     <div id="dirInfo" role="dialog" aria-labelledby="dirInfoTitle">
       <h4 id="dirInfoTitle">The green dot/line: Direction of travel</h4>
       <p>The green line shows the direction of travel and should roughly follow the dotted connector between photos. Click <b>Aim all at next pin</b> to reset all directions, or move the green dot to adjust individual photos.</p>
@@ -1198,113 +1225,123 @@
       <h2 id="helpTitle"><span class="f360-logo" aria-hidden="true"></span>How to use</h2>
       <button class="modal-x" id="helpX" title="Close" aria-label="Close How to use">✕</button>
     </div>
-    <p>This tool positions and orients 360° images and publishes them to Google Street View. It works with a <strong>sequence</strong> of images (for example, extracted from a 360° video), so they line up from one image to the next, and with a <strong>single</strong> 360° photo (2:1 equirectangular), which you can move and point in the direction you choose.</p>
+    <div class="help-search"><input type="search" id="helpSearch" placeholder="Search the guide, e.g. blur, reverse, daily limit" aria-label="Search How to use" autocomplete="off" /><span id="helpSearchInfo" aria-live="polite"></span></div>
     <nav class="help-toc" id="helpToc" aria-label="Contents">
       <p class="help-toc-title">Contents</p>
-      <ul>
-        <li><a href="#help-extract" data-help-jump="help-extract">Extract JPGs from a 360° video</a></li>
-        <li><a href="#help-forward" data-help-jump="help-forward">Set the forward view</a></li>
-        <li><a href="#help-single" data-help-jump="help-single">A single 360° photo</a></li>
+      <ul class="help-toc-grid">
+        <li><a href="#help-start" data-help-jump="help-start">Getting started</a></li>
+        <li><a href="#help-toolbar" data-help-jump="help-toolbar">Top bar</a></li>
+        <li><a href="#help-list" data-help-jump="help-list">Photo list</a></li>
+        <li><a href="#help-viewer" data-help-jump="help-viewer">Photo viewer</a></li>
+        <li><a href="#help-map" data-help-jump="help-map">Map</a></li>
+        <li><a href="#help-publish" data-help-jump="help-publish">Publishing to Street View</a></li>
+        <li><a href="#help-mysv" data-help-jump="help-mysv">My Street View photos</a></li>
         <li><a href="#help-keys" data-help-jump="help-keys">Keyboard shortcuts</a></li>
-        <li><a href="#help-blur" data-help-jump="help-blur">Blur faces and number plates</a></li>
-        <li><a href="#help-level" data-help-jump="help-level">Level the horizon</a></li>
-        <li><a href="#help-nadir" data-help-jump="help-nadir">Nadir patch (logo or tripod cap)</a></li>
-        <li><a href="#help-publish" data-help-jump="help-publish">Publish to Google Street View</a></li>
+        <li><a href="#help-tips" data-help-jump="help-tips">Tips and troubleshooting</a></li>
       </ul>
     </nav>
-
-    <p class="vx-note"><strong>Finding your way:</strong> the tools are the coloured icons along the top: point at one to see its name. <strong>☰ Menu</strong> on the right lists every option by name. Drag the handles between the photo list, the viewer and the map to make a panel wider or narrower (double-click a handle to reset).</p>
-
-    <h3 class="help-h" id="help-extract">1. Extract JPGs from a 360° video</h3>
-    <p class="vx-note">Skip this part if you already have 360° JPGs, a sequence or a single photo: load them with <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load 360° JPGs</strong> instead.</p>
-    <p class="vx-note hosted-only">Extraction runs FFmpeg on your computer, so it needs the free desktop version, which includes FFmpeg: download it for <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Windows.zip">Windows</a> or <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Mac.zip">Mac</a>, unzip it, and double-click the Start Forward360 launcher inside. Everything else works here in the browser.</p>
-    <ol>
-      <li>Open the desktop version with its launcher (<strong>Start Forward360</strong>). It needs <a class="gsv-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> or <a class="gsv-link" href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> installed, because it runs a small helper on your computer, a local web server, for the video and Google sign-in; if neither is installed, the launcher explains what to do. FFmpeg is included in the Windows and Mac downloads.</li>
-      <li>Click <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Extract JPGs from video</strong> and choose the GPX track and the 360° video recorded with it.</li>
-      <li>Check the summary, then choose the image interval (1–10 metres) and whether to save the images in one folder or in batches of 25. Leave <strong>Pick the sharpest frame near each spot</strong> selected: it swaps blurry frames for a sharper one a moment before or after, and leaves out frames that are nearly black.</li>
-      <li>Compare the sharpening options on the preview, pick one, and click <strong>Start extraction</strong>. The JPGs are saved in a <strong>“&lt;video name&gt;_GSV_360”</strong> folder next to the app and open in the app when finished.</li>
-    </ol>
-    <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
-
-    <h3 class="help-h" id="help-forward">2. Set the forward view</h3>
-    <ol>
-      <li>First check the order of the photos: it's the route. <strong>Previous</strong> and <strong>Next</strong> follow it, <strong>Aim all</strong> points each photo at the next one, and published photos are linked in this order. Choose <strong>Sort: filename</strong> or <strong>Sort: time taken</strong> at the top of the photo list (time taken uses the time saved in each photo, which helps if files were renamed or came from two cameras; photos without one are listed last).</li>
-      <li>For a sequence, click <strong>Aim all</strong> (top of the map, next to the search box) to set an initial forward view for all images, pointing each one towards the next pin on the map. (For a single photo, see the section below instead.)</li>
-      <li>Next, check each image in turn. If the white <strong>Forward View</strong> arrow isn't on the road ahead, drag the view until the road ahead is under the crosshair in the middle, then click the crosshair or the <strong>🎯 Set view</strong> button (set forward view as image centre).</li>
-      <li><strong>Two parts to the direction:</strong> on the map, the green dot and line tell Google which compass direction your forward view faces, so the photo lines up with the map. Point it along the road or path ahead (<strong>Aim all at next pin</strong> sets it for you). Get this right and, in Street View, the arrow to the next photo sits on the road ahead; get it wrong and the arrow points off to the side. The orange cone shows where you're looking now, and moving the dot doesn't change the picture itself. The forward view (the crosshair in the image view) is separate: it corrects rotation in that one photo, for example if the camera turned or drifted while recording. Neither changes the other.</li>
-      <li>If the camera was fixed in the same position all the way (on a helmet or pole, say), set the forward view on one photo and click <strong>🔁 Replicate view</strong>. Each photo keeps its own direction on the map. Then check a few.</li>
-      <li>Made a mistake? Click <strong><span class="inl ic-edit"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span> Undo</strong> or press Ctrl+Z (Cmd+Z on a Mac) to undo moves and forward-view changes, one step at a time.</li>
-      <li>When the forward view is correct for all images, download all modified images using the <strong><span class="inl ic-save"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 2.5v1.5M11 4v1.5M9.5 5.5V7M11 7v1.5M9.5 8.5V10" stroke-width="1.5"/><rect x="8.6" y="10.5" width="3.3" height="3.5" rx="0.6"/><path d="M15 13.5v5.5M12.8 17l2.2 2.2 2.2-2.2" stroke-width="1.6"/></svg></span> Download all modified (.zip)</strong> button at the top.</li>
-    </ol>
-    <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
-
-    <p class="vx-note"><strong>Saving your work:</strong> your changes are kept in this browser as you go, and when you load the same photos again Forward360 offers to restore them. To keep a copy, or carry on another computer, click <strong>💾 Save project</strong> under the photo list; later, load the photos and click <strong>📂 Open project</strong>.</p>
-
-    <h3 class="help-h" id="help-single">A single 360° photo</h3>
-    <ol>
-      <li>Load it with <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load 360° JPGs</strong>. It must be a 2:1 equirectangular 360° image.</li>
-      <li><strong>Position:</strong> if it has no GPS position, click the map where it was taken. To move it, drag its pin on the map. If it's far away, type the place into <strong>Search for a place</strong> on the map, pick it, and click <strong>Move the current photo here</strong>. Switch the map to <strong>Satellite</strong> (top right) to place it precisely.</li>
-      <li><strong>Orient:</strong> this takes two parts, because the photo and the map each need to know which way is forward. First, drag the photo so a recognisable feature (a building, a gate, the path ahead) is under the crosshair, and click the crosshair: that sets the forward view <em>in the photo</em>. A note then appears over the map: drag the green dot (or simply click that same feature on the map) so the orange camera-view cone is consistent with the image's forward view. That sets the forward direction <em>on the map</em>.</li>
-      <li><strong>Looking up or down:</strong> the forward view can start tilted, for example looking down from a tower. Tilt the view to the angle you want before clicking the crosshair (tilts under 5° count as level). Forward360 and other 360° viewers that read this setting open the photo at that angle. Google Maps may open it level when people find the photo themselves, but Forward360's Open links include the tilt.</li>
-      <li>Check the result by turning the view: the orange cone on the map shows where you're looking. Then publish it as below. You can join it to a nearby photo you published before.</li>
-    </ol>
-    <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
-
-    <h3 class="help-h" id="help-keys">Keyboard shortcuts</h3>
-    <ul>
-      <li><kbd>←</kbd> / <kbd>→</kbd> (or Page Up / Page Down): previous / next photo</li>
-      <li><kbd>F</kbd>: set the forward view to the spot under the crosshair</li>
-      <li><kbd>L</kbd>: level the horizon (straighten a leaning photo)</li>
-      <li><kbd>X</kbd>: leave the current photo out (or include it again)</li>
-      <li><kbd>B</kbd>: blur on / off; <kbd>Esc</kbd> leaves blur mode</li>
-      <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd> on a Mac): undo</li>
-      <li><kbd>?</kbd>: open How to use</li>
-    </ul>
-    <p class="vx-note">Shortcuts don't work while you're typing in a box or have a window open.</p>
-    <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
-
-    <h3 class="help-h" id="help-blur">Blur faces and number plates</h3>
-    <ol>
-      <li>Google doesn't blur photos for you: it's up to you to blur faces, number plates and anything else private before publishing. Once a blurred photo is published, the blur can't be removed, so check carefully.</li>
-      <li>Turn on the <strong>Blur</strong> switch under the photo, then choose a shape in the bar at the top of the photo, <strong>▭</strong> rectangle (number plates, signs) or <strong>◯</strong> oval (faces), and drag over each face or number plate. The area is blurred in the viewer straight away. Click a box to remove it, or press <strong>↶</strong> (or Ctrl+Z) to undo.</li>
-      <li>Press <strong>Done</strong> to look around again, and move on to the next photo to carry on. Photos with blurred areas show 🫥 and the number of areas in the photo list.</li>
-      <li>The blur is added to the photo when you save or publish it; your original files aren't changed. Blurred areas are saved with your project and in this browser.</li>
-      <li>If a device can't redraw a very large photo (some phones), Forward360 won't publish that photo rather than publish it without its blur.</li>
-    </ol>
-    <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
-
-    <h3 class="help-h" id="help-level">Level the horizon</h3>
-    <ol>
-      <li>If a photo leans (a tilted pole or helmet), choose <strong>⊟ Level the horizon</strong> from ☰ Menu or press <kbd>L</kbd>. Dashed guide lines appear over the photo.</li>
-      <li>Look at the horizon or the edge of a building and move <strong>Lean</strong> until it lines up. Then look to the side and use <strong>Tilt</strong> if the horizon rises at the front and falls at the back.</li>
-      <li><strong>Use for all photos</strong> gives every photo the same correction, for a camera mounted at an angle for a whole walk. Levelled photos show ⊟ in the photo list.</li>
-      <li>The photo is redrawn straight when you save or publish; your original files aren't changed. Level a photo before adding blurred areas to it.</li>
-    </ol>
-    <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
-
-    <h3 class="help-h" id="help-nadir">Nadir patch (logo or tripod cap)</h3>
-    <ol>
-      <li>Click the <strong>Nadir</strong> switch under the photo to cover the tripod or pole at the bottom of each photo with your logo or a plain disc. Its settings open with it; the <strong>⚙</strong> beside the switch opens them again.</li>
-      <li>Click <strong>Choose logo…</strong> to pick a PNG or JPG (a round logo with a transparent background works best), or leave it out for a plain disc. Choose the disc colour and size, and whether the top of the logo faces the direction of travel, north, or any angle you choose (useful for a single photo: look down and turn it until it's the right way up).</li>
-      <li>Choose which photos get it: all the photos loaded in Forward360, or just one. It's only added when you download or publish them, and photos already on Google Maps are never changed. <strong>Publish to Street View</strong> shows how many photos will get it before you publish.</li>
-      <li>Click <strong>👇 Look down to check</strong> to see it in the viewer. Drag the panel by its title to move it out of the way, over the map if you like. Your settings are remembered in this browser.</li>
-      <li>Adding a patch re-saves each photo at high quality; your original files aren't changed. Google allows a logo in the bottom quarter of a 360° photo (or the top, not both).</li>
-      <li>On a phone or tablet, very large photos may be too big to redraw. Forward360 tells you if that happens, and those photos are saved or published without the patch. A computer is the most reliable choice.</li>
-    </ol>
-    <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
-
-    <h3 class="help-h" id="help-publish">3. Publish to Google Street View</h3>
-    <ol>
-      <li>Click <strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</strong> and sign in with the Google account you want the photos published under. Google asks you to allow Forward360 to publish and manage your Street View photos.</li>
-      <li>Look at <strong>Check before publishing</strong>: it points out photos with no position, photos on top of each other, big gaps and photos far from the rest, with a button to go to each one.</li>
-      <li>Choose whether to connect the photos in a chain, and optionally join the start or end to a photo you published before. Then click <strong>Publish</strong>. Your forward-view changes are included, even if you haven't downloaded them. Leave <strong>Re-save each photo so its centre is the forward view</strong> selected: Google Maps opens each photo facing the centre of the image, so this is what makes it open facing your forward view.</li>
-      <li>Google reviews each photo before it goes live, and links can take up to 4 days to appear. Check progress, headings and links, or delete uploads, with <strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></span> My Street View photos</strong> in the toolbar. Deleting also takes time: deleted photos can show in Google Maps as empty black images until Google catches up. After deleting photos from a sequence, click <strong>Re-send headings &amp; links</strong> for that sequence to link the photos that are now next to each other.</li>
-      <li>To see where you've already published, open the layers button at the bottom left of the map and tick <strong>My Street View photos</strong>: faint purple dots show your photos on Street View. They're updated each time you open My Street View photos, and showing them uses none of Google's daily limit.</li>
-      <li>If the GPS wobbled, making the route zig-zag, choose <strong>〰 Smooth the route</strong> from ☰ Menu. Photos move a little towards the line through their neighbours (the first and last stay put, and big gaps aren't bridged). Apply it again for more, press Ctrl+Z to undo, then click <strong>Aim all</strong>.</li>
-      <li>To hold a photo back without removing it from the list (blurry, private or a duplicate), click <strong>⊘</strong> on its row or press <kbd>X</kbd>. It's shown faded, isn't published or downloaded, and <strong>Aim all</strong> and the route on the map skip it. Click <strong>⊘</strong> again to include it.</li>
-      <li>To fix a photo that's already on Google, open <strong>My Street View photos</strong>, tick it and click <strong>✏️ Fix direction / position</strong>. Drag the picture sideways (or use the buttons) until the compass under it and the green line on the map are right, or drag its pin to a new spot, then click <strong>Save to Google</strong>. Tick several photos to turn them all by the same amount, for example when a camera's compass was out for a whole walk. The photos aren't uploaded again and keep their links; changes can take a while to show in Google Maps.</li>
-    </ol>
-    <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
+    <div id="helpBody">
+    <section class="hsec" id="help-start">
+      <h3 class="help-h">Getting started</h3>
+      <div class="hitem" data-k="about intro overview"><h4>What Forward360 does</h4><p>It positions and points 360° photos (2:1 equirectangular JPGs) so they line up on the map and from one photo to the next, then publishes them to Google Street View. It works with a <strong>sequence</strong> (for example, frames from a 360° video walk) or a <strong>single</strong> photo.</p></div>
+      <div class="hitem" data-k="workflow steps quick start sequence"><h4>The usual steps</h4><ol>
+        <li><strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</strong> your 360° JPGs, or <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> extract</strong> them from a video.</li>
+        <li>Check the <strong>order</strong> of the photos (top of the photo list).</li>
+        <li>Click <strong>🎯 Aim all</strong> on the map, then check each photo's <strong>forward view</strong> in the viewer.</li>
+        <li>Optionally blur faces, level leaning photos and add a nadir patch.</li>
+        <li><strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</strong>.</li></ol></div>
+      <div class="hitem" data-k="menu icons resize panels search"><h4>Finding your way</h4><p>Tools are the coloured icons along the top: point at one to see its name. <strong>☰ Menu</strong> lists every option by name. Type in the search box above to find anything in this guide. Drag the line between two panels to make one wider; double-click it to reset.</p></div>
+      <div class="hitem" data-k="autosave project restore backup"><h4>Saving your work</h4><p>Changes are kept in this browser as you go: load the same photos again and Forward360 offers to restore them. To keep a copy or carry on elsewhere, use <strong>💾 Save project</strong> under the photo list, then later load the photos and <strong>📂 Open project</strong>. Your original files are never changed.</p></div>
+      <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
+    </section>
+    <section class="hsec" id="help-toolbar">
+      <h3 class="help-h">Top bar</h3>
+      <p class="hsec-intro">The icons along the top of the window, from left to right.</p>
+      <div class="hitem" data-k="help juice coffee donate"><h4><span class="inl ic-help"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 1 1 5.1 3.1c-1 .5-1.7 1.2-1.7 2.4v.6"/><circle cx="12" cy="18.6" r="0.9" fill="currentColor" stroke="none"/></svg></span> How to use, and 🧃 juice</h4><p><strong>?</strong> opens this guide. The juice glass is a link to support the author.</p></div>
+      <div class="hitem" data-k="open import jpg files add"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</h4><p>Opens 360° JPGs: a whole sequence at once, or a single photo. Photos must be 2:1 equirectangular. You can also open a saved project (.json) here. To add more photos to what's loaded, use <strong>➕ Add</strong> at the top of the photo list.</p></div>
+      <div class="hitem" data-k="video mp4 gpx ffmpeg frames desktop sharpen sharpest"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Extract JPGs from video</h4><p>Turns a 360° video and the GPX track recorded with it into geotagged JPGs. This needs the free desktop version, which includes FFmpeg<span class="hosted-only"> (<a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Windows.zip">Windows</a> or <a class="gsv-link" href="https://github.com/views360/forward360/releases/latest/download/Forward360-Mac.zip">Mac</a>: unzip it and double-click Start Forward360)</span>.</p>
+        <ol><li>Choose the GPX and the video, and check the summary.</li>
+        <li>Choose the spacing (1–10 metres) and one folder or batches of 25. Leave <strong>Pick the sharpest frame near each spot</strong> on: it swaps blurry frames for sharper neighbours and leaves out near-black ones.</li>
+        <li>Compare the sharpening previews. <strong>Start extraction</strong> is ready as soon as the first preview appears.</li></ol>
+        <p>The JPGs are saved in a "&lt;video name&gt;_GSV_360" folder next to the app and open automatically. The desktop version needs <a class="gsv-link" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> or <a class="gsv-link" href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>; its launcher explains if neither is installed.</p></div>
+      <div class="hitem" data-k="navigate arrows"><h4><span class="inl ic-nav"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span><span class="inl ic-nav"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span> Previous and Next</h4><p>Step through the photos in list order. Keys: <kbd>←</kbd> <kbd>→</kbd>.</p></div>
+      <div class="hitem" data-k="undo mistake revert"><h4><span class="inl ic-edit"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span> Undo</h4><p>Undoes moves, forward-view changes, blurs, levelling, leaving out and more, one step at a time. Keys: <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd> on a Mac).</p></div>
+      <div class="hitem" data-k="download single jpg save"><h4><span class="inl ic-save"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="14" height="11" rx="1.5"/><circle cx="7" cy="7.5" r="1.3"/><path d="M3 13l4-4 3 3 2-2 4 4"/><path d="M19 10.5v9M15.8 16.5l3.2 3.2 3.2-3.2"/></svg></span> Save current JPG</h4><p>Downloads the photo on screen with its new position, direction and any blur, levelling or nadir patch.</p></div>
+      <div class="hitem" data-k="zip download all"><h4><span class="inl ic-save"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 2.5v1.5M11 4v1.5M9.5 5.5V7M11 7v1.5M9.5 8.5V10" stroke-width="1.5"/><rect x="8.6" y="10.5" width="3.3" height="3.5" rx="0.6"/><path d="M15 13.5v5.5M12.8 17l2.2 2.2 2.2-2.2" stroke-width="1.6"/></svg></span> Download all modified (.zip)</h4><p>Downloads every changed photo in one zip file. Photos you've left out aren't included.</p></div>
+      <div class="hitem" data-k="publish upload google"><h4><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</h4><p>Opens the publishing window: see <a href="#help-publish" data-help-jump="help-publish">Publishing to Street View</a>.</p></div>
+      <div class="hitem" data-k="published list manage"><h4><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></span> My Street View photos</h4><p>Lists what you've published, and lets you fix or delete it: see <a href="#help-mysv" data-help-jump="help-mysv">My Street View photos</a>.</p></div>
+      <div class="hitem" data-k="menu options phone"><h4>☰ Menu</h4><p>Every option by name, including <strong>〰 Smooth the route</strong>, which only lives here. On a phone, the menu replaces the icons.</p></div>
+      <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
+    </section>
+    <section class="hsec" id="help-list">
+      <h3 class="help-h">Photo list</h3>
+      <p class="hsec-intro">The panel on the left (📷 Photos on a phone).</p>
+      <div class="hitem" data-k="sort order reverse time filename sequence direction"><h4>Order of the photos</h4><p>The order is the route: Previous and Next follow it, Aim all points each photo at the next one, and published photos are linked in this order. Choose it at the top of the list:</p><ul><li><strong>Filename</strong> or <strong>Time taken</strong> (from the time saved in each photo; photos without one go last).</li><li><strong>Reversed</strong> versions run the route the other way, for a walk that should approach something rather than leave it. Forward360 offers to turn every photo round at the same time, so you don't have to set each forward view again.</li></ul></div>
+      <div class="hitem" data-k="thumbnail badge modified row"><h4>Rows and badges</h4><p>Each row shows a thumbnail, the position and the forward direction. Badges: <strong>Modified</strong> (changed), <strong>🌍</strong> (published), <strong>🫥 2</strong> (blurred areas), <strong>⊟</strong> (levelled), <strong>Left out</strong>. Click a row to show that photo.</p></div>
+      <div class="hitem" data-k="skip exclude leave out hide"><h4>⊘ Leave a photo out</h4><p>Holds a photo back without removing it (blurry, private or a duplicate). It's shown faded, isn't published or downloaded, and Aim all and the route skip it. Click ⊘ again to include it. Key: <kbd>X</kbd>.</p></div>
+      <div class="hitem" data-k="remove delete"><h4>× Remove</h4><p>Takes the photo out of the list (the file itself isn't touched).</p></div>
+      <div class="hitem" data-k="project save open json"><h4>💾 Save project and 📂 Open project</h4><p>Saves all your changes to a small file, and opens it again later after loading the same photos.</p></div>
+      <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
+    </section>
+    <section class="hsec" id="help-viewer">
+      <h3 class="help-h">Photo viewer</h3>
+      <p class="hsec-intro">The 360° photo in the middle. Drag to look around; scroll or pinch to zoom.</p>
+      <div class="hitem" data-k="forward view crosshair set view orient rotate camera drift"><h4>The forward view</h4><p>Each photo needs to know which part of the picture is "ahead". The white <strong>Forward View</strong> arrow shows it. If it isn't on the road ahead, drag the view until the road ahead is under the crosshair in the middle, then click the crosshair or <strong><span class="inl "><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span> Set view</strong> (key <kbd>F</kbd>).</p>
+        <p>This corrects rotation within one photo, for example if the camera turned or its compass drifted. It's separate from the green line on the map, which says which compass direction "ahead" faces.</p></div>
+      <div class="hitem" data-k="tilt pitch look down"><h4>Looking up or down</h4><p>Tilt the view before setting it to make a photo open looking up or down (for example from a tower). Most 360° viewers use this; Google Maps may open it level when people find the photo themselves, but Forward360's Open links include the tilt.</p></div>
+      <div class="hitem" data-k="replicate copy all photos same"><h4>🔁 Replicate view</h4><p>Gives every photo the same forward view as this one, for a camera fixed in place (helmet or pole). Each photo keeps its own direction on the map.</p></div>
+      <div class="hitem" data-k="arrows street view links"><h4>Arrows</h4><p>Shows or hides the Street View-style arrows to the previous and next photo.</p></div>
+      <div class="hitem" data-k="blur privacy face plate oval rectangle"><h4>Blur (faces and number plates)</h4><p>Google doesn't blur photos for you, and a published blur can't be removed, so check carefully. Turn on <strong>Blur</strong> (key <kbd>B</kbd>), choose a rectangle (plates, signs) or an oval (faces) in the bar at the top of the photo, and drag over each one. Click a blurred area to remove it; <strong>Done</strong> (or <kbd>Esc</kbd>) lets you look around again. The blur is added when you save or publish. A device that can't redraw a very large photo won't publish it without its blur.</p></div>
+      <div class="hitem" data-k="level horizon lean tilt straighten roll"><h4>⊟ Level the horizon</h4><p>Straightens a photo that leans. Click <strong>⊟ Level</strong> (key <kbd>L</kbd>) and line the horizon or a building edge up with the dashed guides using <strong>Lean</strong>; look to the side and use <strong>Tilt</strong> if needed. <strong>Use for all photos</strong> applies the same correction to every photo. The photo is redrawn when you save or publish. Level before blurring.</p></div>
+      <div class="hitem" data-k="metadata exif xmp gps info"><h4>🔍 Metadata</h4><p>Shows the position, direction and other data saved in the photo file.</p></div>
+      <div class="hitem" data-k="nadir logo tripod cap patch disc"><h4>Nadir patch</h4><p>Covers the tripod or pole at the bottom of the photo with your logo or a plain disc. The <strong>Nadir</strong> switch turns it on (its settings open); <strong>⚙</strong> opens the settings again. Choose a logo (a round PNG with a transparent background works best), disc colour, size, which way the logo faces (direction of travel, north, or any angle), and all photos or just one. <strong>👇 Look down to check</strong>; drag the panel by its title to move it. Google allows a logo in the bottom quarter (or the top, not both). Very large photos may be too big to redraw on a phone.</p></div>
+      <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
+    </section>
+    <section class="hsec" id="help-map">
+      <h3 class="help-h">Map</h3>
+      <p class="hsec-intro">The map on the right.</p>
+      <div class="hitem" data-k="pin move position drag gps route"><h4>Pins and the route</h4><p>Blue numbered pins are the photos; the dotted line is the route in list order. Drag a pin to move a photo. A photo with no position is placed by clicking the map. Switch to Satellite with the layers button for precise placing.</p></div>
+      <div class="hitem" data-k="green dot line direction travel heading"><h4>The green dot: direction of travel</h4><p>The green line tells Google which compass direction your forward view faces, so the photo lines up with the map. It should follow the road or path ahead, roughly along the dotted route. Drag its dot to adjust one photo. If it's wrong, the Street View arrow to the next photo points off to the side. For a single photo, point it at the spot under the crosshair in the viewer.</p></div>
+      <div class="hitem" data-k="orange cone view"><h4>The orange cone</h4><p>Shows where you're looking in the viewer. It should point at the same things on the map that you see in the middle of the photo; if it doesn't, the forward view needs setting.</p></div>
+      <div class="hitem" data-k="aim all next pin heading"><h4>🎯 Aim all</h4><p>Points every photo's green line at the next pin, as a starting point for a sequence. Run it again after changing the order or smoothing the route.</p></div>
+      <div class="hitem" data-k="search place address move"><h4>Search for a place</h4><p>Top left of the map. Pick a result to go there, and click <strong>Move the current photo here</strong> to move a photo a long way.</p></div>
+      <div class="hitem" data-k="layers satellite legend existing purple dots"><h4>Layers and Map legend</h4><p>Bottom left. Layers switches between Satellite and OpenStreetMap, and <strong>My Street View photos</strong> shows what you've already published as faint purple dots (no Google requests used; updated whenever you open My Street View photos). <strong>Map legend</strong> explains the colours.</p></div>
+      <div class="hitem" data-k="smooth gps wobble zigzag"><h4>〰 Smooth the route</h4><p>From ☰ Menu. Evens out GPS zig-zags by moving each photo a little towards the line through its neighbours (first and last stay put; big gaps aren't bridged). Apply again for more, Ctrl+Z to undo, then click Aim all.</p></div>
+      <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
+    </section>
+    <section class="hsec" id="help-publish">
+      <h3 class="help-h">Publishing to Street View</h3>
+      <p class="hsec-intro"><strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</strong>, Publish tab.</p>
+      <div class="hitem" data-k="sign in google account login"><h4>Signing in</h4><p>Sign in with the Google account to publish under; Google asks you to allow Forward360 to manage your Street View photos. Nothing to set up, on the website or the desktop version.</p></div>
+      <div class="hitem" data-k="summary daily limit quota requests 2000"><h4>The summary</h4><p>How many photos are ready, how many have blurred areas or a nadir patch, and <strong>Google's daily limit</strong>: roughly how many requests this needs and how many this browser has used today. Google allows Forward360 2,000 a day, shared by everyone using it; it resets at midnight Pacific time (8 or 9 am UK time). If a batch runs out, publish the rest the next day: Forward360 carries on where it stopped.</p></div>
+      <div class="hitem" data-k="check gaps duplicates stray"><h4>Check before publishing</h4><p>Points out photos with no position, photos on top of each other, big gaps and stray photos, with a button to go to each.</p></div>
+      <div class="hitem" data-k="connect chain join resave centre publish"><h4>Options and Publish</h4><p>Choose whether to connect the photos in a chain and optionally join the start or end to a photo published before. Leave <strong>Re-save each photo so its centre is the forward view</strong> on: Google Maps opens photos facing the centre of the picture. Your changes are included even if you haven't downloaded them.</p></div>
+      <div class="hitem" data-k="review processing links days"><h4>After publishing</h4><p>Google reviews each photo before it goes live, and links can take up to 4 days to appear.</p></div>
+      <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
+    </section>
+    <section class="hsec" id="help-mysv">
+      <h3 class="help-h">My Street View photos</h3>
+      <p class="hsec-intro"><strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></span> My Street View photos</strong>.</p>
+      <div class="hitem" data-k="list status open link resend"><h4>The list</h4><p>Your published photos with their status, heading and Open links (which open facing your forward view and tilt). <strong>Re-send headings &amp; links</strong> repairs a sequence, for example after deleting photos from it.</p></div>
+      <div class="hitem" data-k="fix heading position rotate published edit"><h4>✏️ Fix direction / position</h4><p>Tick a photo and drag the picture sideways (or use the buttons) until the compass under it and the green line on the map are right, or drag its pin. Tick several to turn them all by the same amount. <strong>Save to Google</strong> updates Google's record without uploading again, and links are kept. Changes take a while to show.</p></div>
+      <div class="hitem" data-k="delete remove published"><h4>🗑️ Delete</h4><p>Deletes the ticked photos from Street View. Deleted photos may show as black images in Google Maps for a while.</p></div>
+      <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
+    </section>
+    <section class="hsec" id="help-keys">
+      <h3 class="help-h">Keyboard shortcuts</h3>
+      <div class="hitem" data-k="keyboard shortcuts keys"><h4>Keys</h4><ul><li><kbd>←</kbd> / <kbd>→</kbd> (or Page Up / Down): previous / next photo</li><li><kbd>F</kbd>: set the forward view</li><li><kbd>B</kbd>: blur on / off; <kbd>Esc</kbd> leaves blur</li><li><kbd>L</kbd>: level the horizon</li><li><kbd>X</kbd>: leave the photo out / include it</li><li><kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd>): undo</li><li><kbd>?</kbd>: this guide</li></ul><p>Shortcuts don't work while typing in a box or with a window open.</p></div>
+      <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
+    </section>
+    <section class="hsec" id="help-tips">
+      <h3 class="help-h">Tips and troubleshooting</h3>
+      <div class="hitem" data-k="single photo one image"><h4>A single 360° photo</h4><p>Load it, place it on the map (click, drag, or search), set the forward view on a recognisable feature in the viewer, then point the green dot at that same feature on the map (or click it on the map). Check by turning the view: the orange cone should follow.</p></div>
+      <div class="hitem" data-k="phone tablet mobile large"><h4>Phones and tablets</h4><p>Everything works, but very large photos may be too big for a phone to redraw for blur, levelling or a nadir patch. Forward360 says when that happens; a computer is more reliable.</p></div>
+      <div class="hitem" data-k="desktop localhost port 8360"><h4>Desktop version and Google sign-in</h4><p>The desktop version runs at http://localhost:8360 (or 8361/8362). If all three are busy, Forward360 is probably already running: look for its browser tab.</p></div>
+      <div class="hitem" data-k="privacy data"><h4>Privacy</h4><p>Your photos stay on your device until you publish them. See the <a class="gsv-link" href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">privacy page</a>.</p></div>
+      <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
+    </section>
+    <p id="helpNoMatch" class="vx-note" style="display:none;">Nothing found. Try another word, or browse the contents.</p>
+    </div>
     <div class="modal-footer">
       <label><input type="checkbox" id="helpDontShow" /> Don't show this again</label>
       <button class="primary" id="helpCloseBtn">Got it</button>
@@ -1316,7 +1353,7 @@
 <!-- Saved forward view modal -->
 <div class="modal-backdrop" id="savedViewModal" role="dialog" aria-modal="true" aria-labelledby="savedViewTitle">
   <div class="modal">
-    <h2 id="savedViewTitle">🎯 Saved forward view found</h2>
+    <h2 id="savedViewTitle"><span class="inl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span> Saved forward view found</h2>
     <p><span id="savedViewCount"></span> a forward view already saved in the file, for example because it was exported from this app earlier.</p>
     <p>Use the saved forward view, or ignore it and start from the centre of each image?</p>
     <div class="modal-footer">
@@ -3610,6 +3647,7 @@ function updateStreetViewArrows() {
     }
     function show(on) {
       panel.classList.toggle("show", on); guide.classList.toggle("show", on);
+      $l("levelBtn").classList.toggle("level-open", on);
       if (on) { sync(); if (Math.abs(state.cameraPitchDeg || 0) > 5) { state.cameraPitchDeg = 0; updateCameraAndOverlays(); } }
     }
     function set(field, v, quick) {
@@ -3751,7 +3789,8 @@ function updateStreetViewArrows() {
   "saveProjectBtn",
   "nadirBtn",
   "nadirSettingsBtn",
-  "blurBtn"
+  "blurBtn",
+  "levelBtn"
 ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = false;
@@ -3839,7 +3878,9 @@ function updateStreetViewArrows() {
     try { hidden = localStorage.getItem(HELP_KEY) === "1"; } catch (_) {}
     document.getElementById("helpDontShow").checked = hidden;
     helpModal.classList.add("open");
-    document.getElementById("helpCloseBtn").focus({ preventScroll: true });
+    const q = document.getElementById("helpSearch");
+    if (q.value) { q.value = ""; helpSearch(""); }
+    (window.matchMedia("(pointer: fine)").matches ? q : document.getElementById("helpCloseBtn")).focus({ preventScroll: true });
     helpModal.scrollTop = 0;
     helpModal.querySelectorAll("*").forEach(el => { if (el.scrollTop) el.scrollTop = 0; });
   }
@@ -3887,12 +3928,57 @@ function updateStreetViewArrows() {
     if (link.dataset.helpJump === "helpTitle") helpModal.querySelector(".modal").scrollTo({ top: 0, behavior: "smooth" });
     else if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && helpModal.classList.contains("open")) closeHelp(); });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || !helpModal.classList.contains("open")) return;
+    const q = document.getElementById("helpSearch");
+    if (q.value) { q.value = ""; helpSearch(""); q.focus(); return; } // first Esc clears the search
+    closeHelp();
+  });
+  // Search: show only the entries that contain every word typed (titles, text and a few extra keywords),
+  // with the words highlighted
+  const helpItems = Array.from(helpModal.querySelectorAll(".hitem"));
+  helpItems.forEach(it => { it.__orig = it.innerHTML; it.dataset.sec = it.closest(".hsec").querySelector(".help-h").textContent.trim(); });
+  function helpSearch(raw) {
+    const words = raw.toLowerCase().split(/\s+/).filter(w => w.length > 1);
+    helpModal.classList.toggle("searching", words.length > 0);
+    let shown = 0;
+    helpItems.forEach(it => {
+      it.innerHTML = it.__orig;
+      const hay = (it.textContent + " " + (it.dataset.k || "")).toLowerCase();
+      const hit = !words.length || words.every(w => hay.includes(w));
+      it.style.display = hit ? "" : "none";
+      // Entries whose title has the words come first
+      const title = it.querySelector("h4").textContent.toLowerCase();
+      it.style.order = words.length && words.every(w => title.includes(w)) ? "0" : words.length ? "1" : "";
+      if (!hit) return;
+      shown++;
+      if (!words.length) return;
+      const re = new RegExp("(" + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+      const walker = document.createTreeWalker(it, NodeFilter.SHOW_TEXT);
+      const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(n => {
+        if (!re.test(n.nodeValue) || n.parentNode.closest("kbd, svg")) return;
+        re.lastIndex = 0;
+        const span = document.createElement("span");
+        span.innerHTML = n.nodeValue.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])).replace(re, "<mark>$1</mark>");
+        n.parentNode.replaceChild(span, n);
+      });
+    });
+    helpModal.querySelectorAll(".hsec").forEach(sec => {
+      if (words.length) { sec.style.display = ""; return; } // sections are flattened while searching
+      sec.style.display = Array.from(sec.querySelectorAll(".hitem")).some(it => it.style.display !== "none") ? "" : "none";
+    });
+    document.getElementById("helpNoMatch").style.display = words.length && !shown ? "" : "none";
+    document.getElementById("helpSearchInfo").textContent = words.length ? `${shown} found` : "";
+  }
+  document.getElementById("helpSearch").addEventListener("input", e => helpSearch(e.target.value));
 
   const sortByName = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true });
 
   // ---- Photo order: by filename, or by the time each photo was taken (EXIF DateTimeOriginal) ----
-  let sortMode = (() => { try { return localStorage.getItem("forward360.sort") === "time" ? "time" : "name"; } catch (e) { return "name"; } })();
+  // "name" or "time", plus "-rev" to run the other way (for a walk that should go towards something, not away)
+  let sortMode = (() => { try { const v = localStorage.getItem("forward360.sort"); return ["name", "name-rev", "time", "time-rev"].includes(v) ? v : "name"; } catch (e) { return "name"; } })();
+  const sortBase = () => sortMode.replace("-rev", ""), sortRev = () => sortMode.endsWith("-rev");
   function photoTakenMs(p) {
     const t = p.exifExtra && p.exifExtra.dateTimeOriginal;
     const m = t && /^(\d{4}):(\d\d):(\d\d)[ T](\d\d):(\d\d):(\d\d)/.exec(t);
@@ -3902,17 +3988,31 @@ function updateStreetViewArrows() {
   }
   // Photos without a capture time go after the rest; ties (same second) fall back to the filename.
   function comparePhotos(a, b) {
-    if (sortMode === "time") {
+    const dir = sortRev() ? -1 : 1;
+    if (sortBase() === "time") {
       const ta = photoTakenMs(a), tb = photoTakenMs(b);
-      if (ta !== null && tb !== null && ta !== tb) return ta - tb;
-      if ((ta === null) !== (tb === null)) return ta === null ? 1 : -1;
+      if (ta !== null && tb !== null && ta !== tb) return (ta - tb) * dir;
+      if ((ta === null) !== (tb === null)) return ta === null ? 1 : -1; // no capture time: always last
     }
-    return sortByName(a, b);
+    return sortByName(a, b) * dir;
   }
   function sortPhotos() { state.photos.sort(comparePhotos); }
   function untimedCount() { return state.photos.filter(p => photoTakenMs(p) === null).length; }
+  // Turning the route round: each photo's forward view and green line turn 180°, so they face the new
+  // direction of travel. The photo's own orientation on the map (heading + offset) doesn't change.
+  function turnAllRound() {
+    pushUndo("turn every photo round");
+    state.photos.forEach(p => {
+      p.heading = ((p.heading + 180) % 360 + 360) % 360;
+      p.yawOffset = norm180((p.yawOffset || 0) + 180);
+      p.modified = true;
+    });
+    refreshAfterBulkChange();
+    if (state.activeIndex >= 0) selectPhoto(state.activeIndex);
+  }
   document.getElementById("sortMode").value = sortMode;
   document.getElementById("sortMode").addEventListener("change", e => {
+    const wasRev = sortRev();
     sortMode = e.target.value;
     try { localStorage.setItem("forward360.sort", sortMode); } catch (err) {}
     if (!state.photos.length) return;
@@ -3921,9 +4021,16 @@ function updateStreetViewArrows() {
     sortPhotos();
     const changed = before !== state.photos.map(photoKey).join("|");
     selectPhoto(Math.max(0, state.photos.indexOf(active)));
-    const missing = sortMode === "time" ? untimedCount() : 0;
-    showAlignToast(changed ? `✓ Sorted by ${sortMode === "time" ? "time taken" : "filename"}` : `Already in ${sortMode === "time" ? "time" : "filename"} order`,
+    const name = `${sortBase() === "time" ? "time taken" : "filename"}${sortRev() ? ", reversed" : ""}`;
+    const missing = sortBase() === "time" ? untimedCount() : 0;
+    let turned = false;
+    if (changed && wasRev !== sortRev() && state.photos.length > 1 &&
+        confirm("The route now runs the other way. Turn every photo round so its forward view and green line face the new direction of travel?\n\nThis saves setting each one again, and you can undo it.")) {
+      turnAllRound(); turned = true;
+    }
+    showAlignToast(changed ? `✓ Sorted by ${name}` : `Already in ${name} order`,
       missing ? `${missing} photo${missing === 1 ? " has" : "s have"} no capture time, so ${missing === 1 ? "it's" : "they're"} listed last, by filename.` :
+      turned ? "Every photo was turned round to face the new direction of travel. Press Ctrl+Z to undo the turn." :
       (changed ? "If you used Aim all, click it again so each photo points at its new next photo." : ""));
   });
 
@@ -4195,7 +4302,7 @@ function updateStreetViewArrows() {
     document.getElementById("viewCrosshair").style.display = "none";
     [
       "prevPhotoBtn", "nextPhotoBtn", "toggleArrowsBtn", "toggleInspectorBtn",
-      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn", "blurBtn"
+      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn", "blurBtn", "levelBtn"
     ].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
     clearUndo();
     hideRestoreBanner();
