@@ -118,6 +118,7 @@
     }
     #appMenu button:hover:not(:disabled), #appMenu a:hover { background: var(--panel-alt); }
     #appMenu .am-ic { width: 22px; display: inline-flex; justify-content: center; flex: none; font-size: 15px; }
+    #helpModal kbd { display: inline-block; min-width: 18px; padding: 0 5px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; background: var(--panel-alt); font-family: inherit; font-size: 12px; text-align: center; }
     #appMenu kbd { margin-left: auto; font-size: 10.5px; color: var(--muted); font-family: inherit; }
     /* Drag handles between the three panels */
     .col-handle { position: absolute; top: 0; bottom: 0; width: 10px; margin-left: -5px; z-index: 900; cursor: col-resize; touch-action: none; }
@@ -232,6 +233,13 @@
       font-size: 12px;
     }
     .file-item:hover { background: var(--panel-alt); }
+    .file-item { display: flex; gap: 8px; align-items: center; }
+    .file-thumb { flex: none; width: 56px; height: 28px; border-radius: 4px; background: #232733 center / cover no-repeat; border: 1px solid var(--border); }
+    .file-body { flex: 1; min-width: 0; }
+    .skip-btn { background: none; border: none; color: var(--muted); padding: 0 3px; font-size: 13px; line-height: 1; opacity: .55; }
+    .file-item:hover .skip-btn, .skip-btn.on { opacity: 1; }
+    .skip-btn.on { color: #fbbf24; }
+    .file-item.skipped .file-thumb, .file-item.skipped .file-body { opacity: .45; }
     .file-item.active {
       background: rgba(59, 130, 246, 0.16);
       border-color: var(--accent);
@@ -308,10 +316,13 @@
 
     .file-meta {
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10.5px;
       display: flex;
       justify-content: space-between;
+      gap: 6px;
+      white-space: nowrap;
     }
+    .file-meta span:first-child { overflow: hidden; text-overflow: ellipsis; }
 
     /* Center 360 Viewer Pane */
     .viewer-pane {
@@ -507,6 +518,22 @@
       box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 12px 14px; font-size: 12.5px; line-height: 1.45; color: var(--text);
     }
     #nadirPanel.show { display: block; }
+    #levelPanel { position: absolute; top: 10px; right: 10px; z-index: 1200; display: none; width: 300px; max-height: calc(100% - 80px); overflow-y: auto;
+      background: rgba(23, 26, 33, 0.97); border: 1px solid #38bdf8; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 12px 14px; font-size: 12.5px; line-height: 1.45; color: var(--text); }
+    #levelPanel.show { display: block; }
+    #levelPanel h4 { margin: 0 0 8px; font-size: 13.5px; color: #7dd3fc; display: flex; justify-content: space-between; align-items: center; }
+    #levelPanel .modal-x { position: static; }
+    #levelPanel .nadir-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+    #levelPanel input[type=range] { flex: 1; min-width: 100px; }
+    #levelPanel .level-num { width: 62px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 5px; font-size: 12.5px; }
+    #levelPanel .nadir-note { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; }
+    #levelPanel button { font-size: 12.5px; padding: 5px 9px; }
+    #levelGuide { display: none; position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+    #levelGuide.show { display: block; }
+    #levelGuide .lg-h { position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed rgba(125, 211, 252, .85); }
+    #levelGuide .lg-h2 { top: 25%; border-top-color: rgba(125, 211, 252, .35); }
+    #levelGuide .lg-h3 { top: 75%; border-top-color: rgba(125, 211, 252, .35); }
+    #levelGuide .lg-v { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed rgba(125, 211, 252, .6); }
     #nadirPanel h4 { cursor: move; touch-action: none; user-select: none; margin: -12px -14px 8px; padding: 10px 14px 6px; position: sticky; top: -12px; z-index: 1; background: rgb(23, 26, 33); border-radius: 10px 10px 0 0; }
     #nadirPanel.moved { position: fixed; right: auto; max-height: calc(100vh - 20px); }
     #nadirPanel h4 .drag-hint { font-weight: 400; font-size: 11px; color: var(--muted); margin-left: 6px; }
@@ -799,7 +826,7 @@
       #svPrevArrow { top: calc(50% + 108px); }
       .sv-arrow-btn svg { width: 44px; height: 25px; }
       #aimPrompt { width: calc(100% - 100px); font-size: 12.5px; }
-      #nadirPanel { left: 8px; right: 8px; width: auto; top: 8px; max-height: calc(100% - 16px); }
+      #nadirPanel, #levelPanel { left: 8px; right: 8px; width: auto; top: 8px; max-height: calc(100% - 16px); }
       #nadirPanel.moved { width: calc(100vw - 16px); max-height: 70vh; }
       #dirInfo { width: calc(100% - 20px); font-size: 12px; max-height: calc(100% - 70px); overflow-y: auto; }
       .empty-state { padding: 16px; font-size: 13px; }
@@ -912,7 +939,7 @@
 <header>
   <div class="brand">
     <span><span class="f360-logo" aria-hidden="true"></span>Forward360</span>
-    <button id="helpBtn" class="icon-btn ic-help" title="How to use" aria-label="How to use"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 1 1 5.1 3.1c-1 .5-1.7 1.2-1.7 2.4v.6"/><circle cx="12" cy="18.6" r="0.9" fill="currentColor" stroke="none"/></svg></button>
+    <button id="helpBtn" class="icon-btn ic-help" title="How to use (?)" aria-label="How to use"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 1 1 5.1 3.1c-1 .5-1.7 1.2-1.7 2.4v.6"/><circle cx="12" cy="18.6" r="0.9" fill="currentColor" stroke="none"/></svg></button>
     <a class="juice-link" href="https://buymeacoffee.com/kelvinahill" target="_blank" rel="noopener" title="Buy me some juice" aria-label="Buy me some juice"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M19 3 L23 3" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/><path d="M21 3 L18 14" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/><path d="M8 9 H24 L22 28 a2 2 0 0 1 -2 2 H12 a2 2 0 0 1 -2 -2 Z" fill="rgba(255,255,255,0.12)" stroke="#e5e7eb" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 14 H22.8 L21.4 28 a1.4 1.4 0 0 1 -1.4 1.3 H12 a1.4 1.4 0 0 1 -1.4 -1.3 Z" fill="#f59e0b"/><path d="M9.2 14 H22.8 L22.6 16 H9.4 Z" fill="#fbbf24"/><circle cx="24.5" cy="10" r="4.2" fill="#fb923c" stroke="#fff7ed" stroke-width="1"/><path d="M24.5 6.3 V13.7 M20.8 10 H28.2 M21.9 7.4 L27.1 12.6 M27.1 7.4 L21.9 12.6" stroke="#fed7aa" stroke-width="0.8"/></svg></a>
   </div>
   <div class="mobile-bar">
@@ -923,8 +950,8 @@
     <label class="file-btn icon-btn ic-file with-label" title="Load 360° JPGs (one photo or a whole sequence)" aria-label="Load 360° JPGs"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg><span class="ib-label">Load</span><input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg,.json,application/json" multiple /></label>
     <button id="extractVideoBtn" class="icon-btn ic-file" title="Extract JPGs from video (360° video + GPX track)" aria-label="Extract JPGs from video"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></button>
     <span class="tb-sep" aria-hidden="true"></span>
-    <button id="prevPhotoBtn" class="icon-btn ic-nav" disabled title="Previous photo" aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button id="nextPhotoBtn" class="icon-btn ic-nav" disabled title="Next photo" aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="prevPhotoBtn" class="icon-btn ic-nav" disabled title="Previous photo (←)" aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="nextPhotoBtn" class="icon-btn ic-nav" disabled title="Next photo (→)" aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button id="undoBtn" class="icon-btn ic-edit" disabled title="Undo (nothing to undo yet)" aria-label="Undo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
     <span class="tb-sep" aria-hidden="true"></span>
     <button id="downloadOneBtn" class="icon-btn ic-save" disabled title="Save current JPG (this photo, with your changes)" aria-label="Save current JPG"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="14" height="11" rx="1.5"/><circle cx="7" cy="7.5" r="1.3"/><path d="M3 13l4-4 3 3 2-2 4 4"/><path d="M19 10.5v9M15.8 16.5l3.2 3.2 3.2-3.2"/></svg></button>
@@ -946,9 +973,12 @@
       <button data-proxy="nextPhotoBtn"><span class="am-ic ic-nav"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>Next photo</button>
       <button data-proxy="undoBtn"><span class="am-ic ic-edit"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>Undo <kbd>Ctrl+Z</kbd></button>
       <button data-proxy="aimAllBtn"><span class="am-ic" style="color:#cbd5e1"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span>Aim all at next pin</button>
+      <button data-proxy="levelBtn"><span class="am-ic">⊟</span>Level the horizon<kbd>L</kbd></button>
+      <button data-proxy="smoothBtn"><span class="am-ic">〰</span>Smooth the route (GPS wobble)</button>
       <button data-proxy="setForwardBtn"><span class="am-ic">🎯</span>Set forward view (as image centre)</button>
       <button data-proxy="applyForwardAllBtn"><span class="am-ic">🔁</span>Replicate forward view on all photos</button>
       <button data-proxy="toggleArrowsBtn" data-live-label="1"><span class="am-ic">➤</span><span class="am-text">Street View arrows</span></button>
+      <button data-proxy="skipBtn" data-live-label="skip"><span class="am-ic">⊘</span><span class="am-text">Leave this photo out</span><kbd>X</kbd></button>
       <button data-proxy="blurBtn" data-live-label="blur"><span class="am-ic">🫥</span><span class="am-text">Blur faces and number plates</span></button>
       <button data-proxy="nadirBtn" data-live-label="nadir"><span class="am-ic">⭕</span><span class="am-text">Nadir patch</span></button>
       <button data-proxy="nadirSettingsBtn"><span class="am-ic">⚙</span>Nadir patch settings</button>
@@ -1005,8 +1035,12 @@
 </div>
       <button id="viewCrosshair" style="display:none;" title="Set forward view as image centre" aria-label="Set forward view as image centre"></button>
       <div id="alignToast"></div>
+      <button id="skipBtn" hidden></button>
+      <button id="smoothBtn" hidden></button>
+      <button id="levelBtn" hidden></button>
       <div id="blurBar" role="status"><span id="blurBarText"></span><span class="blur-shape" role="group" aria-label="Shape"><button data-shape="rect" title="Rectangle: number plates, signs, windows" aria-label="Rectangle"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="1.5"/></svg></button><button data-shape="oval" title="Oval: faces" aria-label="Oval"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="10" cy="10" rx="6.5" ry="7.5"/></svg></button></span><span class="blur-bar-btns"><button id="blurUndoBtn" title="Undo (Ctrl+Z)">↶</button><button id="blurClearBtn">Clear all</button><button id="blurDoneBtn" class="primary">Done</button></span></div>
       <div id="blurDraw"></div>
+      <div id="levelGuide" aria-hidden="true"><div class="lg-h"></div><div class="lg-h lg-h2"></div><div class="lg-h lg-h3"></div><div class="lg-v"></div></div>
       <div class="empty-state" id="emptyState">
         <p>Click <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</strong> at the top to open a sequence of 360° JPGs or a single 360° photo, or <strong><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Extract JPGs from video</strong> to make a sequence from a 360° video and its GPX track. Your photos stay on your device until you choose to publish them.</p>
       </div>
@@ -1024,13 +1058,22 @@
 
     <div class="viewer-controls">
       <div class="heading-input-group">
-        <button id="setForwardBtn" disabled class="primary" title="Set forward view as image centre: make the spot under the crosshair this photo's forward view (or click the crosshair)">🎯 Set view</button>
+        <button id="setForwardBtn" disabled class="primary" title="Set forward view as image centre: make the spot under the crosshair this photo's forward view (or click the crosshair). Shortcut: F">🎯 Set view</button>
         <button id="applyForwardAllBtn" disabled title="Replicate this forward view on all photos: gives every photo the same forward view as this one (the same spot in the picture, and the same tilt). Useful when the camera was fixed in place on a video walk. Each photo keeps its own direction on the map.">🔁 Replicate view</button>
         <button id="toggleArrowsBtn" class="tgl on" role="switch" aria-checked="true" disabled title="Street View arrows: show or hide the simulated forward/back arrows in the 360° view, like the ones Google shows between connected photos (on)">Arrows <span class="sw" aria-hidden="true"></span></button>
-        <button id="blurBtn" class="tgl" role="switch" aria-checked="false" disabled title="Blur faces and number plates: turn on, then drag a box over each one in the photo. Click a box to remove it. The blur is added when you save or publish.">Blur <span class="sw" aria-hidden="true"></span></button>
+        <button id="blurBtn" class="tgl" role="switch" aria-checked="false" disabled title="Blur faces and number plates: turn on, then drag a box over each one in the photo. Click a box to remove it. The blur is added when you save or publish. Shortcut: B">Blur <span class="sw" aria-hidden="true"></span></button>
         <button id="toggleInspectorBtn" disabled title="Metadata inspector: show this photo's location, direction and other data saved in the file">🔍 Metadata</button>
         <span class="tgl-group"><button id="nadirBtn" class="tgl" role="switch" aria-checked="false" disabled title="Nadir patch: turn on or off adding your logo or a plain disc at the bottom of photos, covering the tripod or pole (off)">Nadir <span class="sw" aria-hidden="true"></span></button><button id="nadirSettingsBtn" class="tgl-gear" disabled title="Nadir patch settings: logo, colour, size, direction and which photos" aria-label="Nadir patch settings">⚙</button></span>
       </div>
+    </div>
+    <div id="levelPanel" role="dialog" aria-labelledby="levelTitle">
+      <h4><span id="levelTitle">⊟ Level the horizon</span><button class="modal-x" id="levelClose" title="Close" aria-label="Close level the horizon">✕</button></h4>
+      <div style="margin:0 0 6px;">Straightens a photo that leans. Look at the horizon, or the edge of a building, and line it up with the dashed guides.</div>
+      <div class="nadir-row"><span style="width:80px;">Lean</span><input type="range" id="levelRoll" min="-20" max="20" step="0.1" value="0" aria-label="Lean left or right" /><input type="number" id="levelRollNum" step="0.1" min="-20" max="20" class="level-num" aria-label="Lean in degrees" /></div>
+      <div class="nadir-row"><span style="width:80px;">Tilt</span><input type="range" id="levelPitch" min="-20" max="20" step="0.1" value="0" aria-label="Tilt forward or back" /><input type="number" id="levelPitchNum" step="0.1" min="-20" max="20" class="level-num" aria-label="Tilt in degrees" /></div>
+      <div class="nadir-note" style="margin:0;">Lean turns the picture around the forward view; tilt tips it forwards or backwards. Look to the side to check tilt.</div>
+      <div class="nadir-row"><button id="levelReset">Reset</button><button id="levelAll" title="Give every photo the same correction, measured from each one's own forward view: useful when the camera was mounted at an angle for a whole walk">Use for all photos</button></div>
+      <p class="nadir-note">Shown in the viewer now and added when you save or publish; your original files aren't changed. Level a photo before adding blurred areas to it.</p>
     </div>
     <div id="nadirPanel" role="dialog" aria-labelledby="nadirTitle">
       <h4 title="Drag to move"><span><span id="nadirTitle">⭕ Nadir patch</span><span class="drag-hint">⠿ drag to move</span></span><button class="modal-x" id="nadirClose" title="Close" aria-label="Close nadir patch">✕</button></h4>
@@ -1092,6 +1135,7 @@
       <div><span class="dot" style="background:#3b82f6;"></span>Active Photo Pin (drag to move)</div>
       <div><span class="dot" style="background:#10b981;"></span>Direction of travel (drag its dot to point it along the way ahead)<span class="dir-hidden-note"> · zoom in to see it</span></div>
       <div><span class="dot" style="background:#f97316;"></span>Where you're looking now (the view cone)</div>
+      <div><span class="dot" style="background:#c084fc;"></span>Already on Street View (turn on "My Street View photos" with the layers button)</div>
       </div>
     </details>
   </section>
@@ -1161,7 +1205,9 @@
         <li><a href="#help-extract" data-help-jump="help-extract">Extract JPGs from a 360° video</a></li>
         <li><a href="#help-forward" data-help-jump="help-forward">Set the forward view</a></li>
         <li><a href="#help-single" data-help-jump="help-single">A single 360° photo</a></li>
+        <li><a href="#help-keys" data-help-jump="help-keys">Keyboard shortcuts</a></li>
         <li><a href="#help-blur" data-help-jump="help-blur">Blur faces and number plates</a></li>
+        <li><a href="#help-level" data-help-jump="help-level">Level the horizon</a></li>
         <li><a href="#help-nadir" data-help-jump="help-nadir">Nadir patch (logo or tripod cap)</a></li>
         <li><a href="#help-publish" data-help-jump="help-publish">Publish to Google Street View</a></li>
       </ul>
@@ -1204,6 +1250,19 @@
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
 
+    <h3 class="help-h" id="help-keys">Keyboard shortcuts</h3>
+    <ul>
+      <li><kbd>←</kbd> / <kbd>→</kbd> (or Page Up / Page Down): previous / next photo</li>
+      <li><kbd>F</kbd>: set the forward view to the spot under the crosshair</li>
+      <li><kbd>L</kbd>: level the horizon (straighten a leaning photo)</li>
+      <li><kbd>X</kbd>: leave the current photo out (or include it again)</li>
+      <li><kbd>B</kbd>: blur on / off; <kbd>Esc</kbd> leaves blur mode</li>
+      <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd> on a Mac): undo</li>
+      <li><kbd>?</kbd>: open How to use</li>
+    </ul>
+    <p class="vx-note">Shortcuts don't work while you're typing in a box or have a window open.</p>
+    <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
+
     <h3 class="help-h" id="help-blur">Blur faces and number plates</h3>
     <ol>
       <li>Google doesn't blur photos for you: it's up to you to blur faces, number plates and anything else private before publishing. Once a blurred photo is published, the blur can't be removed, so check carefully.</li>
@@ -1211,6 +1270,15 @@
       <li>Press <strong>Done</strong> to look around again, and move on to the next photo to carry on. Photos with blurred areas show 🫥 and the number of areas in the photo list.</li>
       <li>The blur is added to the photo when you save or publish it; your original files aren't changed. Blurred areas are saved with your project and in this browser.</li>
       <li>If a device can't redraw a very large photo (some phones), Forward360 won't publish that photo rather than publish it without its blur.</li>
+    </ol>
+    <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
+
+    <h3 class="help-h" id="help-level">Level the horizon</h3>
+    <ol>
+      <li>If a photo leans (a tilted pole or helmet), choose <strong>⊟ Level the horizon</strong> from ☰ Menu or press <kbd>L</kbd>. Dashed guide lines appear over the photo.</li>
+      <li>Look at the horizon or the edge of a building and move <strong>Lean</strong> until it lines up. Then look to the side and use <strong>Tilt</strong> if the horizon rises at the front and falls at the back.</li>
+      <li><strong>Use for all photos</strong> gives every photo the same correction, for a camera mounted at an angle for a whole walk. Levelled photos show ⊟ in the photo list.</li>
+      <li>The photo is redrawn straight when you save or publish; your original files aren't changed. Level a photo before adding blurred areas to it.</li>
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
 
@@ -1231,6 +1299,9 @@
       <li>Look at <strong>Check before publishing</strong>: it points out photos with no position, photos on top of each other, big gaps and photos far from the rest, with a button to go to each one.</li>
       <li>Choose whether to connect the photos in a chain, and optionally join the start or end to a photo you published before. Then click <strong>Publish</strong>. Your forward-view changes are included, even if you haven't downloaded them. Leave <strong>Re-save each photo so its centre is the forward view</strong> selected: Google Maps opens each photo facing the centre of the image, so this is what makes it open facing your forward view.</li>
       <li>Google reviews each photo before it goes live, and links can take up to 4 days to appear. Check progress, headings and links, or delete uploads, with <strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></span> My Street View photos</strong> in the toolbar. Deleting also takes time: deleted photos can show in Google Maps as empty black images until Google catches up. After deleting photos from a sequence, click <strong>Re-send headings &amp; links</strong> for that sequence to link the photos that are now next to each other.</li>
+      <li>To see where you've already published, open the layers button at the bottom left of the map and tick <strong>My Street View photos</strong>: faint purple dots show your photos on Street View. They're updated each time you open My Street View photos, and showing them uses none of Google's daily limit.</li>
+      <li>If the GPS wobbled, making the route zig-zag, choose <strong>〰 Smooth the route</strong> from ☰ Menu. Photos move a little towards the line through their neighbours (the first and last stay put, and big gaps aren't bridged). Apply it again for more, press Ctrl+Z to undo, then click <strong>Aim all</strong>.</li>
+      <li>To hold a photo back without removing it from the list (blurry, private or a duplicate), click <strong>⊘</strong> on its row or press <kbd>X</kbd>. It's shown faded, isn't published or downloaded, and <strong>Aim all</strong> and the route on the map skip it. Click <strong>⊘</strong> again to include it.</li>
       <li>To fix a photo that's already on Google, open <strong>My Street View photos</strong>, tick it and click <strong>✏️ Fix direction / position</strong>. Drag the picture sideways (or use the buttons) until the compass under it and the green line on the map are right, or drag its pin to a new spot, then click <strong>Save to Google</strong>. Tick several photos to turn them all by the same amount, for example when a camera's compass was out for a whole walk. The photos aren't uploaded again and keep their links; changes can take a while to show in Google Maps.</li>
     </ol>
     <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Back to contents</a>
@@ -1716,7 +1787,14 @@ const webGoogle = (() => {
       return data;
     }
   }
-  const gsvCall = (method, path, opts) => call(method, GSV + path, opts);
+  // Count this browser's Street View requests per day. Google's daily allowance starts again at midnight
+  // Pacific time; it's counted for the whole Forward360 project, so other people's use isn't included here.
+  const pacificDay = () => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date()); } catch (_) { return new Date().toISOString().slice(0, 10); } };
+  function usedToday() {
+    try { const u = JSON.parse(ls.get("forward360.requestsToday") || "null"); return u && u.day === pacificDay() ? u.n : 0; } catch (_) { return 0; }
+  }
+  function countRequest() { ls.set("forward360.requestsToday", JSON.stringify({ day: pacificDay(), n: usedToday() + 1 })); }
+  const gsvCall = (method, path, opts) => { countRequest(); return call(method, GSV + path, opts); };
 
   async function publishPhoto(jpeg, lat, lng) {
     const up = await gsvCall("POST", "/photo:startUpload", { body: {} });
@@ -1784,7 +1862,7 @@ const webGoogle = (() => {
     }
     throw err(404, "Unknown API call");
   }
-  return { api, prepare, signIn, reauthClick, clientId, hasBuiltInClient: () => !!HOSTED_GOOGLE_CLIENT_ID };
+  return { api, prepare, signIn, reauthClick, clientId, usedToday, hasBuiltInClient: () => !!HOSTED_GOOGLE_CLIENT_ID };
 })();
 
 const aimState = { photo: null };
@@ -2207,10 +2285,10 @@ function setOffsetLabel(p) {
 
 // GPS bearing from photo i towards the next distinct pin (the last photo uses the bearing from the previous pin)
 function travelBearingAt(i) {
-  const hasGps = p => p && p.lat !== null && p.lon !== null;
+  const hasGps = p => p && p.lat !== null && p.lon !== null && !p.skip;
   const farEnough = (a, b) => Math.hypot((a.lat - b.lat) * 111320, (a.lon - b.lon) * 111320 * Math.cos(a.lat * Math.PI / 180)) > 0.5;
   const p = state.photos[i];
-  if (!hasGps(p)) return null;
+  if (!p || p.lat === null || p.lon === null) return null;
   let j = i + 1;
   while (j < state.photos.length && (!hasGps(state.photos[j]) || !farEnough(p, state.photos[j]))) j++;
   if (j < state.photos.length) return computeBearing(p.lat, p.lon, state.photos[j].lat, state.photos[j].lon);
@@ -2244,7 +2322,7 @@ function initForwardViews(photos, trustSaved) {
 const undoStack = [];
 function pushUndo(label) {
   if (!state.photos.length) return;
-  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified, blurs: (p.blurs || []).slice() })) });
+  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified, blurs: (p.blurs || []).slice(), skip: !!p.skip, level: p.level ? { ...p.level } : null })) });
   if (undoStack.length > 100) undoStack.shift();
   updateUndoBtn();
 }
@@ -2271,7 +2349,7 @@ function undoLast() {
   if (!u) return;
   u.items.forEach(it => {
     if (!state.photos.includes(it.p)) return;
-    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified, blurs: it.blurs });
+    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified, blurs: it.blurs, skip: it.skip, level: it.level });
   });
   refreshAfterBulkChange();
   updateUndoBtn();
@@ -2305,7 +2383,7 @@ const round6 = v => (v === null || v === undefined || !isFinite(v)) ? null : Mat
 function photoRecord(p) {
   return { name: p.name, size: p.file && p.file.size ? p.file.size : null, lat: round6(p.lat), lon: round6(p.lon),
            heading: round6(p.heading), yawOffset: round6(p.yawOffset || 0), viewPitch: Math.round(p.viewPitch || 0),
-           ...(p.blurs && p.blurs.length ? { blurs: p.blurs } : {}) };
+           ...(p.blurs && p.blurs.length ? { blurs: p.blurs } : {}), ...(p.skip ? { skip: true } : {}), ...(levelActive(p) ? { level: p.level } : {}) };
 }
 function readAutosave() {
   try { const d = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || "null"); return d && d.entries ? d : { entries: {} }; }
@@ -2329,13 +2407,15 @@ const recordDiffers = (p, e) =>
   Math.abs((p.lat ?? 999) - (e.lat ?? 999)) > 1e-6 || Math.abs((p.lon ?? 999) - (e.lon ?? 999)) > 1e-6 ||
   Math.abs(norm180((p.heading || 0) - (e.heading || 0))) > 0.05 || Math.abs(norm180((p.yawOffset || 0) - (e.yawOffset || 0))) > 0.05 ||
   Math.round(p.viewPitch || 0) !== Math.round(e.viewPitch || 0) ||
-  JSON.stringify(p.blurs || []) !== JSON.stringify(e.blurs || []);
+  JSON.stringify(p.blurs || []) !== JSON.stringify(e.blurs || []) || !!p.skip !== !!e.skip || JSON.stringify(levelActive(p) ? p.level : null) !== JSON.stringify(e.level || null);
 function applyRecord(p, e) {
   if (e.lat !== null && e.lon !== null && e.lat !== undefined) { p.lat = e.lat; p.lon = e.lon; }
   if (e.heading !== null && e.heading !== undefined) p.heading = norm360(e.heading);
   p.yawOffset = e.yawOffset || 0;
   p.viewPitch = e.viewPitch || 0;
   if (Array.isArray(e.blurs)) p.blurs = e.blurs.map(b => ({ ...b }));
+  p.skip = !!e.skip;
+  p.level = e.level ? { ...e.level } : null;
   p.modified = true;
 }
 let restoreOffer = null;
@@ -2405,6 +2485,7 @@ function aimAllAtNextPins() {
   let count = 0;
   for (let i = 0; i < state.photos.length; i++) {
     const p = state.photos[i];
+    if (p.skip) continue; // left out: untouched
     const bearing = travelBearingAt(i);
     if (bearing !== null) {
       p.heading = bearing;
@@ -2423,6 +2504,47 @@ function aimAllAtNextPins() {
   } else {
     alert(`${count} travel headings updated.`);
   }
+}
+
+// Smooth the route: evens out GPS wobble along a sequence. Each photo moves towards a weighted average of
+// itself and its two neighbours on each side; the first and last photos stay put, and the smoothing doesn't
+// reach across big gaps or photos that are left out. Can be applied again for more, and undone.
+function smoothRoute() {
+  const idx = state.photos.map((p, i) => i).filter(i => { const p = state.photos[i]; return !p.skip && p.lat !== null && p.lon !== null; });
+  if (idx.length < 3) { alert("Smoothing needs at least three photos with positions on the map."); return; }
+  const lat0 = state.photos[idx[0]].lat * Math.PI / 180;
+  const xy = idx.map(i => { const p = state.photos[i]; return [p.lon * 111320 * Math.cos(lat0), p.lat * 110574]; });
+  const step = []; for (let k = 1; k < xy.length; k++) step.push(Math.hypot(xy[k][0] - xy[k - 1][0], xy[k][1] - xy[k - 1][1]));
+  const med = step.slice().sort((a, b) => a - b)[Math.floor(step.length / 2)] || 0;
+  const breakAt = new Set(); step.forEach((d, k) => { if (med && d > Math.max(5 * med, 30)) breakAt.add(k + 1); }); // a gap starts at k+1
+  const W = [0.06, 0.24, 0.4, 0.24, 0.06];
+  const out = xy.map(v => v.slice());
+  for (let k = 1; k < xy.length - 1; k++) {
+    if (breakAt.has(k) || breakAt.has(k + 1)) continue; // ends of a section stay put
+    let sx = 0, sy = 0, sw = 0;
+    for (let o = -2; o <= 2; o++) {
+      const j = k + o;
+      if (j < 0 || j >= xy.length) continue;
+      let crosses = false;
+      for (let b = Math.min(j, k) + 1; b <= Math.max(j, k); b++) if (breakAt.has(b)) crosses = true;
+      if (crosses) continue;
+      sx += xy[j][0] * W[o + 2]; sy += xy[j][1] * W[o + 2]; sw += W[o + 2];
+    }
+    out[k] = [sx / sw, sy / sw];
+  }
+  let maxMove = 0, total = 0;
+  pushUndo("smooth the route");
+  idx.forEach((i, k) => {
+    const d = Math.hypot(out[k][0] - xy[k][0], out[k][1] - xy[k][1]);
+    if (d < 0.01) return;
+    maxMove = Math.max(maxMove, d); total += d;
+    const p = state.photos[i];
+    p.lat = out[k][1] / 110574; p.lon = out[k][0] / (111320 * Math.cos(lat0));
+    p.modified = true;
+  });
+  refreshAfterBulkChange();
+  showAlignToast(`✓ Route smoothed: photos moved ${maxMove < 0.1 ? "less than 0.1" : "up to " + maxMove.toFixed(1)} m (${(total / idx.length).toFixed(1)} m on average)`,
+    "Apply again for more smoothing, or press Ctrl+Z to undo. Click Aim all afterwards so each photo points along the smoothed route.");
 }
 
 function syncHeadingInput() {
@@ -2483,6 +2605,24 @@ document.addEventListener("keydown", e => {
   e.preventDefault();
   undoLast();
 });
+// Other shortcuts: ← → previous/next photo, F set the forward view, B blur on/off, ? How to use
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if (document.querySelector(".modal-backdrop.open")) return;
+  const click = id => { const b = document.getElementById(id); if (b && !b.disabled) { b.click(); e.preventDefault(); } };
+  switch (e.key) {
+    case "ArrowLeft": case "PageUp": click("prevPhotoBtn"); break;
+    case "ArrowRight": case "PageDown": click("nextPhotoBtn"); break;
+    case "f": case "F": click("setForwardBtn"); break;
+    case "b": case "B": click("blurBtn"); break;
+    case "l": case "L": click("levelBtn"); break;
+    case "x": case "X": if (state.activeIndex >= 0) { toggleSkip(state.activeIndex); e.preventDefault(); } break;
+    case "?": click("helpBtn"); break;
+    case "Escape": if (document.getElementById("blurBtn").classList.contains("on")) click("blurBtn"); break;
+  }
+});
 
 let alignToastTimer = null;
 function showAlignToast(msg, note) {
@@ -2507,11 +2647,11 @@ function showAlignToast(msg, note) {
 
   // Downloads. With a nadir patch the picture is redrawn; if this device can't, say so rather than quietly leaving it out.
   const hasBlurs = p => !!(p && p.blurs && p.blurs.length);
-  const needsRedraw = p => nadirFor(p) || hasBlurs(p);
+  const needsRedraw = p => nadirFor(p) || hasBlurs(p) || levelActive(p);
   async function exportUpdatedJpeg(photo) {
     if (!needsRedraw(photo)) return exportTaggedOnly(photo);
     const r = await renderEditedJpeg(photo, false);
-    if (r.failed) throw new Error(`${photo.name}: this device couldn't redraw a photo this large (${photo.width || "?"} × ${photo.height || "?"} pixels), so its ${hasBlurs(photo) ? "blurred areas" : "nadir patch"} couldn't be added. Try Forward360 on a computer.`);
+    if (r.failed) throw new Error(`${photo.name}: this device couldn't redraw a photo this large (${photo.width || "?"} × ${photo.height || "?"} pixels), so its ${hasBlurs(photo) ? "blurred areas" : levelActive(photo) && !nadirFor(photo) ? "levelling" : "nadir patch"} couldn't be added. Try Forward360 on a computer.`);
     return r.blob;
   }
 
@@ -2523,7 +2663,7 @@ function showAlignToast(msg, note) {
     const r = await renderEditedJpeg(photo, centre);
     // Never publish a photo without the blurring it's meant to have
     if (r.failed && hasBlurs(photo)) throw new Error(`this device couldn't redraw this photo, so its blurred areas couldn't be applied. It wasn't published, to keep those areas private. Publish it from a computer.`);
-    if (r.failed) return { blob: await exportTaggedOnly(photo), heading: exportHeading(photo), resaveFailed: Math.abs(offset) >= 0.05, nadirFailed: nadirFor(photo) };
+    if (r.failed) return { blob: await exportTaggedOnly(photo), heading: exportHeading(photo), resaveFailed: Math.abs(offset) >= 0.05, nadirFailed: nadirFor(photo) || levelActive(photo) };
     return r;
   }
   async function exportForwardCentred(photo) { return exportForUpload(photo, true); }
@@ -2563,6 +2703,10 @@ function showAlignToast(msg, note) {
     bitmap.close();
     if (before > 8 && after < before * 0.25) { canvas.width = canvas.height = 0; return { failed: true }; }
     const out = centre ? { ...photo, yawOffset: 0, width: w, height: h } : photo;
+    if (levelActive(photo)) {
+      try { applyLevel(ctx, w, h, photo.level, (shift / w) * 2 * Math.PI); }
+      catch (err) { canvas.width = canvas.height = 0; return { failed: true }; }
+    }
     if (hasBlurs(photo)) {
       try { applyBlurs(ctx, w, h, photo.blurs, (shift / w) * 2 * Math.PI); }
       catch (err) { canvas.width = canvas.height = 0; return { failed: true }; }
@@ -2577,6 +2721,58 @@ function showAlignToast(msg, note) {
     canvas.width = canvas.height = 0; // free the memory
     const bytes = buildTaggedJpeg(new Uint8Array(await jpeg.arrayBuffer()), out);
     return { blob: new Blob([bytes], { type: "image/jpeg" }), heading: exportHeading(out), resaved: true, nadir: nadirFor(photo) };
+  }
+
+  // =========================================================================
+  // LEVEL: straighten a photo that leans. level = { roll, pitch, fwd } in degrees: lean left/right about
+  // the forward direction, tilt forward/back about the sideways axis, and fwd = where forward sat in the
+  // picture (degrees right of centre) when it was set. The picture is redrawn rotated.
+  // =========================================================================
+  const levelActive = p => !!(p && p.level && (Math.abs(p.level.roll || 0) > 0.05 || Math.abs(p.level.pitch || 0) > 0.05));
+  function levelSampleMatrix(level, lonShift = 0) {
+    const fl = (level.fwd || 0) * Math.PI / 180 + lonShift;
+    const rot = (k, a) => {
+      const c = Math.cos(a), s = Math.sin(a), t = 1 - c, [x, y, z] = k;
+      return [[c + t * x * x, t * x * y - s * z, t * x * z + s * y], [t * x * y + s * z, c + t * y * y, t * y * z - s * x], [t * x * z - s * y, t * y * z + s * x, c + t * z * z]];
+    };
+    const mul = (A, B) => A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j]));
+    // Positive lean turns the picture clockwise as you look along the forward view
+    const A = mul(rot([Math.sin(fl), 0, Math.cos(fl)], -(level.roll || 0) * Math.PI / 180),
+                  rot([Math.cos(fl), 0, -Math.sin(fl)], (level.pitch || 0) * Math.PI / 180));
+    return [[A[0][0], A[1][0], A[2][0]], [A[0][1], A[1][1], A[2][1]], [A[0][2], A[1][2], A[2][2]]]; // transpose: output -> source
+  }
+  function applyLevel(ctx, w, h, level, lonShift = 0) {
+    const M = levelSampleMatrix(level, lonShift);
+    const src = ctx.getImageData(0, 0, w, h).data;
+    const TAU = Math.PI * 2;
+    const sinL = new Float64Array(w), cosL = new Float64Array(w);
+    for (let x = 0; x < w; x++) { const lon = ((x + 0.5) / w - 0.5) * TAU; sinL[x] = Math.sin(lon); cosL[x] = Math.cos(lon); }
+    const STRIP = 32;
+    for (let y0 = 0; y0 < h; y0 += STRIP) {
+      const sh = Math.min(STRIP, h - y0), out = ctx.createImageData(w, sh), o = out.data;
+      for (let yy = 0; yy < sh; yy++) {
+        const lat = (0.5 - (y0 + yy + 0.5) / h) * Math.PI, cl = Math.cos(lat), sl = Math.sin(lat);
+        let k = yy * w * 4;
+        for (let x = 0; x < w; x++, k += 4) {
+          const dx = cl * sinL[x], dz = cl * cosL[x];
+          const sx3 = M[0][0] * dx + M[0][1] * sl + M[0][2] * dz;
+          const sy3 = M[1][0] * dx + M[1][1] * sl + M[1][2] * dz;
+          const sz3 = M[2][0] * dx + M[2][1] * sl + M[2][2] * dz;
+          let fx = (Math.atan2(sx3, sz3) / TAU + 0.5) * w - 0.5;
+          let fy = (0.5 - Math.asin(sy3 > 1 ? 1 : sy3 < -1 ? -1 : sy3) / Math.PI) * h - 0.5;
+          if (fy < 0) fy = 0; else if (fy > h - 1) fy = h - 1;
+          let x0 = Math.floor(fx); const ax = fx - x0; const y1 = Math.min(h - 2, Math.floor(fy)); const ay = fy - y1;
+          x0 = ((x0 % w) + w) % w; const x1 = x0 + 1 === w ? 0 : x0 + 1;
+          const i00 = (y1 * w + x0) * 4, i10 = (y1 * w + x1) * 4, i01 = i00 + w * 4, i11 = i10 + w * 4;
+          const w00 = (1 - ax) * (1 - ay), w10 = ax * (1 - ay), w01 = (1 - ax) * ay, w11 = ax * ay;
+          o[k] = src[i00] * w00 + src[i10] * w10 + src[i01] * w01 + src[i11] * w11;
+          o[k + 1] = src[i00 + 1] * w00 + src[i10 + 1] * w10 + src[i01 + 1] * w01 + src[i11 + 1] * w11;
+          o[k + 2] = src[i00 + 2] * w00 + src[i10 + 2] * w10 + src[i01 + 2] * w01 + src[i11 + 2] * w11;
+          o[k + 3] = 255;
+        }
+      }
+      ctx.putImageData(out, 0, y0);
+    }
   }
 
   // =========================================================================
@@ -2867,7 +3063,7 @@ function showAlignToast(msg, note) {
     });
   }
   let blurPreviewTimer = null;
-  function refreshBlurView() {
+  function refreshBlurView(quick) {
     drawBlurOutlines();
     updateBlurBar();
     clearTimeout(blurPreviewTimer);
@@ -2875,20 +3071,24 @@ function showAlignToast(msg, note) {
       const photo = state.photos[state.activeIndex];
       if (!photo || viewerTex.photo !== photo || !viewerTex.base) return;
       if (viewerTex.blurred) { viewerTex.blurred.dispose(); viewerTex.blurred = null; }
-      if (photo.blurs && photo.blurs.length && viewerTex.base.image) {
+      if ((hasBlurs(photo) || levelActive(photo)) && viewerTex.base.image) {
         const img = viewerTex.base.image;
-        const W = Math.min(img.naturalWidth || img.width, renderer.capabilities.maxTextureSize || 4096, 8192);
+        // While a slider is moving, redraw a smaller copy so it keeps up; full detail once it stops
+        const W = Math.min(img.naturalWidth || img.width, renderer.capabilities.maxTextureSize || 4096, quick ? 2048 : levelActive(photo) ? 4096 : 8192);
         const c = document.createElement("canvas"); c.width = W; c.height = Math.round(W / 2);
         const cx = c.getContext("2d");
         cx.drawImage(img, 0, 0, c.width, c.height);
-        try { applyBlurs(cx, c.width, c.height, photo.blurs, 0); } catch (e) {}
+        try { if (levelActive(photo)) applyLevel(cx, c.width, c.height, photo.level, 0); } catch (e) {}
+        try { if (hasBlurs(photo)) applyBlurs(cx, c.width, c.height, photo.blurs, 0); } catch (e) {}
         viewerTex.blurred = new THREE.CanvasTexture(c);
         viewerTex.blurred.minFilter = THREE.LinearFilter;
         sphereMat.map = viewerTex.blurred;
       } else sphereMat.map = viewerTex.base;
       sphereMat.needsUpdate = true;
-    }, 60);
+      if (quick) { clearTimeout(levelSettleTimer); levelSettleTimer = setTimeout(() => refreshBlurView(false), 350); }
+    }, quick ? 0 : 60);
   }
+  let levelSettleTimer = null;
 
   // Blur mode: drag to draw a box, click a box to remove it
   var blurMode = { on: false, start: null, shape: (() => { try { return localStorage.getItem("forward360.blurShape") === "oval" ? "oval" : "rect"; } catch (e) { return "rect"; } })() };
@@ -3190,7 +3390,43 @@ function updateStreetViewArrows() {
     }
   });
   new MapButtonControl({ position: "bottomleft", el: document.getElementById("mapLegend") }).addTo(map);
-  L.control.layers({ "Satellite": satLayer, "OpenStreetMap": osmLayer }, null, { position: "bottomleft" }).addTo(map);
+  // Your photos already on Street View, as faint purple dots, so you don't re-shoot or re-publish the same spot.
+  // Positions are kept in this browser (from the last time My Street View photos was opened), so showing them
+  // costs no Google requests.
+  const existingLayer = L.layerGroup();
+  const existingRenderer = L.canvas({ padding: 0.5 });
+  const EXISTING_KEY = "forward360.myStreetView";
+  function drawExisting() {
+    existingLayer.clearLayers();
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem(EXISTING_KEY) || "[]"); } catch (e) {}
+    list.forEach(([lat, lng, h, date]) => {
+      L.circleMarker([lat, lng], { renderer: existingRenderer, radius: 4, color: "#e9d5ff", weight: 1, fillColor: "#c084fc", fillOpacity: 0.5, interactive: true })
+        .bindTooltip(`Already on Street View${typeof h === "number" ? ` · faces ${Math.round(h)}°` : ""}${date ? ` · ${date}` : ""}`)
+        .addTo(existingLayer);
+    });
+    return list.length;
+  }
+  function rememberExisting(photos) {
+    const rows = photos.map(ph => {
+      const ll = ph.pose && ph.pose.latLngPair;
+      if (!ll) return null;
+      const t = ph.captureTime || ph.uploadTime;
+      return [+ll.latitude.toFixed(6), +ll.longitude.toFixed(6), typeof ph.pose.heading === "number" ? Math.round(ph.pose.heading) : null, t ? String(t).slice(0, 10) : ""];
+    }).filter(Boolean);
+    try { localStorage.setItem(EXISTING_KEY, JSON.stringify(rows)); } catch (e) {}
+    if (map.hasLayer(existingLayer)) drawExisting();
+  }
+  L.control.layers({ "Satellite": satLayer, "OpenStreetMap": osmLayer }, { "My Street View photos": existingLayer }, { position: "bottomleft" }).addTo(map);
+  map.on("overlayadd", e => {
+    if (e.layer !== existingLayer) return;
+    try { localStorage.setItem("forward360.showExisting", "1"); } catch (_) {}
+    const n = drawExisting();
+    showAlignToast(n ? `Showing ${n} of your photos already on Street View` : "No Street View photos to show yet",
+      n ? "Faint purple dots. They update each time you open My Street View photos." : "Open My Street View photos (the list icon at the top) once while signed in, and they'll appear here.");
+  });
+  map.on("overlayremove", e => { if (e.layer === existingLayer) try { localStorage.setItem("forward360.showExisting", "0"); } catch (_) {} });
+  try { if (localStorage.getItem("forward360.showExisting") === "1") { existingLayer.addTo(map); drawExisting(); } } catch (_) {}
   L.control.zoom({ position: "bottomright" }).addTo(map);
 
   let markersLayer = L.layerGroup().addTo(map);
@@ -3202,7 +3438,7 @@ function updateStreetViewArrows() {
 
     state.photos.forEach((p, idx) => {
       if (p.lat === null || p.lon === null) return;
-      coords.push([p.lat, p.lon]);
+      if (!p.skip) coords.push([p.lat, p.lon]); // the route leaves out photos that are left out
 
       const isActive = idx === state.activeIndex;
       const icon = L.divIcon({
@@ -3220,7 +3456,8 @@ function updateStreetViewArrows() {
           justify-content:center;
           border:2px solid #fff;
           box-shadow:0 2px 6px rgba(0,0,0,0.5);
-        ">${idx + 1}</div>`,
+          ${p.skip ? "opacity:.45;border-style:dashed;" : ""}
+        " ${p.skip ? 'title="Left out of publishing and downloads"' : ""}>${idx + 1}</div>`,
         iconSize: [isActive ? 26 : 20, isActive ? 26 : 20],
         iconAnchor: [isActive ? 13 : 10, isActive ? 13 : 10]
       });
@@ -3321,19 +3558,23 @@ function updateStreetViewArrows() {
 
     state.photos.forEach((p, idx) => {
       const div = document.createElement("div");
-      div.className = `file-item ${idx === state.activeIndex ? "active" : ""}`;
+      div.className = `file-item ${idx === state.activeIndex ? "active" : ""}${p.skip ? " skipped" : ""}`;
       const gpsText = p.lat !== null ? `${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}` : "No GPS (click map)";
-      const badgeHtml = p.modified
+      const badgeHtml = p.skip ? `<span class="badge warn" title="Left out of publishing, downloads and Aim all">Left out</span>` : p.modified
         ? `<span class="badge modified">Modified</span>`
         : (p.lat === null ? `<span class="badge warn">No GPS</span>` : `<span class="badge">#${idx + 1}</span>`);
 
       div.innerHTML = `
+        <div class="file-thumb" ${p.thumbUrl ? `style="background-image:url('${p.thumbUrl}')"` : ""}></div>
+        <div class="file-body">
         <div class="file-item-top">
           <span class="file-name">${idx + 1}. ${p.name}</span>
           <span style="display:flex;align-items:center;gap:4px;">
             ${p.gsvPhotoId ? '<span class="badge gsv" title="Published to Google Street View">🌍</span>' : ""}
+            ${levelActive(p) ? `<span class="badge" title="Levelled: lean ${p.level.roll.toFixed(1)}°, tilt ${p.level.pitch.toFixed(1)}°, added when you save or publish">⊟</span>` : ""}
             ${p.blurs && p.blurs.length ? `<span class="badge blur" title="${p.blurs.length} blurred area${p.blurs.length > 1 ? "s" : ""}, added when you save or publish">🫥 ${p.blurs.length}</span>` : ""}
             ${badgeHtml}
+            <button class="skip-btn${p.skip ? " on" : ""}" title="${p.skip ? "Include this photo again" : "Leave this photo out of publishing, downloads and Aim all (it stays in the list) (X)"}" aria-label="${p.skip ? "Include this photo again" : "Leave this photo out"}">⊘</button>
             <button class="remove-btn" title="Remove this photo from the sequence">×</button>
           </span>
         </div>
@@ -3341,8 +3582,11 @@ function updateStreetViewArrows() {
           <span>${gpsText}</span>
           <span title="Forward view: the compass direction you set as straight ahead${p.viewPitch ? `, looking ${Math.abs(p.viewPitch)}° ${p.viewPitch < 0 ? "down" : "up"}` : ""}">Forward ${p.heading.toFixed(1)}°${p.viewPitch ? ` ${p.viewPitch < 0 ? "↓" : "↑"}${Math.abs(p.viewPitch)}°` : ""}</span>
         </div>
+        </div>
       `;
+      if (!p.thumbUrl) thumbWatch(div, p);
       div.onclick = () => selectPhoto(idx);
+      div.querySelector(".skip-btn").onclick = ev => { ev.stopPropagation(); toggleSkip(idx); };
       div.querySelector(".remove-btn").onclick = ev => {
         ev.stopPropagation();
         removePhoto(idx);
@@ -3352,6 +3596,130 @@ function updateStreetViewArrows() {
   }
 
   const textureLoader = new THREE.TextureLoader();
+
+  document.getElementById("skipBtn").addEventListener("click", () => toggleSkip(state.activeIndex));
+  // ---- Level the horizon panel ----
+  (() => {
+    const panel = document.getElementById("levelPanel"), guide = document.getElementById("levelGuide");
+    const $l = id => document.getElementById(id);
+    let editing = false;
+    function sync() {
+      const p = state.photos[state.activeIndex], lv = (p && p.level) || {};
+      $l("levelRoll").value = lv.roll || 0; $l("levelRollNum").value = (lv.roll || 0).toFixed(1);
+      $l("levelPitch").value = lv.pitch || 0; $l("levelPitchNum").value = (lv.pitch || 0).toFixed(1);
+    }
+    function show(on) {
+      panel.classList.toggle("show", on); guide.classList.toggle("show", on);
+      if (on) { sync(); if (Math.abs(state.cameraPitchDeg || 0) > 5) { state.cameraPitchDeg = 0; updateCameraAndOverlays(); } }
+    }
+    function set(field, v, quick) {
+      const p = state.photos[state.activeIndex];
+      if (!p || !isFinite(v)) return;
+      if (!editing) { pushUndo("level the horizon"); editing = true; }
+      v = Math.max(-20, Math.min(20, Math.round(v * 10) / 10));
+      p.level = { roll: 0, pitch: 0, ...(p.level || {}), [field]: v, fwd: -norm180(p.yawOffset || 0) };
+      p.modified = true;
+      sync(); refreshBlurView(quick);
+      renderFileList(); document.getElementById("downloadAllBtn").disabled = !canDownloadAll(); scheduleAutosave();
+    }
+    const done = () => { editing = false; refreshBlurView(false); };
+    $l("levelRoll").addEventListener("input", e => set("roll", +e.target.value, true));
+    $l("levelPitch").addEventListener("input", e => set("pitch", +e.target.value, true));
+    $l("levelRoll").addEventListener("change", done); $l("levelPitch").addEventListener("change", done);
+    $l("levelRollNum").addEventListener("change", e => { set("roll", +e.target.value, false); done(); });
+    $l("levelPitchNum").addEventListener("change", e => { set("pitch", +e.target.value, false); done(); });
+    $l("levelReset").addEventListener("click", () => {
+      const p = state.photos[state.activeIndex]; if (!p || !p.level) return;
+      pushUndo("reset the level"); p.level = null; p.modified = true; sync(); refreshBlurView(false); renderFileList(); scheduleAutosave();
+    });
+    $l("levelAll").addEventListener("click", () => {
+      const p = state.photos[state.activeIndex]; if (!p) return;
+      const lv = p.level || { roll: 0, pitch: 0 };
+      if (!confirm(`Give all ${state.photos.length} photos a lean of ${(lv.roll || 0).toFixed(1)}° and a tilt of ${(lv.pitch || 0).toFixed(1)}°, measured from each photo's own forward view?`)) return;
+      pushUndo("level all photos");
+      state.photos.forEach(q => { q.level = levelActive({ level: lv }) ? { roll: lv.roll || 0, pitch: lv.pitch || 0, fwd: -norm180(q.yawOffset || 0) } : null; q.modified = true; });
+      refreshAfterBulkChange();
+      showAlignToast(`✓ Level applied to all ${state.photos.length} photos`, "Press Ctrl+Z to undo.");
+    });
+    $l("levelClose").addEventListener("click", () => show(false));
+    $l("levelBtn").addEventListener("click", () => { if (state.activeIndex >= 0) show(!panel.classList.contains("show")); });
+    ["pointerdown", "mousedown", "touchstart", "wheel"].forEach(ev => panel.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+    window.__levelSync = sync;
+  })();
+  document.getElementById("smoothBtn").addEventListener("click", () => { if (state.photos.length) smoothRoute(); });
+  // Leave a photo out (or include it again): it stays in the list but isn't published, downloaded or aimed at
+  function toggleSkip(idx) {
+    const p = state.photos[idx];
+    if (!p) return;
+    pushUndo(p.skip ? "include a photo" : "leave a photo out");
+    p.skip = !p.skip;
+    renderFileList(); rebuildMapPins();
+    document.getElementById("downloadAllBtn").disabled = !canDownloadAll();
+    scheduleAutosave();
+    showAlignToast(p.skip ? `⊘ ${p.name} left out` : `✓ ${p.name} included again`,
+      p.skip ? "It won't be published or downloaded, and Aim all skips it. Click ⊘ again to include it." : "");
+  }
+
+  // ---- Thumbnails in the photo list: made only for rows on screen, one at a time ----
+  // Most cameras store a small preview inside the JPEG, which is quick to read; otherwise the photo is shrunk.
+  async function exifThumbnail(file) {
+    const buf = new DataView(await file.slice(0, 262144).arrayBuffer());
+    let o = 2;
+    while (o + 4 < buf.byteLength && buf.getUint8(o) === 0xFF) {
+      const m = buf.getUint8(o + 1), len = buf.getUint16(o + 2);
+      if (m === 0xE1 && buf.getUint32(o + 4) === 0x45786966) {           // "Exif"
+        const t = o + 10, le = buf.getUint16(t) === 0x4949;
+        const u16 = x => buf.getUint16(x, le), u32 = x => buf.getUint32(x, le);
+        const ifd0 = t + u32(t + 4); if (ifd0 + 2 > buf.byteLength) return null;
+        const next = u32(ifd0 + 2 + u16(ifd0) * 12); if (!next) return null;
+        const ifd1 = t + next; if (ifd1 + 2 > buf.byteLength) return null;
+        let off = 0, size = 0;
+        for (let i = 0, n = u16(ifd1); i < n; i++) {
+          const e = ifd1 + 2 + i * 12, tag = u16(e);
+          if (tag === 0x0201) off = u32(e + 8); else if (tag === 0x0202) size = u32(e + 8);
+        }
+        return off && size ? file.slice(t + off, t + off + size, "image/jpeg") : null;
+      }
+      if (m === 0xDA) break;
+      o += 2 + len;
+    }
+    return null;
+  }
+  async function makeThumb(p) {
+    let bmp = null;
+    try { const b = await exifThumbnail(p.file); if (b) bmp = await createImageBitmap(b); } catch (e) { bmp = null; }
+    if (!bmp || bmp.width < 2 * bmp.height - 4 || bmp.width > 2 * bmp.height + 4) { // not a 2:1 preview: shrink the photo itself
+      if (bmp) bmp.close();
+      bmp = await createImageBitmap(p.file, { resizeWidth: 192, resizeHeight: 96, resizeQuality: "medium" });
+    }
+    const c = document.createElement("canvas"); c.width = 112; c.height = 56;
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.8));
+    return blob ? URL.createObjectURL(blob) : null;
+  }
+  const thumbQueue = []; let thumbBusy = false;
+  const thumbObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      thumbObserver.unobserve(en.target);
+      const p = en.target.__photo;
+      if (p && !p.thumbUrl && !thumbQueue.includes(p)) { thumbQueue.push(p); pumpThumbs(); }
+    });
+  }, { root: null, rootMargin: "200px" }) : null;
+  function thumbWatch(div, p) { div.__photo = p; if (thumbObserver) thumbObserver.observe(div); }
+  async function pumpThumbs() {
+    if (thumbBusy) return;
+    thumbBusy = true;
+    while (thumbQueue.length) {
+      const p = thumbQueue.shift();
+      if (p.thumbUrl || !state.photos.includes(p)) continue;
+      try { p.thumbUrl = await makeThumb(p); } catch (e) { p.thumbUrl = null; }
+      if (p.thumbUrl) document.querySelectorAll("#fileList .file-item").forEach(el => {
+        if (el.__photo === p) el.querySelector(".file-thumb").style.backgroundImage = `url('${p.thumbUrl}')`;
+      });
+    }
+    thumbBusy = false;
+  }
 
  function selectPhoto(index, preserveLookBearing = false) {
 
@@ -3436,6 +3804,7 @@ function updateStreetViewArrows() {
   syncNadirUi();
   updateBlurBar();
   drawBlurOutlines();
+  if (window.__levelSync) window.__levelSync();
 }
 
 
@@ -3700,10 +4069,10 @@ function updateStreetViewArrows() {
     const loaded = [];
     for (const file of files) loaded.push(await readPhoto(file));
     const keep = await screen360(loaded);
-    loaded.filter(p => !keep || !keep.includes(p)).forEach(p => URL.revokeObjectURL(p.url));
+    loaded.filter(p => !keep || !keep.includes(p)).forEach(p => { URL.revokeObjectURL(p.url); if (p.thumbUrl) URL.revokeObjectURL(p.thumbUrl); });
     if (!keep || !keep.length) return; // nothing to load: leave the current photos as they are
 
-    state.photos.forEach(p => URL.revokeObjectURL(p.url));
+    state.photos.forEach(p => { URL.revokeObjectURL(p.url); if (p.thumbUrl) URL.revokeObjectURL(p.thumbUrl); });
     state.photos = keep;
     sortPhotos();
     state.activeIndex = -1;
@@ -3733,7 +4102,7 @@ function updateStreetViewArrows() {
     const read = [];
     for (const file of toAdd) read.push(await readPhoto(file));
     const added = (await screen360(read)) || [];
-    read.filter(p => !added.includes(p)).forEach(p => URL.revokeObjectURL(p.url));
+    read.filter(p => !added.includes(p)).forEach(p => { URL.revokeObjectURL(p.url); if (p.thumbUrl) URL.revokeObjectURL(p.thumbUrl); });
     if (!added.length && read.length) return;
     state.photos.push(...added);
     sortPhotos();
@@ -3796,7 +4165,7 @@ function updateStreetViewArrows() {
     if (idx < 0) return;
 
     const wasActive = idx === state.activeIndex;
-    URL.revokeObjectURL(p.url);
+    URL.revokeObjectURL(p.url); if (p.thumbUrl) URL.revokeObjectURL(p.thumbUrl);
     state.photos.splice(idx, 1);
 
     if (!state.photos.length) {
@@ -4021,7 +4390,8 @@ function updateStreetViewArrows() {
       const target = document.getElementById(item.dataset.proxy);
       if (!target) return;
       item.disabled = !!target.disabled;
-      if (item.dataset.liveLabel === "blur") item.querySelector(".am-text").textContent = `Blur faces and number plates: ${target.classList.contains("on") ? "ON" : "OFF"}`;
+      if (item.dataset.liveLabel === "skip") { const p = state.photos[state.activeIndex]; item.disabled = !p; item.querySelector(".am-text").textContent = p && p.skip ? "Include this photo again" : "Leave this photo out"; }
+      else if (item.dataset.liveLabel === "blur") item.querySelector(".am-text").textContent = `Blur faces and number plates: ${target.classList.contains("on") ? "ON" : "OFF"}`;
       else if (item.dataset.liveLabel === "nadir") item.querySelector(".am-text").textContent = `Nadir patch: ${target.classList.contains("on") ? "ON" : "OFF"}`;
       else if (item.dataset.liveLabel) item.querySelector(".am-text").textContent = `Street View arrows: ${target.classList.contains("on") ? "ON" : "OFF"}`;
     });
@@ -4127,7 +4497,7 @@ function updateStreetViewArrows() {
   });
 
   document.getElementById("downloadAllBtn").addEventListener("click", async () => {
-    const modifiedPhotos = state.photos.filter(p => p.modified || nadirFor(p));
+    const modifiedPhotos = state.photos.filter(p => !p.skip && (p.modified || nadirFor(p)));
     if (!modifiedPhotos.length) return;
     const zip = new JSZip();
     try {
@@ -4137,7 +4507,7 @@ function updateStreetViewArrows() {
     downloadBlob(content, "Forward360-modified-photos.zip");
   });
 
-  function canDownloadAll() { return state.photos.length > 0 && state.photos.some(q => q.modified || nadirFor(q)); }
+  function canDownloadAll() { return state.photos.length > 0 && state.photos.some(q => !q.skip && (q.modified || nadirFor(q))); }
 
   // ---- Nadir patch: preview in the viewer, settings panel, phone warning ----
   // The preview is a flat disc just below the camera, attached to the photo sphere so it turns with the
@@ -4895,7 +5265,7 @@ function updateStreetViewArrows() {
   });
 
   function vxOpenInApp(items) {
-    state.photos.forEach(p => URL.revokeObjectURL(p.url));
+    state.photos.forEach(p => { URL.revokeObjectURL(p.url); if (p.thumbUrl) URL.revokeObjectURL(p.thumbUrl); });
     state.photos = items.map(({ meta, blob }) => ({
       ...meta,
       file: blob,
@@ -5109,6 +5479,7 @@ function updateStreetViewArrows() {
       if (!token) break;
     }
     gsv.list = all;
+    rememberExisting(all);
     if (!token) { // complete list: forget records of photos that are no longer on the account
       const live = new Set(all.map(p => p.photoId.id));
       let changed = false;
@@ -5193,11 +5564,12 @@ function updateStreetViewArrows() {
   // ---- Publish tab ----
   function gsvCheckPhotos() {
     const republish = $("gsvRepublish").checked;
-    const ok = [], skipped = { gps: 0, size: 0, shape: 0, big: 0, done: 0 }, again = [];
+    const ok = [], skipped = { gps: 0, size: 0, shape: 0, big: 0, done: 0, left: 0 }, again = [];
     const published = new Set();
     for (const run of gsv.log.runs) for (const ph of run.photos) published.add(pKey(ph.name, ph.lat, ph.lon));
     const liveIds = gsv.list ? new Set(gsv.list.map(p => p.photoId.id)) : null;
     for (const p of state.photos) {
+      if (p.skip) { skipped.left++; continue; }
       if (p.lat === null || p.lon === null) { skipped.gps++; continue; }
       if (p.width < GSV_MIN_W || p.height < GSV_MIN_H) { skipped.size++; continue; }
       if (Math.abs(p.width / p.height - 2) > 0.02) { skipped.shape++; continue; }
@@ -5225,8 +5597,10 @@ function updateStreetViewArrows() {
       ["Ready to publish", `${ok.length} of ${state.photos.length} loaded photo${state.photos.length === 1 ? "" : "s"}`],
       ["Blurred areas", (() => { const n = ok.filter(p => p.blurs && p.blurs.length).length; return n ? `${n} photo${n === 1 ? "" : "s"} (${ok.reduce((t, p) => t + ((p.blurs || []).length), 0)} areas)` : "none"; })()],
       ["Nadir patch", (() => { const n = ok.filter(nadirFor).length; return n ? `added to ${n === ok.length ? (n === 1 ? "this photo" : `all ${n} of these photos`) : `${n} of these photos`}` : "none"; })()],
-      // Visitors using the website's built-in sign-in share one allowance, so the figure means nothing to them
-      ...(WEB_SIGNIN && HOSTED_GOOGLE_CLIENT_ID ? [] : [["Daily allowance", `uses about ${calls} of your 2,000 Street View API requests for today`]])
+      // With the built-in sign-in everyone shares one allowance: show what this browser has used today
+      ...(WEB_SIGNIN && HOSTED_GOOGLE_CLIENT_ID
+        ? [["Google's daily limit", `this needs about ${calls} requests; ${webGoogle.usedToday()} used from this browser today. Google allows Forward360 2,000 a day, shared by everyone using it, and resets at midnight Pacific time (8 or 9 am UK time)`]]
+        : [["Daily allowance", `uses about ${calls} of your 2,000 Street View API requests for today`]])
     ].map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>`).join("");
     const w = [];
     if (ok.length) {
@@ -5236,6 +5610,9 @@ function updateStreetViewArrows() {
     }
     if (skipped.done) w.push(`${skipped.done} photo${skipped.done > 1 ? "s were" : " was"} already published from this app and will be skipped (see the option below to publish them again).`);
     if (again.length) w.push(`↻ ${again.length} photo${again.length > 1 ? "s" : ""} recorded as published will be published again.`);
+    { const left = 2000 - (WEB_SIGNIN ? webGoogle.usedToday() : 0);
+      if (ok.length && calls > left) w.push(`⚠ This needs about ${calls} requests, more than the ${Math.max(0, left)} or so left of Google's daily limit${WEB_SIGNIN && HOSTED_GOOGLE_CLIENT_ID ? " (others using Forward360 may have used some too)" : ""}. Publishing stops safely when it runs out; publish the rest the next day and Forward360 carries on where it stopped.`); }
+    if (skipped.left) w.push(`⊘ ${skipped.left} photo${skipped.left > 1 ? "s you've" : " you've"} left out won't be published.`);
     if (skipped.gps) w.push(`⚠ ${skipped.gps} photo${skipped.gps > 1 ? "s have" : " has"} no GPS position and will be skipped.`);
     if (skipped.size) w.push(`⚠ ${skipped.size} photo${skipped.size > 1 ? "s are" : " is"} smaller than Google's minimum of 3840×1920 and will be skipped.`);
     if (skipped.shape) w.push(`⚠ ${skipped.shape} photo${skipped.shape > 1 ? "s aren't" : " isn't"} 2:1 like a 360° photo and will be skipped.`);
@@ -5360,7 +5737,7 @@ function updateStreetViewArrows() {
     else if (gsv.cancel) html += `<p>Stopped after ${run.photos.length} of ${ok.length} photos.</p>`;
     if (run.photos.length) {
       html += `<p>✓ ${run.photos.length} photo${run.photos.length === 1 ? "" : "s"} uploaded to Google Street View.</p>`;
-      if (nadirFailed) html += `<p class="vx-warn">⚠ ${nadirFailed} photo${nadirFailed > 1 ? "s were" : " was"} published without the nadir patch, because this device couldn't redraw photos this large. To add it, delete ${nadirFailed > 1 ? "them" : "it"} in 📋 My Street View photos and publish again from a computer.</p>`;
+      if (nadirFailed) html += `<p class="vx-warn">⚠ ${nadirFailed} photo${nadirFailed > 1 ? "s were" : " was"} published without the nadir patch or levelling, because this device couldn't redraw photos this large. To add it, delete ${nadirFailed > 1 ? "them" : "it"} in 📋 My Street View photos and publish again from a computer.</p>`;
       if (resaveFailed) html += `<p class="vx-warn">⚠ ${resaveFailed} photo${resaveFailed > 1 ? "s" : ""} couldn't be re-saved with the forward view at the centre (this computer's browser couldn't handle images this large), so ${resaveFailed > 1 ? "they were" : "it was"} sent unchanged instead. ${resaveFailed > 1 ? "They'll" : "It'll"} still face the right way in Street View.</p>`;
       const wantsLinks = run.chain || run.joinStart || run.joinEnd || run.continueFrom || run.continueTo;
       {
@@ -5837,7 +6214,7 @@ function updateStreetViewArrows() {
   function gsvRunChecks() {
     const groups = { gps: [], dup: [], gap: [], stray: [] };
     const placed = [];
-    state.photos.forEach((p, i) => { if (p.lat === null || p.lon === null) groups.gps.push({ i, text: `Photo ${i + 1} (${p.name}) has no position on the map.` }); else placed.push(i); });
+    state.photos.forEach((p, i) => { if (p.skip) return; if (p.lat === null || p.lon === null) groups.gps.push({ i, text: `Photo ${i + 1} (${p.name}) has no position on the map.` }); else placed.push(i); });
     const d = [];
     for (let k = 1; k < placed.length; k++) {
       const a = state.photos[placed[k - 1]], b = state.photos[placed[k]];
