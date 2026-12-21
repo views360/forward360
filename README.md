@@ -2,7 +2,7 @@
 
 Position, orient, and publish 360° photos to Google Street View: a single photo, a whole sequence, or frames extracted from a 360° video.
 
-**▶ Use it now: [views360.github.io/forward360](https://views360.github.io/forward360/)**. Nothing to install, and it works on computers, tablets, and phones.
+**▶ Use it now: [views360.github.io/forward360](https://views360.github.io/forward360/)**. Nothing to install, and it works on computers, tablets, and phones. If you like, install it as an app: in Chrome or Edge, choose **Install app** (on Android, ⋮ › **Add to home screen** › **Install**), and it opens in its own window from its own icon.
 
 ## What it does
 
