@@ -1466,7 +1466,7 @@
         <p><strong>🌍 Publish it straight from Forward360.</strong> The finished screen has <strong>Publish this blue line to Street View</strong>. After you sign in to Google, the video is uploaded with its cleaned GPS track and start time. Google then processes it, which can take from minutes to days. The screen checks its progress while it's open, and <strong>📋 My Street View uploads › 🎞️ Blue line videos</strong> shows every blue line on your account. If Google's processing fails, you see Google's exact reason (for example <em>FAILED_TO_REFINE_POSITIONS</em>, <em>GPS_DATA_GAP</em>, or <em>INSUFFICIENT_MOVEMENT</em>) and what it usually means, which Street View Studio doesn't tell you. Big videos take a while: the upload shows how long is left at your connection's speed. Google's sign-in lasts about an hour, so for an upload longer than that you're asked to <strong>Continue with Google</strong> before the last step, and the video is never sent twice; if the last step still fails, <strong>Finish publishing</strong> retries it without uploading again. Tick <strong>🔔 Notify me on this device when it's done</strong> to get a notification when the upload finishes, and when Google has processed it, while Forward360 is open in the background. The next time you open Forward360, it checks any blue lines that were still with Google and tells you how they got on (published, failed, or turned down). To remove a published blue line, use <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">Street View Studio</a>.</p>
         <p><strong>🗺️ Finding a blue line.</strong> In 📋 My Street View uploads, <strong>Find by area</strong> opens a map: move and zoom it to where the blue line runs, and only blue lines passing through that area are listed. You can also type a page number to jump straight to it.</p>
         <p><strong>⟂ A tipped or wavy horizon on a blue line.</strong> Google works out the tilt of a blue line's photos itself when it processes the video, and its photos can't be changed afterwards. To fix one, delete it and publish it again: at <strong>Original frame rate</strong> if it wasn't, as the camera's motion data helps Google judge which way is up. Or make it into photos instead (<strong>Photos from video</strong>): photos can be levelled before publishing, and fixed later.</p>
-        <p><strong>↻ Trying again.</strong> Each blue line prep is saved in this browser as you work: the GPX, any track moves and fixes, synced moments, and settings (the video itself isn't kept). Choose the same video again and Forward360 offers to carry on where you left off. If Google rejects a blue line, its row in 📋 My Street View uploads has <strong>↻ Try again at Original</strong> (or <strong>↻ Reopen its prep</strong>): choose the video when asked, and it opens on the last step, ready to make again.</p></div>
+        <p><strong>↻ Trying again.</strong> Each blue line prep is saved in this browser as you work: the GPX, any track moves and fixes, synced moments, and settings (the video itself isn't kept). Choose the same video again and Forward360 offers to carry on where you left off. If Google rejects a blue line, its row in 📋 My Street View uploads has <strong>↻ Try again at Original</strong> (or <strong>↻ Reopen its prep</strong>): choose the video when asked, and it opens on the last step, ready to make again. If a route keeps failing, <strong>📷 Make photos instead</strong> reopens it set up for linked photos, with its fixed track and synced moments: Google publishes photos it won't take as a blue line, and photos can be levelled and fixed later.</p></div>
       <div class="hitem" data-k="move track wrong place offset shift gps faulty misplaced drag gpx map relocate spikes jumpy smooth resize scale size too big overshoot degrees minutes rotate turn angle"><h4>🗺️ Move, resize, or turn a misplaced track, and remove spikes</h4><p>Some GPS receivers record a track in the wrong place, and sometimes the wrong size too. Click <strong>🗺️ Check or move the track</strong>: search for where you really were, click <strong>Move the start here</strong>, then drag the orange line until it sits on the path in the satellite view. If the track overshoots, falls short, or points slightly the wrong way, drag the <strong>red end dot</strong> to where you finished: the track resizes and turns around the green start so both ends land where you put them. <strong>Size</strong> and <strong>Turn</strong> fine-tune it (positive turns are clockwise). The times don't change, and the report records what was done.</p>
         <p><strong>🧮 Fix a GPS that got degrees and minutes mixed up</strong> undoes a common GPS fault exactly: the track comes out about 1⅔ times too big (so 60% is the right size) and tens of kilometres away. First search for where you really were and click <strong>📍 Move the start here</strong> to get it into the right area, then click the fix. If that doesn't put it right, line it up by hand.</p>
         <p>Do this before extracting or making the video and GPX. For JPGs you can also do it afterwards: <strong>☰ Menu › Move or resize all photos</strong> does the same for every photo in the app (Ctrl+Z undoes it).</p>
@@ -6942,8 +6942,8 @@ function updateStreetViewArrows() {
       if (rec && rec.gpx) {
         vx.resumeRec = rec;
         const when = new Date(rec.saved).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
-        const orig = vx.pendingRestore && vx.pendingRestore.key === rec.key && vx.pendingRestore.orig;
-        $("vxResumeText").innerHTML = `<strong>Carry on from your last prep of this video</strong> (${escapeHtml(when)}). Its ${rec.gpx.traceOnly ? "traced route" : "GPX"}, any track moves and fixes, synced moments, and settings come back, so there's no need to choose the GPX again.${orig ? " <strong>Frame rate › Original</strong> will be chosen, ready to make again." : ""}`;
+        const pr = vx.pendingRestore && vx.pendingRestore.key === rec.key ? vx.pendingRestore : null, orig = pr && pr.orig;
+        $("vxResumeText").innerHTML = `<strong>Carry on from your last prep of this video</strong> (${escapeHtml(when)}). Its ${rec.gpx.traceOnly ? "traced route" : "GPX"}, any track moves and fixes, synced moments, and settings come back, so there's no need to choose the GPX again.${orig ? " <strong>Frame rate › Original</strong> will be chosen, ready to make again." : pr && pr.photos ? " It will be set up to <strong>make photos</strong> instead of a blue line." : ""}`;
         $("vxResume").checked = true;
         $("vxResumeBox").style.display = "";
       }
@@ -6953,16 +6953,17 @@ function updateStreetViewArrows() {
   $("vxResume").addEventListener("change", vxResetPick);
   // From a failed blue line in My Street View uploads: reopen its saved prep
   window.f360Blue = {
-    reopen: async ({ key, orig, name }) => {
+    reopen: async ({ key, orig, photos, name }) => {
+      if (photos) orig = false;
       await vxOpen();
       if (!$("vxStepPick").classList.contains("active")) return; // the desktop helper isn't running: vxOpen says what to do
       const rec = await bluePreps.get(key);
-      vx.pendingRestore = rec ? { key, orig } : null;
+      vx.pendingRestore = rec ? { key, orig, photos: !!photos } : null;
       const hint = $("vxRetryHint");
       hint.style.display = "";
       hint.innerHTML = rec
-        ? `<strong>To ${orig ? "try again at Original frame rate" : "reopen its prep"}:</strong> choose <strong>${escapeHtml((rec.videoName || name || "the same video").replace(/ \+ \d+ more \(joined\)$/, ""))}</strong> again${/joined/.test(rec.videoName || "") ? " (all its clips)" : ""}. Forward360 doesn't keep a copy of the video, but everything else you set comes back${orig ? ", with Original chosen" : ""}.`
-        : `The prep for ${escapeHtml(name || "this video")} isn't saved in this browser (it may have been made in another browser or on another computer). Choose the video and its GPX to set it up again${orig ? ", then choose Frame rate › Original" : ""}.`;
+        ? `<strong>To ${photos ? "make photos from it instead" : orig ? "try again at Original frame rate" : "reopen its prep"}:</strong> choose <strong>${escapeHtml((rec.videoName || name || "the same video").replace(/ \+ \d+ more \(joined\)$/, ""))}</strong> again${/joined/.test(rec.videoName || "") ? " (all its clips)" : ""}. Forward360 doesn't keep a copy of the video, but everything else you set comes back${orig ? ", with Original chosen" : photos ? ", set up to make photos" : ""}.`
+        : `The prep for ${escapeHtml(name || "this video")} isn't saved in this browser (it may have been made in another browser or on another computer). Choose the video and its GPX to set it up again${orig ? ", then choose Frame rate › Original" : photos ? ", then choose to make photos" : ""}.`;
       vxResumeCheck();
     }
   };
@@ -7076,11 +7077,12 @@ function updateStreetViewArrows() {
     if (resume) {
       vxRestorePrep(resume);
       if (pend && pend.orig) $("vxPrepFps").value = "orig";
+      if (pend && pend.photos) { document.querySelectorAll('input[name="vxGoal"]').forEach(x => { x.checked = x.value === "photos"; }); vxApplyGoal(); }
     }
     vxFillSettings();
     vxShow("vxStepSettings");
     // From "Try again at Original": straight to the last step, ready to make
-    if (pend && vxGoal() === "studio" && !$("vxPrepNext").disabled) $("vxPrepNext").click();
+    if (pend && pend.orig && vxGoal() === "studio" && !$("vxPrepNext").disabled) $("vxPrepNext").click();
   });
 
   // ---- Step 3: summary, interval and output settings ----
@@ -10418,7 +10420,8 @@ ${pts}
     const r = window.f360Seq.seqRecords().find(x => x.id === it.id);
     if (!r || !r.prepKey) return "";
     const orig = !r.orig && !r.timelapse; // a normal video not yet tried at Original
-    return `<div style="margin-top:6px;"><button class="gsq-retry" data-id="${escapeHtml(it.id)}" title="${orig ? "Reopens this video's blue line prep with Frame rate › Original chosen: Google gets every frame and the camera's motion data" : "Reopens this video's blue line prep, to check the route or split it into parts"}">${orig ? "↻ Try again at Original" : "↻ Reopen its prep"}</button></div>`;
+    return `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;"><button class="gsq-retry" data-id="${escapeHtml(it.id)}" title="${orig ? "Reopens this video's blue line prep with Frame rate › Original chosen: Google gets every frame and the camera's motion data" : "Reopens this video's blue line prep, to check the route or split it into parts"}">${orig ? "↻ Try again at Original" : "↻ Reopen its prep"}</button>`
+      + `<button class="gsq-photos" data-id="${escapeHtml(it.id)}" title="Reopens this video's prep, with its track and synced moments, set up to make linked photos instead: Google publishes photos it won't take as a blue line, and photos can be levelled and fixed later">📷 Make photos instead</button></div>`;
   }
   function gsqRender() {
     const { SEQ_REASONS } = window.f360Seq;
@@ -10449,6 +10452,12 @@ ${pts}
       if (!r) return;
       gsvClose();
       window.f360Blue.reopen({ key: r.prepKey, orig: !r.orig && !r.timelapse, name: r.video || r.name });
+    }));
+    $("gsqRows").querySelectorAll(".gsq-photos").forEach(b => b.addEventListener("click", () => {
+      const r = window.f360Seq.seqRecords().find(x => x.id === b.dataset.id);
+      if (!r) return;
+      gsvClose();
+      window.f360Blue.reopen({ key: r.prepKey, photos: true, name: r.video || r.name });
     }));
     $("gsqRows").querySelectorAll("input[type=checkbox]").forEach(cb => cb.addEventListener("change", () => {
       if (cb.checked) gsq.sel.add(cb.value); else gsq.sel.delete(cb.value);
