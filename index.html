@@ -1000,6 +1000,7 @@
       border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: gsvSpin 0.8s linear infinite; }
     @keyframes gsvSpin { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { .gsv-busy::before { animation: none; } }
+    #gsvJoinNote.gsv-busy { color: #f97316; }
     @keyframes vxFpsFlash { 0%, 40% { background: rgba(251,191,36,.28); } 100% { background: transparent; } }
     .col-reset { font-size: 12px; padding: 3px 8px; }
     .col-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -2085,7 +2086,7 @@
             <label for="gsvJoinEnd">Join the end to</label>
             <div class="vx-inline"><select id="gsvJoinEnd"><option value="">Nothing</option></select></div>
           </div>
-          <p class="vx-note" id="gsvJoinNote">Looking for your earlier photos nearby…</p>
+          <p class="vx-note gsv-busy" id="gsvJoinNote">Looking for your earlier photos nearby…</p>
           <p class="vx-note">Photos you publish are public on Google Maps, and Google may use them across its services. Google reviews each photo, which can take a while, and links between photos can take up to 4 days to appear. If Google removes a photo, the <a class="gsv-link" href="https://support.google.com/maps/answer/7012050" target="_blank" rel="noopener">Google Maps Help Centre</a> explains why and how to appeal.</p>
           <div class="modal-footer"><span></span>
             <span class="vx-buttons"><button id="gsvPubClose">Close</button><button class="primary" id="gsvPublishBtn">Publish</button></span>
@@ -10106,8 +10107,10 @@ ${pts}
 
     // Offer nearby photos the user published before, to join this sequence onto
     for (const id of ["gsvJoinStart", "gsvJoinEnd"]) $(id).innerHTML = '<option value="">Nothing</option>';
-    if (!ok.length) { $("gsvJoinNote").textContent = ""; return; }
-    $("gsvJoinNote").textContent = "Looking for your earlier photos nearby…";
+    const joinNote = $("gsvJoinNote");
+    if (!ok.length) { joinNote.textContent = ""; joinNote.classList.remove("gsv-busy"); return; }
+    joinNote.textContent = "Looking for your earlier photos nearby…";
+    joinNote.classList.add("gsv-busy"); // orange with a spinner until the search finishes
     try {
       const list = await gsvFetchList();
       const mine = new Set(state.photos.map(p => p.gsvPhotoId).filter(Boolean));
@@ -10117,6 +10120,7 @@ ${pts}
         return near.length;
       };
       const nStart = fill("gsvJoinStart", ok[0]), nEnd = fill("gsvJoinEnd", ok[ok.length - 1]);
+      joinNote.classList.remove("gsv-busy");
       $("gsvJoinNote").textContent = nStart || nEnd
         ? "Joining links the first or last photo to one you published before (within 150 m), so Street View can walk on from one sequence into the other."
         : "None of your earlier Street View photos are within 150 m of this sequence's start or end, so there's nothing to join it to.";
@@ -10124,6 +10128,7 @@ ${pts}
       const recheck = gsvCheckPhotos();
       if (recheck.ok.length !== ok.length) gsvPreparePublish();
     } catch (err) {
+      joinNote.classList.remove("gsv-busy");
       $("gsvJoinNote").innerHTML = "Couldn't load your earlier photos: " + linkify(err.message);
     }
   }
