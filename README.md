@@ -57,6 +57,6 @@ Found a problem or have an idea? [Open an issue](https://github.com/views360/for
 
 ## Licence
 
-Forward360 is free software under the [GNU Affero General Public License v3.0](LICENSE). It uses [three.js](https://threejs.org/) (MIT), [Leaflet](https://leafletjs.com/) (BSD-2-Clause) and [JSZip](https://stuk.github.io/jszip/) (MIT), and the desktop version uses [FFmpeg](https://ffmpeg.org/). The Windows download includes FFmpeg 9.1 (LGPL v3, built by [BtbN](https://github.com/BtbN/FFmpeg-Builds)) and the Mac download includes FFmpeg 6.1.1 (GPL v3, built by [osxexperts.net](https://osxexperts.net) and [evermeet.cx](https://evermeet.cx/ffmpeg/)), unchanged, with their licences in the `FFmpeg-licence` folder; their source code is on the Releases page.
+Forward360 is free software under the [GNU Affero General Public License v3.0](LICENSE). It uses [three.js](https://threejs.org/) (MIT), [Leaflet](https://leafletjs.com/) (BSD-2-Clause) and [JSZip](https://stuk.github.io/jszip/) (MIT), and the desktop version uses [FFmpeg](https://ffmpeg.org/). The Windows download includes FFmpeg 9.1 (GPL v3, built by [BtbN](https://github.com/BtbN/FFmpeg-Builds)) and the Mac download includes FFmpeg 6.1.1 (GPL v3, built by [osxexperts.net](https://osxexperts.net) and [evermeet.cx](https://evermeet.cx/ffmpeg/)), unchanged, with their licences in the `FFmpeg-licence` folder; their source code is on the Releases page.
 
 “Google”, “Street View”, and “Google Maps” are trademarks of Google LLC. Forward360 is not made or endorsed by Google.

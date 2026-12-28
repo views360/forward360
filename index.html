@@ -1539,7 +1539,7 @@
         <li>Set <strong>Video starts</strong> if the video and the GPX didn't start together, and move the track if it's in the wrong place, then <strong>Next: check the GPS</strong>.</li>
         <li>Check the report, the speed chart (grey: as recorded; green: cleaned), the picture of the line from above, and the elevation chart (grey: as recorded; blue: the smoothed heights that go into the new GPX, if kept). <strong>Elevation</strong> is kept unless the track was moved, resized, turned, edited, or drawn, when its heights can't be trusted; Street View doesn't need it, so leave it out if the chart shows it's wrong, such as a boat well above sea level or a sudden jump. <strong>Split into parts</strong> makes the route into two to six separate videos, each with its own GPX, to publish separately: if Google keeps rejecting a long route, the good parts can still get through. With a lower frame rate, <strong>Pick the sharpest frame near each moment</strong> (on by default) checks every frame and keeps the sharpest within a quarter of a second of each moment, so a jolt or a blurred step isn't the one kept; at 2 fps or less, each frame is also encoded more carefully. <strong>Which to try:</strong> a lower frame rate first, because it uploads and processes faster. If Google won't publish it, try <strong>Original frame rate</strong>, which keeps information such as the camera's motion data and gives the whole route its best chance, though it's slower and can't be split. If that fails too, go back to a lower frame rate and split the route into parts, so most of it can still be published. Each setting sits above the chart it changes. Two of them tidy up the GPS. <strong>Smooth the timing</strong> fixes <em>when you were where</em>: it evens out your pace along the route; make it stronger if the green speed line is still jumpy, or lighter if the line cuts corners or your stops get blurred. <strong>Straighten the line</strong> fixes <em>the shape of the line</em>: it takes the side-to-side zigzag out of the blue line by moving it sideways only, so your pace and stops don't change: Standard suits most GPS tracks; choose Strong for a badly wandering track, or Off for a route you traced exactly. Stronger straightening cuts more off corners, so check the line on the map; the report says how far the line was moved. Then click <strong>Make the video and GPX</strong>.</li></ol>
         <p>The new video plays in real time, so the GPX lines up second for second without being stretched. The track is cleaned up: repeated times and impossible spikes are removed, it's resampled to one point a second on whole seconds, smoothed, and trimmed to the part both files cover. The video's recording time is set to the track's first point and it's tagged as 360°. These are the usual causes of “Inaccurate GPS” and “Jumpy GPS”. Everything is saved on your computer in a "&lt;video name&gt;_StreetView" folder inside the Forward360 folder, with a report of what changed. When it finishes, <strong>📂 Show the files in their folder</strong> opens that folder with the video selected, ready to add to your publishing tool; each file also has a <strong>⬇ Download</strong> link if you want a copy in your Downloads folder.</p>
-        <p>Large videos keep their full size, including 8K and 11K. Above 8K the app uses a software HEVC (H.265) encoder, which is slower, so allow extra time for long videos.</p>
+        <p>Large videos keep their full size, including 8K and 11K. Above 8K the app uses the x265 software encoder (HEVC, H.265), which is slower, so allow extra time for long videos. For a video larger than 8K, <strong>Picture size</strong> (next to the frame rate) can make it 8K (7680×3840) instead: it's smaller and quicker to make, with less detail. If Google keeps turning down a full-size video, try 8K to see whether the size is the problem. The report and your upload records note the size used.</p>
         <p><strong>🌍 Publish it straight from Forward360.</strong> The finished screen has <strong>Publish this blue line to Street View</strong>. After you sign in to Google, the video is uploaded with its cleaned GPS track and start time. Google then processes it, which can take from minutes to days. The screen checks its progress while it's open, and <strong>📋 My Street View uploads › 🎞️ Blue line videos</strong> shows every blue line on your account. If Google's processing fails, you see what Google reports (often only a general code such as <em>FAILED_TO_REFINE_POSITIONS</em> or <em>GPS_DATA_GAP</em>) with some suggestions for what else to try. Big videos take a while: the upload shows how long is left at your connection's speed. Google's sign-in lasts about an hour, so for an upload longer than that you're asked to <strong>Continue with Google</strong> before the last step, and the video is never sent twice; if the last step still fails, <strong>Finish publishing</strong> retries it without uploading again. To remove a published blue line, use <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">Street View Studio</a>.</p>
         <p><strong>🗺️ Finding a blue line.</strong> In 📋 My Street View uploads, <strong>Find by area</strong> opens a map: move and zoom it to where the blue line runs, and only blue lines passing through that area are listed. You can also type a page number to jump straight to it.</p>
         <p><strong>⟂ A tipped or wavy horizon on a blue line.</strong> Google works out the tilt of a blue line's photos itself when it processes the video, and its photos can't be changed afterwards. To fix one, delete it and publish it again: at <strong>Original frame rate</strong> if it wasn't, as the camera's motion data helps Google judge which way is up. Or make it into photos instead (<strong>Photos from video</strong>): photos can be levelled before publishing, and fixed later.</p>
@@ -1804,6 +1804,9 @@
           </select>
           <span class="vx-note vx-fps-advice" id="vxFpsAdvice" hidden></span>
           <label class="vx-inline" id="vxPrepBestWrap" style="cursor:pointer;flex-basis:100%;align-items:flex-start;flex-wrap:nowrap;gap:8px;display:none;" title="Slower: every frame is checked first"><input type="checkbox" id="vxPrepBest" checked style="margin-top:3px;flex:0 0 auto;" /><span style="flex:1;"><strong>Pick the sharpest frame near each moment</strong>, from the frames within a quarter of a second, so a jolt or a blurred step isn't the one kept. Making the video takes longer, because every frame is checked first.</span></label>
+          <label class="vx-inline" id="vxSizeWrap" style="flex-basis:100%;gap:8px;display:none;" title="Above 8K, the video is made with a slower software encoder">Picture size
+            <select id="vxSize"><option value="orig">As recorded</option><option value="8k">8K (7680×3840)</option></select>
+            <span class="vx-note" id="vxSizeNote" style="margin:0;"></span></label>
         </div>
         <label class="po" for="vxInterval">Image interval</label>
         <div class="vx-inline po"><select id="vxInterval"></select></div>
@@ -2354,7 +2357,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "5.4", F360_VERSION_DATE = "28 December 2026";
+const F360_VERSION = "5.6", F360_VERSION_DATE = "28 December 2026";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -7435,9 +7438,21 @@ function updateStreetViewArrows() {
       : orig ? "💡 <strong>Original gives the whole route its best chance:</strong> it keeps everything the camera recorded, including motion data that's lost when the frame rate is reduced. It's slower to upload and process, and can't be split into parts. A lower frame rate is quicker to try first, and splitting it into parts can get most of a troublesome route published, but publishing the whole route at Original is better if it works." : "";
     el.hidden = !(low || orig);
     $("vxPrepBestWrap").style.display = vxPrepBestOn(true) ? "" : "none";
+    vxSizeUi();
     if (low && flash) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
   }
   $("vxPrepFps").addEventListener("change", () => vxFpsAdvice(true));
+  // Picture size, for videos larger than 8K: as recorded, or reduced to 8K (7680 wide), to test whether size is the problem
+  const vxSize8k = () => !!(vx.video && vx.video.width > 7680 && $("vxPrepFps").value !== "orig" && $("vxSize").value === "8k");
+  function vxSizeUi() {
+    const v = vx.video, big = !!(v && v.width > 7680), orig = $("vxPrepFps").value === "orig";
+    $("vxSizeWrap").style.display = big && !orig ? "" : "none";
+    if (!big) return;
+    $("vxSize").options[0].textContent = `As recorded (${v.width}×${v.height})`;
+    $("vxSize").options[1].textContent = `8K (7680×${Math.max(2, Math.round(7680 * v.height / v.width / 2) * 2)})`;
+    $("vxSizeNote").textContent = $("vxSize").value === "8k" ? "Smaller and quicker to make, with less detail." : "";
+  }
+  $("vxSize").addEventListener("change", () => { vxSizeUi(); try { vxUploadCheckShow(); } catch (_) {} });
   // The sharpest frame near each moment: for a normal video made at a lower frame rate (at least two source frames each)
   function vxPrepBestOn(offered) {
     const v = $("vxPrepFps").value, fps = parseFloat(v);
@@ -7946,7 +7961,7 @@ function updateStreetViewArrows() {
       joined: clips > 1 || /join/i.test(v.name || ""), traced: !!vx.hand.on,
       maxGap: Math.round(maxGap), spikes: st.spikes || 0, jumps: st.jumps || 0, points: st.rawPoints || 0,
       stoppedPct: Math.round(stopped * 100), avgKmh: +(st.avg * 3.6).toFixed(1), topKmh: +(st.cleanMax * 3.6).toFixed(1), distance: Math.round(st.dist),
-      width: v.width || null, untagged: plan.orig && v.spherical === false
+      width: vxSize8k() ? 7680 : (v.width || null), encoder: vx.lastEncoder || null, untagged: plan.orig && v.spherical === false
     };
   }
   // Google's own guide: the fastest speed for each frame rate (km/h)
@@ -8224,7 +8239,7 @@ ${pts}
       ...(plan.parts > 1 ? [`Part:         ${plan.part} of ${plan.parts} (each part is its own video and GPX, to publish separately)`] : []),
       `New video:    ${files.video}`,
       ...(plan.orig ? [`              the original video copied unchanged (${+plan.fps.toFixed(3)} fps, ${v.duration.toFixed(1)} s, motion data and all); recording time ${new Date(plan.capture * 1000).toISOString()}`]
-        : [`              ${plan.fps} fps (${plan.mode.name}), ${(plan.b - plan.a)} s, ${st.frames} frames, encoder ${enc}${files.scaled ? ", reduced to 4096x2048" : ""}`,
+        : [`              ${plan.fps} fps (${plan.mode.name}), ${(plan.b - plan.a)} s, ${st.frames} frames, encoder ${enc}${files.scaled ? `, reduced to ${files.scaledTo || "4096x2048"}` : ""}`,
            ...(files.best ? [`              sharpest frames picked: ${files.swapped} of ${files.frames} swapped for a sharper one within a quarter of a second`] : []),
            ...(files.bestError ? [`              sharpest frames couldn't be used, so the frame on each moment was kept. FFmpeg said: ${files.bestError}`] : []),
            `              taken from ${plan.ss.toFixed(2)} s to ${(plan.ss + plan.tSrc).toFixed(2)} s of the source; recording time ${new Date(plan.a * 1000).toISOString()}`]),
@@ -8290,9 +8305,9 @@ ${pts}
     try {
       let encoders = plan.orig ? ["copy"] : (await (await vxApi("/api/encoders")).json()).encoders || [];
       // Above 8K, graphics-card encoders and the 4K-only H.264 ones can't keep the full size:
-      // use the software HEVC encoders first (x265 on Mac, Kvazaar in the Windows FFmpeg), then x264
+      // use x265 first (as in the batch files Google has accepted 11K from), then x264, and Kvazaar only as a last resort
       if (!plan.orig && vx.video.width > 8192) {
-        const big = ["libx265", "libkvazaar", "libx264"];
+        const big = ["libx265", "libx264", "libkvazaar"];
         encoders = [...big.filter(e => encoders.includes(e)), ...encoders.filter(e => !big.includes(e))];
       }
       if (!encoders.length) throw new Error("FFmpeg has none of the video encoders this needs.");
@@ -8313,6 +8328,7 @@ ${pts}
           const body = JSON.stringify({ id: vx.video.id, encoder: enc, copy: plan.orig, fps: q.fps, k: q.K, ss: q.ss, t: q.tSrc,
             ...(q.K !== 1 && tlSecs > 0 ? { tl: tlSecs } : {}),
             ...(vxPrepBestOn() ? { best: true } : {}),
+            ...(vxSize8k() ? { size: "8k" } : {}),
             width: vx.video.width, height: vx.video.height, created: new Date(q.a * 1000).toISOString().replace(/\.\d{3}Z$/, "Z"), out: files.video,
             ...(!plan.orig && colourActive(vx.colour) ? { colour: colourForVideo(vx.colour) } : {}),
             ...(!plan.orig && sharpAmount(vx.colour) ? { sharpen: sharpAmount(vx.colour) } : {}),
@@ -8328,9 +8344,9 @@ ${pts}
             const el = (performance.now() - t0) / 1000, eta = frac > 0.02 ? Math.ceil(el / frac * (1 - frac)) : null;
             $("vxRunBar").style.width = `${frac * 100}%`;
             $("vxRunMsg").textContent = info.phase === "choosing" ? `Choosing the sharpest frames: ${Math.floor(frac * 100)}%` : `${plan.orig ? "Copying" : "Making"} the video${n > 1 ? "s" : ""}: ${Math.floor(frac * 100)}%`;
-            $("vxRunDetail").textContent = partTxt + `${plan.orig ? "unchanged copy" : enc}${info.scaled ? " (reduced to 4096×2048)" : ""}` + (eta !== null ? ` · about ${eta < 90 ? eta + " s" : Math.round(eta / 60) + " min"} left` : "");
+            $("vxRunDetail").textContent = partTxt + `${plan.orig ? "unchanged copy" : enc}${info.scaled ? ` (reduced to ${info.width ? info.width + "×" + info.height : "4096×2048"})` : ""}` + (eta !== null ? ` · about ${eta < 90 ? eta + " s" : Math.round(eta / 60) + " min"} left` : "");
           }
-          if (info.state === "done") { partUsed = used = enc; files.scaled = info.scaled; files.tagged = info.tagged; files.size = info.size;
+          if (info.state === "done") { partUsed = used = enc; vx.lastEncoder = enc; files.scaled = info.scaled; files.scaledTo = info.width ? `${info.width}x${info.height}` : null; files.tagged = info.tagged; files.size = info.size;
             if (info.best) { files.best = true; files.swapped = info.swapped || 0; files.frames = info.frames || 0; }
             const bestErr = info.best_error || info.bestError;
             if (bestErr) files.bestError = String(bestErr).split("\n").filter(Boolean).slice(-2).join(" ").slice(0, 300);
@@ -8366,7 +8382,7 @@ ${pts}
       </div>
       <ul class="vx-files">
         ${ok.map(({ plan: q, files: f }) => `${n > 1 ? `<li style="list-style:none;margin-left:-18px;margin-top:6px;"><strong>Part ${q.part} of ${n}</strong> · ${Math.round(q.b - q.a)} s · ${(q.stats.dist / 1000).toFixed(2)} km</li>` : ""}
-        <li>🎞️ <strong>${escapeHtml(f.video.split("/").pop())}</strong> ${vxDl(f.video)} · ${plan.orig ? `the original, unchanged (${+plan.fps.toFixed(2)} fps)` : plan.fps + " fps"} · ${(f.size / 1048576).toFixed(f.size > 1048576 * 10 ? 0 : 1)} MB${f.best ? ` · sharpest frames picked (${f.swapped} of ${f.frames} swapped for a sharper one)` : f.bestError ? " · the sharpest frames couldn't be used, so the frame on each moment was kept (the report says why)" : ""}${f.tagged ? " · tagged as 360°" : ""}${f.scaled ? " · reduced to 4096×2048 (this computer's FFmpeg can't encode larger)" : ""}</li>
+        <li>🎞️ <strong>${escapeHtml(f.video.split("/").pop())}</strong> ${vxDl(f.video)} · ${plan.orig ? `the original, unchanged (${+plan.fps.toFixed(2)} fps)` : plan.fps + " fps"} · ${(f.size / 1048576).toFixed(f.size > 1048576 * 10 ? 0 : 1)} MB${f.best ? ` · sharpest frames picked (${f.swapped} of ${f.frames} swapped for a sharper one)` : f.bestError ? " · the sharpest frames couldn't be used, so the frame on each moment was kept (the report says why)" : ""}${f.tagged ? " · tagged as 360°" : ""}${f.scaled ? (f.scaledTo && !/^4096x/.test(f.scaledTo) ? ` · reduced to ${f.scaledTo.replace("x", "×")}, as chosen in Picture size` : " · reduced to 4096×2048 (this computer's FFmpeg can't encode larger)") : ""}</li>
         <li>📍 <strong>${escapeHtml(f.gpx.split("/").pop())}</strong> ${vxDl(f.gpx)} · ${q.stats.outPoints} points, one a second, matching the video</li>
         <li>📝 <strong>${escapeHtml(f.report.split("/").pop())}</strong> ${vxDl(f.report)} · what was changed</li>`).join("")}
       </ul>
