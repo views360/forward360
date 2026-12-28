@@ -1,5 +1,1 @@
-{
-  "version": "5.3",
-  "date": "28 December 2026",
-  "notes": "Zoom much closer on route maps, drag a whole stretch of points with smooth blending, and thin points to make them easy to pick."
-}
+{"version": "5.4", "date": "28 December 2026", "notes": "Make a GPX route on a map with a start time and length, and set Started and Lasted in the video route window."}
