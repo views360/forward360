@@ -1,5 +1,5 @@
 {
-  "version": "5.1",
+  "version": "5.3",
   "date": "28 December 2026",
-  "notes": "New upload check for blue lines, learning from your own upload history."
+  "notes": "Zoom much closer on route maps, drag a whole stretch of points with smooth blending, and thin points to make them easy to pick."
 }

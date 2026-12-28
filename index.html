@@ -939,6 +939,14 @@
     #vxModal.goal-none .vx-form, #vxModal.goal-none .po, #vxModal.goal-none .so, #vxModal.goal-none #vxEstimate { display: none !important; }
     .vx-blue-offer { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 8px; background: rgba(59,130,246,.10); }
     .vx-blue-offer p { margin: 0 0 8px; }
+    .vx-timing-advice { margin: 8px 0 4px; padding: 8px 12px; border-left: 4px solid #f59e0b; background: rgba(245,158,11,.08); border-radius: 6px; font-size: 13px; line-height: 1.5; }
+    .vx-timing-advice button { margin-top: 6px; }
+    .vx-timing-steps { margin: 6px 0 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; line-height: 1.5; }
+    .vx-timing-steps ol { margin: 4px 0 0; padding-left: 20px; }
+    .vx-timing-steps li { margin: 3px 0; }
+    .vx-timing-steps .done { color: #22c55e; font-weight: 600; }
+    .vx-timing-steps .todo { color: var(--muted); }
+    .vx-timing-steps button { padding: 2px 8px; font-size: 12px; margin-left: 4px; }
     .up-check { border: 1px solid var(--border); border-left-width: 5px; border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: 13px; line-height: 1.5; }
     .up-check.green { border-left-color: #22c55e; } .up-check.amber { border-left-color: #f59e0b; } .up-check.red { border-left-color: #ef4444; }
     .up-check h4 { margin: 0 0 6px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
@@ -1046,6 +1054,7 @@
     #vxModal .vx-sized #vxStepPts.active { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
     #vxModal .vx-sized #vxPtsMap { flex: 1 1 auto; height: auto; min-height: 300px; }
     .vx-pt-handle { background: #fbbf24; border: 2px solid #111; border-radius: 50%; box-sizing: border-box; cursor: move; }
+    .vx-pt-handle.stretch { border-radius: 4px; box-shadow: 0 0 0 3px rgba(251,191,36,.35); }
     /* Once the window is made bigger (button or corner), the editor fills it: the video and the map grow to the space */
     #vxModal .vx-sized:has(#vxStepSync.active) { display: flex; flex-direction: column; }
     #vxModal .vx-sized #vxStepSync.active { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
@@ -1523,8 +1532,9 @@
         <p><strong>🧮 Fix a GPS that got degrees and minutes mixed up</strong> undoes a common GPS fault exactly: the track comes out about 1⅔ times too big (so 60% is the right size) and tens of kilometres away. First search for where you really were and click <strong>📍 Move the start here</strong> to get it into the right area, then click the fix. If that doesn't put it right, line it up by hand.</p>
         <p>Do this before extracting or making the video and GPX. For JPGs you can also do it afterwards: <strong>☰ Menu › Move or resize all photos</strong> does the same for every photo in the app (Ctrl+Z undoes it).</p>
         <p>Jumpy GPS is cleaned up automatically: points that would need an impossible speed are removed, and the track is resampled to one point a second and smoothed. For JPGs, this is the <strong>Remove GPS spikes and smooth the track</strong> option; for a blue line it always happens, with a <strong>Smooth the timing</strong> strength to choose, and <strong>Straighten the line</strong> to take out side-to-side zigzag.</p></div>
-      <div class="hitem" data-k="check points edit gpx remove point drag drift wander spike red recorded track fix"><h4>🔍 Check the points</h4><p>For a recorded GPX, <strong>🔍 Check the points</strong> (next to Check or move the track) shows every point on the satellite view. Points in red need an impossible speed to reach, so they're removed automatically anyway. For mistakes the clean-up can't spot, such as GPS drifting off the path at walking pace, click a point to select it, or shift-click another to select a whole stretch. Then click <strong>Remove</strong> (or press Delete), or drag the selected point's yellow handle onto the path. Removed points are shown hollow and can be put back with <strong>Put back</strong>.</p>
+      <div class="hitem" data-k="check points edit gpx remove point drag drift wander spike red recorded track fix"><h4>🔍 Check the points</h4><p>For a recorded GPX, <strong>🔍 Check the points</strong> (next to Check or move the track) shows every point on the satellite view. Points in red need an impossible speed to reach, so they're removed automatically anyway. For mistakes the clean-up can't spot, such as GPS drifting off the path at walking pace, click a point to select it, or shift-click another to select a whole stretch. Then click <strong>Remove</strong> (or press Delete), or drag the selected point's yellow handle onto the path. To move a whole stretch, select it (click one end, shift-click the other) and drag the square yellow handle in its middle: every point in the stretch moves together. <strong>When dragging, blend over</strong> (10 s either side to start with) also moves the points just beyond, less and less further away, so the track bends smoothly rather than jumping, which would look like a burst of speed. <strong>Thin to</strong> one point every 1, 3, 5 or 10 seconds leaves out points so the rest are spread out and easy to pick; the final track is still rebuilt at one point a second from the points kept, so the timing doesn’t suffer. Points you moved are always kept, and choosing <strong>every point</strong> brings the others back. The map zooms well past the satellite picture's own detail, so points close together can be pulled apart to pick the right one. Removed points are shown hollow and can be put back with <strong>Put back</strong>.</p>
         <p>Every point keeps its recorded time: a removed point is filled in from its neighbours, and a moved one just changes place. <strong>Undo</strong> (Ctrl+Z) steps back, <strong>Start again</strong> restores the file as recorded, and the report lists what you changed. Your changes stay in place if you then move, resize, or turn the whole track.</p></div>
+      <div class="hitem" data-k="timing from the video start time camera clock wrong 2018 file name gpx times gaps sparse new route redraw dashed guide"><h4>⏱ Timing from the video, and the start time</h4><p><strong>What it does:</strong> with <strong>Timing › Time the track from the video</strong>, Forward360 uses only the <em>shape</em> of the route, not the GPX’s times. The video’s length is spread along the route: at a steady speed at first, then matched to the video’s own movement if you click <strong>🎞️ Estimate speed changes</strong>, and fixed exactly at any moments you pin. So gaps, sparse points or wrong times in a GPX don’t matter. A checklist in the settings shows these three steps and ticks them off.</p><p><strong>When it’s suggested:</strong> if a GPX has long gaps, very few points, or lasts much more or less than the video, the settings say so and offer <strong>⏱ Time it from the video</strong>.</p><p><strong>Start time:</strong> <strong>Recording started</strong> lists every start time found: the GPX’s first point, the camera’s clock in the video, and the date and time in the file name (cameras name files by local time). Ones that can’t be right, such as a camera clock that was never set and says 2018, are marked ⚠, and the most believable is chosen for you. Pick another, or <strong>Set it myself</strong>.</p><p><strong>Redrawing a faulty route:</strong> in the route editor, <strong>🆕 Start a new route</strong> clears the route and leaves the GPX on the map as a faint dashed line. Click along the path you actually took, using it as a guide. Undo brings the old route back.</p></div>
       <div class="hitem" data-k="hand drawn handdrawn gpx.studio gpsbabel no gps lost signal draw route sync points pin stops speed match video timing artificial"><h4>✍️ Tracing: a track timed from the video</h4><p>When you trace the route, change it on the map, or pin moments, only the route's shape is used. You can also choose <strong>Timing › Time the track from the video</strong> in the settings without changing anything, which suits a GPX you drew yourself (for example in gpx.studio) or one whose times you can't trust. The GPX's times are then ignored, and the track is timed from the video instead:</p>
         <ol><li><strong>Recording started</strong> comes from the camera's clock. Change it if the camera's clock was wrong.</li>
         <li>The walk lasts exactly as long as the video, or the real time it covers for a time-lapse (set <strong>Recorded as</strong> first).</li>
@@ -1809,10 +1819,13 @@
         <div>
           <div class="vx-inline" style="flex-wrap:wrap;"><button id="vxSyncBtn" title="See the route on a satellite map beside the 360° video, with a dot showing where the track puts you at each moment. Adjust or trace the route, and pin moments in the video to places on it, or just close it if it's right">✏️ Check or trace the route on a map</button> <span class="vx-note" id="vxSyncState"></span></div>
           <div class="vx-inline" style="flex-wrap:wrap;margin-top:6px;"><label for="vxTiming">Timing</label> <select id="vxTiming"><option value="gpx">Use the GPX's own times</option><option value="video">Time the track from the video (ignore the GPX's times)</option></select> <span class="vx-note" id="vxTimingNote"></span></div>
+          <div class="vx-timing-advice" id="vxTimingAdvice" style="display:none;"></div>
           <input type="checkbox" id="vxHandDrawn" style="display:none;" />
           <div id="vxHandPanel" class="vx-hand" style="display:none;">
-            <div class="vx-inline"><label for="vxHandStart">Recording started</label> <input type="datetime-local" id="vxHandStart" step="1" /> <span class="vx-note" id="vxHandStartNote"></span></div>
+            <div class="vx-inline" style="flex-wrap:wrap;"><label for="vxHandStartPick">Recording started</label> <select id="vxHandStartPick" title="Every start time Forward360 found in your files. Ones that don't fit the others are marked"></select> <input type="datetime-local" id="vxHandStart" step="1" /> <span class="vx-note" id="vxHandStartNote"></span></div>
+            <div class="vx-note" id="vxHandStartWhy" style="margin:0 0 4px;"></div>
             
+            <div class="vx-timing-steps" id="vxTimingSteps"></div>
             <div class="vx-inline"><button id="vxMotionBtn" title="Measures how much the picture changes each second, to find where you stopped, slowed down, or sped up, and spreads the route's distance to match">🎞️ Estimate speed changes from the video</button> <button id="vxMotionReset" style="display:none;" title="Go back to a steady speed between pinned moments">↺ Reset to a steady speed</button> <span class="vx-note" id="vxMotionState">Not done yet: the track moves at a steady speed.</span></div>
             <div class="vx-note" style="margin:2px 0 4px;">Optional. This doesn't change the route, only how fast the track moves along it. Pinned moments stay exact, and this fills in the pace between them. It works best on land, where the scenery passes close by. On water or with distant scenery, it can find stops and speed-ups that didn't happen, so check the speed chart on the next screen. To take it back out, click <strong>↺ Reset to a steady speed</strong>.</div>
             <div class="vx-bar" id="vxMotionBarWrap" style="display:none;"><div id="vxMotionBar"></div></div>
@@ -1868,6 +1881,7 @@
           <div id="vxSyncMap"></div>
           <div class="vx-inline vx-draw-only" style="margin-top:6px;flex-wrap:wrap;">
             <button id="vxShapeDelete" disabled title="Remove the selected point (or double-click a point)">🗑 Remove point</button>
+            <button id="vxShapeNew" title="Clear the route and draw it again from the start, with the GPX left on the map as a faint dashed line to follow">🆕 Start a new route</button>
             <div class="vx-pinnew">
               <label class="vx-inline" style="cursor:pointer;" title="For tracing while you watch: each point you add at the end of the route is pinned to the moment on screen, and the video then moves on, ready for the next point"><input type="checkbox" id="vxPinNew" /> Optional: pin each new point to the moment shown,</label>
               <label class="vx-inline" for="vxPinStep">then move the video on by <select id="vxPinStep"><option value="2">2 s</option><option value="5" selected>5 s</option><option value="10">10 s</option><option value="30">30 s</option></select></label>
@@ -1888,6 +1902,10 @@
         <button id="vxPtsRemove" disabled title="Remove the selected points (Delete key)">🗑 Remove</button>
         <button id="vxPtsRestore" disabled title="Put back the removed points in the selected stretch">↩ Put back</button>
         <span class="vx-note" id="vxPtsSel">Nothing selected.</span>
+      </div>
+      <div class="vx-inline" style="margin-top:6px;flex-wrap:wrap;gap:6px 18px;">
+        <label class="vx-inline" style="gap:6px;" title="Leave out points so the rest are spread out and easy to pick. The final track is still rebuilt at one point a second from the points kept, so nothing is lost in timing. Points you moved are always kept">Thin to <select id="vxPtsThin"><option value="0">every point</option><option value="1">one point a second</option><option value="3">one every 3 s</option><option value="5">one every 5 s</option><option value="10">one every 10 s</option></select></label>
+        <label class="vx-inline" style="gap:6px;" title="When you drag a point or a stretch, the points just beyond it move too, less and less further away, so the track bends smoothly instead of jumping">When dragging, blend over <select id="vxPtsBlend"><option value="0">no points either side</option><option value="5">5 s either side</option><option value="10" selected>10 s either side</option><option value="20">20 s either side</option></select></label>
       </div>
       <p class="vx-note" id="vxPtsInfo"></p>
       <div class="modal-footer"><span class="vx-buttons"><button id="vxPtsUndo" disabled title="Undo the last change (Ctrl+Z)">↶ Undo</button><button id="vxPtsReset" title="Put every point back as recorded">Start again</button></span>
@@ -2272,7 +2290,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "5.1", F360_VERSION_DATE = "28 December 2026";
+const F360_VERSION = "5.3", F360_VERSION_DATE = "28 December 2026";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -5262,11 +5280,11 @@ function updateStreetViewArrows() {
   // LEAFLET MAP & HEADING CONE (SATELLITE DEFAULT + OSM TOGGLE)
   // =========================================================================
   const satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-    maxZoom: 20,
+    maxZoom: 23, maxNativeZoom: 19,
     attribution: "© Esri"
   });
   const osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 20,
+    maxZoom: 23, maxNativeZoom: 19,
     attribution: "© OpenStreetMap contributors"
   });
 
@@ -7087,8 +7105,9 @@ function updateStreetViewArrows() {
     const h = vx.hand || {};
     return {
       key: vx.prepKey, v: 1, saved: new Date().toISOString(), videoName: vx.video.name, gpx: vx.gpxSrc, gpxName: vx.gpxName,
-      shift: vx.gpxShift, ptEdits: { removed: [...vx.ptEdits.removed], moved: [...vx.ptEdits.moved] }, eleTouched: !!vx.eleTouched,
-      hand: { on: !!h.on, start: h.start ?? null, T0: h.T0 ?? null, motion: h.motion || null, pins: h.pins || [], shape: h.shape || null, shapeVer: h.shapeVer || 0 },
+      shift: vx.gpxShift, ptEdits: { removed: [...vx.ptEdits.removed], moved: [...vx.ptEdits.moved], thinned: [...(vx.ptEdits.thinned || [])], thin: vx.ptEdits.thin || 0 }, eleTouched: !!vx.eleTouched,
+      hand: { on: !!h.on, start: h.start ?? null, T0: h.T0 ?? null, motion: h.motion || null, pins: h.pins || [], shape: h.shape || null, shapeVer: h.shapeVer || 0,
+        ghost: h.ghost ? h.ghost.filter((_, i, all) => i % Math.max(1, Math.ceil(all.length / 1500)) === 0) : null },
       colour: vx.colour || null, goal: vxGoal(),
       fields: Object.fromEntries(VX_SAVED_FIELDS.map(id => [id, $(id).value]))
     };
@@ -7103,7 +7122,8 @@ function updateStreetViewArrows() {
   function vxRestorePrep(r) {
     vx.prepSuggestedFor = vx.video.id; // keep the saved frame rate and "Recorded as", not fresh suggestions
     vx.gpxShift = r.shift || { dLat: 0, dLon: 0, scale: 1, rot: 0, lonK: null };
-    vx.ptEdits = { removed: new Set((r.ptEdits && r.ptEdits.removed) || []), moved: new Map((r.ptEdits && r.ptEdits.moved) || []) };
+    vx.ptEdits = { removed: new Set((r.ptEdits && r.ptEdits.removed) || []), moved: new Map((r.ptEdits && r.ptEdits.moved) || []),
+      thinned: new Set((r.ptEdits && r.ptEdits.thinned) || []), thin: (r.ptEdits && r.ptEdits.thin) || 0 };
     vx.eleTouched = !!r.eleTouched;
     vx.hand = { ...vx.hand, ...(r.hand || {}), path: null, pathKey: null };
     $("vxHandDrawn").checked = !!vx.hand.on;
@@ -7172,12 +7192,13 @@ function updateStreetViewArrows() {
       const names = resume ? resume.gpx.names : gpxFiles.map(f => f.name);
       const perClip = resume ? !!resume.gpx.perClip : !traceOnly && clips.length > 1 && gpxFiles.length === clips.length;
       vx.gpxRaw = traceOnly ? null : perClip ? parseGpxClips(texts, names) : parseGpxMany(texts, names);
+      vx.gpxOrig = vx.gpxRaw; // the GPX as loaded: its times and route stay available after the route is edited
       vx.gpxSrc = { texts, names, perClip, traceOnly };
       vx.prepKey = vxClipsKey(clips);
       vx.gpxClosed = vx.gpxRaw && vx.gpxRaw.closed ? vx.gpxRaw.closed : null; // waits taken out between clips (one GPX per clip)
       vx.gpxName = traceOnly ? "(traced in Forward360)" : names.length > 1 ? `${names.join(" + ")} (joined)` : names[0];
       vx.gpxShift = { dLat: 0, dLon: 0, scale: 1, rot: 0, lonK: null };
-      vx.ptEdits = { removed: new Set(), moved: new Map() };
+      vx.ptEdits = { removed: new Set(), moved: new Map(), thinned: new Set(), thin: 0 };
       vx.eleTouched = false;
       vx.video = null;
       $("vxHandDrawn").checked = traceOnly; // a GPX starts with its own times; tracing or pinning switches to video timing
@@ -7368,6 +7389,7 @@ function updateStreetViewArrows() {
   }
   ["vxRecMode", "vxTlInterval"].forEach(id => $(id).addEventListener("change", vxRecNoteUi));
   function vxFillSettings() {
+    try { vxTimingAdviceUi(); vxTimingStepsUi(); } catch (_) {}
     vxPrepSave();
     vxColourUi();
     vxPrepSuggest();
@@ -8133,7 +8155,7 @@ ${pts}
       ...(vx.hand.on ? [`Track:        traced, timed from the video; ${vxHandSummary()}; recording started ${new Date(vx.hand.T0 * 1000).toISOString()}`,
         ...vx.hand.pins.slice().sort((a, b) => a.vt - b.vt).map((p, i) => `  Sync point ${i + 1}: video ${p.vt.toFixed(1)} s at ${p.lat.toFixed(6)}, ${p.lon.toFixed(6)} (${vxPathNearest(vx.hand.path, p.lat, p.lon).s.toFixed(0)} m along the route)`),
         ...(vx.hand.shape ? [`  Route traced or edited in Forward360: ${vx.hand.shape.length} points`] : [])] : []),
-      ...(vx.ptEdits && (vx.ptEdits.removed.size || vx.ptEdits.moved.size) && !vx.hand.shape ? [`Points:       checked by you: ${vx.ptEdits.removed.size} removed, ${vx.ptEdits.moved.size} moved (each keeps its recorded time)`] : []),
+      ...(vx.ptEdits && (vx.ptEdits.removed.size || vx.ptEdits.moved.size) && !vx.hand.shape ? [`Points:       checked by you: ${vx.ptEdits.removed.size - (vx.ptEdits.thinned ? vx.ptEdits.thinned.size : 0)} removed, ${vx.ptEdits.moved.size} moved${vx.ptEdits.thin ? `, thinned to one every ${vx.ptEdits.thin} s (${vx.ptEdits.thinned.size} left out)` : ""} (each keeps its recorded time)`] : []),
       `Track moved:  ${$("vxTrackState").textContent === "As recorded" ? "no" : `${$("vxTrackState").textContent} (start: latitude ${vx.gpxShift.dLat >= 0 ? "+" : ""}${vx.gpxShift.dLat.toFixed(6)}, longitude ${vx.gpxShift.dLon >= 0 ? "+" : ""}${vx.gpxShift.dLon.toFixed(6)}; size ${+((vx.gpxShift.scale || 1) * 100).toFixed(2)}% and turned ${+(vx.gpxShift.rot || 0).toFixed(2)}° clockwise around the start${vx.gpxShift.lonK === 1 ? "; degrees/minutes fix" : ""})`}`, "",
       ...(plan.parts > 1 ? [`Part:         ${plan.part} of ${plan.parts} (each part is its own video and GPX, to publish separately)`] : []),
       `New video:    ${files.video}`,
@@ -8654,9 +8676,67 @@ ${pts}
     return res;
   }
 
+  // Every start time to be found: the GPX's first point, the camera's clock in the video, and the date and time in
+  // the file name (cameras name files by local time). Each is checked against the others, so a camera clock that was
+  // never set (often 2016–2018, or 1970) is marked and not chosen.
+  function vxStartChoices() {
+    const v = vx.video || {}, out = [];
+    const fmt = t => new Date(t * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const og = vx.gpxOrig;
+    const gStart = og && og.points && og.points.length ? Math.min(...og.points.map(p => p.t).filter(isFinite)) : NaN;
+    if (isFinite(gStart)) out.push({ key: "gpx", t: Math.round(gStart), label: "the GPX's first point" });
+    if (v.recorded) out.push({ key: "camera", t: Math.round(v.recorded), label: "the camera's clock (in the video)" });
+    const first = ((vx.prepKey || "").split(" + ")[0] || "").split("|")[0] || v.name || "";
+    const m = first.match(/(20\d{2})(\d{2})(\d{2})[_\-T ]?(\d{2})(\d{2})(\d{2})/);
+    if (m) {
+      const t = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime() / 1000; // local time, as cameras name files
+      if (isFinite(t)) out.push({ key: "name", t: Math.round(t), label: "the file name (local time)" });
+    }
+    const now = Date.now() / 1000, ref = out.find(c => c.key === "gpx") || null;
+    for (const c of out) {
+      c.text = `${fmt(c.t)} · ${c.label}`;
+      const yr = new Date(c.t * 1000).getFullYear();
+      if (yr < 2015 || c.t > now + 86400) { c.bad = `${yr} can't be right: the clock was probably never set`; continue; }
+      const others = out.filter(o => o !== c && !o.bad);
+      const vs = ref && c !== ref ? ref : null;
+      if (vs) {
+        const d = Math.abs(c.t - vs.t);
+        // The file name is local time: a whole number of hours out is just the time zone
+        const zoneOnly = c.key === "name" && d < 15 * 3600 && Math.abs(d / 3600 - Math.round(d / 3600)) * 3600 < 120;
+        if (d > 1800 && !zoneOnly) c.bad = `${vxFmtAge(d)} from the GPX's first point`;
+        else if (zoneOnly && d > 120) c.zone = true;
+      } else if (others.length && c.key !== "name" && others.every(o => Math.abs(o.t - c.t) > 86400)) c.bad = "doesn't match the other times found";
+    }
+    return out;
+  }
+  function vxFmtAge(d) {
+    const days = d / 86400;
+    return days >= 730 ? `${Math.round(days / 365)} years` : days >= 60 ? `${Math.round(days / 30)} months` : days >= 2 ? `${Math.round(days)} days` : d >= 7200 ? `${Math.round(d / 3600)} hours` : `${Math.round(d / 60)} minutes`;
+  }
+  // The most believable: the camera's clock if it agrees with the GPX (it marks the video's own start), otherwise the
+  // GPX's first point, then the file name, then now
+  function vxStartBest() {
+    const c = vxStartChoices().filter(x => !x.bad);
+    return c.find(x => x.key === "camera") || c.find(x => x.key === "gpx") || c.find(x => x.key === "name" && !x.zone) || c.find(x => x.key === "name") || null;
+  }
   function vxHandDefaultStart() {
-    const v = vx.video;
-    return Math.round(v && v.recorded ? v.recorded : vx.gpxRaw && !vx.hand.shape ? vx.gpxRaw.start : Date.now() / 1000);
+    const b = vxStartBest();
+    return b ? b.t : Math.round(Date.now() / 1000);
+  }
+  function vxStartPickUi() {
+    const sel = $("vxHandStartPick");
+    if (!sel) return;
+    const ch = vxStartChoices(), cur = vx.hand.start !== null ? vx.hand.start : vxHandDefaultStart();
+    const best = vxStartBest();
+    sel.innerHTML = ch.map(c => `<option value="${c.key}">${escapeHtml((c.bad ? "⚠ " : c === best ? "✓ " : "") + c.text)}</option>`).join("") + `<option value="hand">Set it myself</option>`;
+    const match = vx.hand.start === null && best ? best : ch.find(c => c.t === cur);
+    sel.value = match ? match.key : "hand";
+    $("vxHandStart").style.display = sel.value === "hand" ? "" : "none";
+    const notes = ch.filter(c => c.bad).map(c => `⚠ ${c.label[0].toUpperCase() + c.label.slice(1)}: ${c.bad}.`);
+    const z = ch.find(c => c.zone);
+    if (z) notes.push(`ⓘ The file name is ${Math.round(Math.abs(z.t - (ch.find(c => c.key === "gpx") || z).t) / 3600)} hour(s) from the GPX: that's the time zone, as file names use local time.`);
+    $("vxHandStartWhy").textContent = notes.join(" ");
+    $("vxHandStartWhy").style.color = notes.some(n => n.startsWith("⚠")) ? "#fbbf24" : "";
   }
 
   function vxHandTrack(g) {
@@ -8708,7 +8788,53 @@ ${pts}
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
   }
 
+  // How trustworthy the GPX's own times are: gaps, sparse points, and whether it lasts as long as the video
+  function vxGpxTimingTrouble() {
+    const g = vx.gpxOrig, v = vx.video;
+    if (!g || !g.points || g.points.length < 2 || !v) return [];
+    const ts = g.points.map(p => p.t).filter(isFinite).sort((a, b) => a - b);
+    const span = ts[ts.length - 1] - ts[0], out = [];
+    let gap = 0;
+    for (let i = 1; i < ts.length; i++) gap = Math.max(gap, ts[i] - ts[i - 1]);
+    if (gap > 10) out.push(`its longest gap between points is ${vxFmtMinSec(gap)}`);
+    if (ts.length > 1 && span / (ts.length - 1) > 5) out.push(`it has only one point every ${Math.round(span / (ts.length - 1))} s on average`);
+    const D = v.duration * vxPrepK();
+    if (D > 30 && Math.abs(span - D) > Math.max(20, 0.15 * D)) out.push(`it lasts ${vxFmtMinSec(span)}, but the video covers ${vxFmtMinSec(D)}`);
+    return out;
+  }
+  function vxTimingAdviceUi() {
+    const box = $("vxTimingAdvice");
+    if (!box) return;
+    const trouble = !vx.hand.on && !vx.traceOnly ? vxGpxTimingTrouble() : [];
+    box.style.display = trouble.length ? "" : "none";
+    if (trouble.length) box.innerHTML = `⚠ <strong>This GPX's times look unreliable:</strong> ${escapeHtml(trouble.join("; "))}. Timing the track from the video usually works better: it keeps the GPX's route, but times it from what the video shows, so gaps and wrong times don't matter.<br><button id="vxTimingUseVideo">⏱ Time it from the video</button>`;
+    const b = $("vxTimingUseVideo");
+    if (b) b.onclick = () => { $("vxTiming").value = "video"; $("vxTiming").dispatchEvent(new Event("change")); };
+  }
+  // When timing from the video: what it does, and the three steps that make it accurate, ticked off as they're done
+  function vxTimingStepsUi() {
+    const box = $("vxTimingSteps");
+    if (!box || !vx.hand.on || !vx.video) { if (box) box.innerHTML = ""; return; }
+    const h = vx.hand, pins = h.pins.length;
+    const routeDone = !!(h.shape && h.shape.length >= 2);
+    const st = (ok, text) => `<span class="${ok ? "done" : "todo"}">${ok ? "✓" : "○"}</span> ${text}`;
+    box.innerHTML = `<strong>Timing from the video</strong> uses only the <em>shape</em> of the route${vx.gpxOrig ? ", not the GPX's times" : ""}: the video's length is spread along it. Three steps make it accurate:
+      <ol>
+        <li>${st(routeDone || !!vx.gpxOrig, `<strong>Check the route.</strong> ${routeDone ? `It has ${h.shape.length} points${h.ghost ? ", redrawn or corrected over the GPX" : ""}.` : vx.gpxOrig ? "It's the GPX's route as recorded. If it's off the path you took, correct it, or start a new route following the GPX as a dashed line." : "Trace it on the map."}`)} <button data-ts="route">✏️ Open the route editor</button></li>
+        <li>${st(!!h.motion, `<strong>Match the speed to the video</strong> (optional), so the track slows and stops where you did. ${h.motion ? "Done." : "Not done yet: it moves at a steady speed."}`)} <button data-ts="motion"${h.motion ? " disabled" : ""}>🎞️ Do it now</button></li>
+        <li>${st(pins >= 2, `<strong>Pin two or three moments:</strong> in the video, find a spot you can see on the map, such as a junction or a gate, and pin “at this moment I was here”. ${pins ? `${pins} pinned.` : "None yet."}`)} <button data-ts="pin">📌 Pin moments</button></li>
+      </ol>`;
+    box.querySelectorAll("button[data-ts]").forEach(b => b.onclick = () => {
+      const k = b.dataset.ts;
+      if (k === "motion") { $("vxMotionBtn").click(); return; }
+      $("vxSyncBtn").click();
+      setTimeout(() => { try { vxSetTool(k === "pin" ? "pin" : "draw"); } catch (_) {} }, 300);
+    });
+  }
+
   function vxHandUi() {
+    vxTimingAdviceUi();
+    vxTimingStepsUi();
     const on = !!vx.hand.on, locked = !!(vx.traceOnly || vx.hand.shape);
     $("vxHandPanel").style.display = on ? "" : "none";
     $("vxMotionReset").style.display = vx.hand.motion && !vx.motionJob ? "" : "none";
@@ -8727,9 +8853,10 @@ ${pts}
     $("vxOffset").disabled = on;
     if (on) $("vxOffset").value = 0;
     $("vxCleanGps").disabled = on;
+    if (on && vx.video) vxStartPickUi();
     if (on && vx.video && !vxHasTrack()) {
       $("vxHandStart").value = vxLocalInput(vx.hand.start !== null ? vx.hand.start : vxHandDefaultStart());
-      $("vxHandStartNote").textContent = vx.video.recorded ? "from the camera's clock" : "⚠ not stored in the video: please set it";
+      $("vxHandStartNote").textContent = vxStartBest() ? "" : "⚠ no start time found in your files: please set it";
       $("vxSyncState").textContent = "Nothing traced yet.";
       $("vxHandInfo").textContent = "";
       return;
@@ -8737,7 +8864,7 @@ ${pts}
     if (!on || !vx.video || !vx.hand.info) return;
     const h = vx.hand.info;
     $("vxHandStart").value = vxLocalInput(vx.hand.T0);
-    $("vxHandStartNote").textContent = `${fmtUtc(vx.hand.T0)} · ${vx.hand.start !== null ? "set by you" : vx.video.recorded ? "from the camera's clock" : vx.hand.shape ? "⚠ not stored in the video: please set it" : "from the GPX file"}`;
+    $("vxHandStartNote").textContent = `${fmtUtc(vx.hand.T0)}${vxStartBest() || vx.hand.start !== null ? "" : " · ⚠ no start time found in your files: please set it"}`;
     $("vxSyncState").textContent = (vx.hand.shape ? `Route: ${vx.hand.shape.length} point${vx.hand.shape.length === 1 ? "" : "s"}. ` : "") +
       (vx.hand.pins.length ? `${vx.hand.pins.length} moment${vx.hand.pins.length === 1 ? "" : "s"} pinned.` : "No moments pinned. Two or three on a long walk make the timing much more accurate.");
     const limit = PREP_MODES[vxModeKeyForSpeed(h.avg * 3.6)].limit;
@@ -8762,6 +8889,12 @@ ${pts}
     if (!vx.gpxRaw) return;
     vxApplyTrack();
     if (vx.video) vxFillSettings();
+  });
+  $("vxHandStartPick").addEventListener("change", () => {
+    const k = $("vxHandStartPick").value, c = vxStartChoices().find(x => x.key === k);
+    $("vxHandStart").style.display = k === "hand" ? "" : "none";
+    if (k === "hand") { $("vxHandStart").focus(); return; }
+    if (c) { vx.hand.start = c.t; vxApplyTrack(); vxFillSettings(); }
   });
   $("vxHandStart").addEventListener("change", () => {
     const t = Date.parse($("vxHandStart").value); // local time, as the field shows it
@@ -8822,10 +8955,11 @@ ${pts}
     $("vxPtsBtn").style.display = show ? "" : "none";
     const ed = vx.ptEdits, n = ed ? ed.removed.size + ed.moved.size : 0;
     $("vxPtsState").style.display = show && n ? "" : "none";
-    if (show && n) $("vxPtsState").textContent = `Points checked: ${ed.removed.size} removed, ${ed.moved.size} moved by you.`;
+    const nThin = ed && ed.thinned ? ed.thinned.size : 0;
+    if (show && n) $("vxPtsState").textContent = `Points checked: ${ed.removed.size - nThin} removed, ${ed.moved.size} moved by you${nThin ? `, thinned to one every ${ed.thin} s` : ""}.`;
   }
   function vxPtsSnapshot() {
-    vq.undo.push({ removed: new Set(vx.ptEdits.removed), moved: new Map(vx.ptEdits.moved) });
+    vq.undo.push({ removed: new Set(vx.ptEdits.removed), moved: new Map(vx.ptEdits.moved), thinned: new Set(vx.ptEdits.thinned || []), thin: vx.ptEdits.thin || 0 });
     if (vq.undo.length > 100) vq.undo.shift();
     $("vxPtsUndo").disabled = false;
   }
@@ -8841,7 +8975,9 @@ ${pts}
     vq.layer.clearLayers();
     L.polyline(live.map(p => [p.lat, p.lon]), { color: "#f97316", weight: 2, opacity: 0.8, interactive: false }).addTo(vq.layer);
     const [s0, s1] = vq.sel ? [Math.min(vq.sel.a, vq.sel.b), Math.max(vq.sel.a, vq.sel.b)] : [-1, -2];
+    const thinned = vx.ptEdits.thinned || new Set();
     pts.forEach(p => {
+      if (thinned.has(p.i) && p.removed) return; // left out by thinning: not drawn, so the rest are easy to pick
       const inSel = p.i >= s0 && p.i <= s1, spike = !p.removed && !kept.has(p.i);
       const m = L.circleMarker([p.lat, p.lon], {
         renderer: vq.canvas, radius: inSel ? 5 : 3.5, weight: p.removed ? 1 : 1.5,
@@ -8851,17 +8987,26 @@ ${pts}
       m.on("click", e => { L.DomEvent.stop(e); vxPtsSelect(p.i, e.originalEvent && e.originalEvent.shiftKey); });
       m.addTo(vq.layer);
     });
-    // One draggable handle, on a single selected point that's still in use
+    // One draggable handle: on a single selected point, or in the middle of a selected stretch to move it all
     if (vq.handle) { vq.handle.remove(); vq.handle = null; }
-    if (vq.sel && vq.sel.a === vq.sel.b && !pts[vq.sel.a].removed) {
+    const selLive = vq.sel && vq.sel.a !== vq.sel.b ? pts.slice(s0, s1 + 1).filter(p => !p.removed) : [];
+    if (selLive.length) {
+      const mid = selLive[Math.floor(selLive.length / 2)];
+      vq.handle = L.marker([mid.lat, mid.lon], { draggable: true, keyboard: false, zIndexOffset: 1000, title: "Drag to move the whole selected stretch",
+        icon: L.divIcon({ className: "vx-pt-handle stretch", iconSize: [18, 18] }) }).addTo(vq.map);
+      vq.handle.on("dragstart", vxPtsSnapshot);
+      vq.handle.on("dragend", () => {
+        const q = vq.handle.getLatLng();
+        vxPtsMove(pts, selLive, q.lat - mid.lat, q.lng - mid.lon);
+      });
+    } else if (vq.sel && vq.sel.a === vq.sel.b && !pts[vq.sel.a].removed) {
       const p = pts[vq.sel.a];
       vq.handle = L.marker([p.lat, p.lon], { draggable: true, keyboard: false, zIndexOffset: 1000, title: "Drag onto the path",
         icon: L.divIcon({ className: "vx-pt-handle", iconSize: [16, 16] }) }).addTo(vq.map);
       vq.handle.on("dragstart", vxPtsSnapshot);
       vq.handle.on("dragend", () => {
         const q = vq.handle.getLatLng();
-        vx.ptEdits.moved.set(p.i, mvInverse({ lat: q.lat, lon: q.lng }, vx.gpxRaw.points[0], vx.gpxShift));
-        vxPtsChanged();
+        vxPtsMove(pts, [p], q.lat - p.lat, q.lng - p.lon);
       });
     }
     const nSel = vq.sel ? s1 - s0 + 1 : 0, selRemoved = vq.sel ? pts.slice(s0, s1 + 1).filter(p => p.removed).length : 0;
@@ -8870,13 +9015,51 @@ ${pts}
     if (vq.sel) {
       const t0 = vx.gpxRaw.points[s0].t, t1 = vx.gpxRaw.points[s1].t;
       $("vxPtsSel").textContent = nSel === 1 ? `Point ${s0 + 1} of ${pts.length}, recorded ${fmtUtc(t0)}${pts[s0].removed ? " (removed)" : ". Drag the yellow handle to move it."}`
-        : `Points ${s0 + 1} to ${s1 + 1} selected (${nSel}, ${Math.round(t1 - t0)} s of the recording).`;
+        : `Points ${s0 + 1} to ${s1 + 1} selected (${nSel}, ${Math.round(t1 - t0)} s of the recording). Drag the yellow handle in the middle to move them all together.`;
     } else $("vxPtsSel").textContent = "Nothing selected. Click a point; shift-click another to select a stretch.";
     const spikes = live.length - kept.size;
-    $("vxPtsInfo").textContent = `${pts.length} points: ${vx.ptEdits.removed.size} removed and ${vx.ptEdits.moved.size} moved by you` +
+    const nThin = (vx.ptEdits.thinned || new Set()).size;
+    $("vxPtsInfo").textContent = `${pts.length} points: ${vx.ptEdits.removed.size - nThin} removed${nThin ? `, ${nThin} left out by thinning` : ""} and ${vx.ptEdits.moved.size} moved by you` +
       `${spikes ? `; ${spikes} more in red will be removed automatically` : ""}.`;
     if (fit) vq.map.fitBounds(L.latLngBounds(live.map(p => [p.lat, p.lon])), { padding: [20, 20], maxZoom: 19 });
   }
+  // Move points by an offset: the chosen ones fully, and (with blending) the live points within so many seconds
+  // either side by less and less, along a smooth curve, so the track bends instead of jumping
+  function vxPtsMove(pts, core, dLat, dLon) {
+    const raw = vx.gpxRaw.points, a0 = raw[0], B = parseFloat($("vxPtsBlend").value) || 0;
+    const coreSet = new Set(core.map(p => p.i));
+    const tA = raw[Math.min(...core.map(p => p.i))].t, tB = raw[Math.max(...core.map(p => p.i))].t;
+    const put = (p, w) => vx.ptEdits.moved.set(p.i, mvInverse({ lat: p.lat + dLat * w, lon: p.lon + dLon * w }, a0, vx.gpxShift));
+    core.forEach(p => put(p, 1));
+    if (B > 0) pts.forEach(p => {
+      if (p.removed || coreSet.has(p.i)) return;
+      const t = raw[p.i].t, d = t < tA ? tA - t : t > tB ? t - tB : null;
+      if (d === null || d >= B) return;
+      put(p, 0.5 * (1 + Math.cos(Math.PI * d / B)));
+    });
+    vxPtsChanged();
+  }
+  // Leave out points so that at most one is kept every so many seconds. Points you moved, the first and the last
+  // are always kept; points you removed yourself stay removed. Choosing "every point" brings the thinned ones back.
+  function vxPtsThin(step) {
+    const ed = vx.ptEdits, raw = vx.gpxRaw.points;
+    if (!ed.thinned) ed.thinned = new Set();
+    vxPtsSnapshot();
+    ed.thinned.forEach(i => ed.removed.delete(i));
+    ed.thinned = new Set(); ed.thin = step;
+    if (step > 0) {
+      const live = raw.map((p, i) => i).filter(i => !ed.removed.has(i));
+      let lastT = -Infinity;
+      live.forEach((i, k) => {
+        const keep = k === 0 || k === live.length - 1 || ed.moved.has(i) || raw[i].t - lastT >= step - 0.01;
+        if (keep) lastT = raw[i].t; else { ed.thinned.add(i); ed.removed.add(i); }
+      });
+    }
+    if (vq.sel) vq.sel = null;
+    vxPtsChanged();
+  }
+  $("vxPtsThin").addEventListener("change", e => vxPtsThin(parseFloat(e.target.value) || 0));
+
   function vxPtsSelect(i, extend) {
     vq.sel = extend && vq.sel ? { a: vq.sel.a, b: i } : { a: i, b: i };
     vxPtsDraw(false);
@@ -8891,11 +9074,12 @@ ${pts}
     vxShow("vxStepPts");
     vq.undo = []; vq.sel = null;
     $("vxPtsUndo").disabled = true;
+    $("vxPtsThin").value = String((vx.ptEdits && vx.ptEdits.thin) || 0);
     if (!vq.map) {
       vq.map = L.map("vxPtsMap", { zoomControl: true, attributionControl: true, doubleClickZoom: false });
       vq.canvas = L.canvas({ padding: 0.3, tolerance: 6 });
-      const sat = L.tileLayer(SAT_URL, { maxZoom: 21, maxNativeZoom: 19, attribution: "Imagery © Esri" });
-      const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 21, maxNativeZoom: 19, attribution: "© OpenStreetMap contributors" });
+      const sat = L.tileLayer(SAT_URL, { maxZoom: 24, maxNativeZoom: 19, attribution: "Imagery © Esri" });
+      const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 24, maxNativeZoom: 19, attribution: "© OpenStreetMap contributors" });
       sat.addTo(vq.map);
       L.control.layers({ "Satellite": sat, "Map": osm }, null, { position: "topright" }).addTo(vq.map);
       vq.layer = L.layerGroup().addTo(vq.map);
@@ -8916,19 +9100,21 @@ ${pts}
   $("vxPtsRestore").addEventListener("click", () => {
     const r = vxPtsSelRange(); if (!r) return;
     vxPtsSnapshot();
-    for (let i = r[0]; i <= r[1]; i++) vx.ptEdits.removed.delete(i);
+    for (let i = r[0]; i <= r[1]; i++) { vx.ptEdits.removed.delete(i); if (vx.ptEdits.thinned) vx.ptEdits.thinned.delete(i); }
     vxPtsChanged();
   });
   $("vxPtsUndo").addEventListener("click", () => {
     const u = vq.undo.pop(); if (!u) return;
-    vx.ptEdits.removed = u.removed; vx.ptEdits.moved = u.moved;
+    vx.ptEdits.removed = u.removed; vx.ptEdits.moved = u.moved; vx.ptEdits.thinned = u.thinned; vx.ptEdits.thin = u.thin;
+    $("vxPtsThin").value = String(u.thin || 0);
     $("vxPtsUndo").disabled = !vq.undo.length;
     vxPtsChanged();
   });
   $("vxPtsReset").addEventListener("click", () => {
     if (!vx.ptEdits.removed.size && !vx.ptEdits.moved.size) return;
     vxPtsSnapshot();
-    vx.ptEdits = { removed: new Set(), moved: new Map() };
+    vx.ptEdits = { removed: new Set(), moved: new Map(), thinned: new Set(), thin: 0 };
+    $("vxPtsThin").value = "0";
     vxPtsChanged();
   });
   document.addEventListener("keydown", e => {
@@ -8969,12 +9155,27 @@ ${pts}
   // The first edit of a loaded GPX turns it into editable points (with any move, resize or turn built in)
   function vxEnsureShape() {
     if (vx.hand.shape) return;
+    vx.hand.ghost = vx.gpxShifted.points.map(q => [q.lat, q.lon]); // kept as the guide line
     vx.hand.shape = vxSimplify(vx.gpxShifted.points, 1.5);
     vx.gpxShift = { dLat: 0, dLon: 0, scale: 1, rot: 0, lonK: null };
     vx.hand.shapeVer++;
   }
+  // Start the route again from nothing, following the GPX as a faint line. Pinned moments were placed on the old
+  // route, so they go too (Undo brings everything back).
+  function vxShapeNew() {
+    if (!vx.gpxOrig) return;
+    vxEditSnapshot();
+    vxEnsureShape();
+    vx.hand.shape = [];
+    vx.hand.pins = [];
+    vs.selV = null;
+    vxSetTool("draw");
+    vxEdited();
+    $("vxSyncHint").textContent = "";
+    $("vxSyncState") && ($("vxSyncState").textContent = "New route: click along the path you took, following the dashed line where it's right.");
+  }
   function vxEditSnapshot() {
-    vs.undo.push({ shape: vx.hand.shape ? vx.hand.shape.map(p => ({ ...p })) : null, pins: vx.hand.pins.map(p => ({ ...p })), shift: { ...vx.gpxShift }, on: vx.hand.on, raw: vx.gpxRaw });
+    vs.undo.push({ shape: vx.hand.shape ? vx.hand.shape.map(p => ({ ...p })) : null, pins: vx.hand.pins.map(p => ({ ...p })), shift: { ...vx.gpxShift }, on: vx.hand.on, raw: vx.gpxRaw, ghost: vx.hand.ghost || null });
     vxUseVideoTiming();
     if (vs.undo.length > 100) vs.undo.shift();
     $("vxShapeUndo").disabled = false;
@@ -9058,10 +9259,12 @@ ${pts}
     vxHandUi();
     if (!vs.map) {
       vs.map = L.map("vxSyncMap", { zoomControl: true, attributionControl: true, doubleClickZoom: false });
-      const sat = L.tileLayer(SAT_URL, { maxZoom: 21, maxNativeZoom: 19, attribution: "Imagery © Esri" });
-      const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 21, maxNativeZoom: 19, attribution: "© OpenStreetMap contributors" });
+      const sat = L.tileLayer(SAT_URL, { maxZoom: 24, maxNativeZoom: 19, attribution: "Imagery © Esri" });
+      const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 24, maxNativeZoom: 19, attribution: "© OpenStreetMap contributors" });
       sat.addTo(vs.map);
       L.control.layers({ "Satellite": sat, "Map": osm }, null, { position: "topright" }).addTo(vs.map);
+      // The GPX as it was loaded, faint and dashed, as a guide while the route is redrawn or corrected
+      vs.ghost = L.polyline([], { color: "#e5e7eb", weight: 3, opacity: 0.75, dashArray: "6 7", interactive: false }).addTo(vs.map);
       vs.line = L.polyline([], { color: "#f97316", weight: 5, className: "vx-path" }).addTo(vs.map);
       vs.vLayer = L.layerGroup().addTo(vs.map);
       vs.pinLayer = L.layerGroup().addTo(vs.map);
@@ -9272,6 +9475,8 @@ ${pts}
 
   function vxSyncDraw() {
     const has = vxHasTrack(), path = has && vx.hand.on ? vx.hand.path : null;
+    vs.ghost.setLatLngs(vx.hand.shape && vx.hand.ghost ? vx.hand.ghost : []);
+    if ($("vxShapeNew")) $("vxShapeNew").style.display = vx.gpxOrig ? "" : "none"; // only useful with a GPX to follow
     vs.line.setLatLngs(path ? path.lat.map((la, i) => [la, path.lon[i]]) : has && vx.gpxShifted ? vx.gpxShifted.points.map(q => [q.lat, q.lon]) : (vx.hand.shape || []).map(q => [q.lat, q.lon]));
     // Editable points, in Draw
     vs.vLayer.clearLayers();
@@ -9334,6 +9539,7 @@ ${pts}
     vxEdited();
   }
   $("vxShapeDelete").addEventListener("click", vxShapeRemove);
+  $("vxShapeNew").addEventListener("click", vxShapeNew);
   document.addEventListener("keydown", e => {
     if (!$("vxStepSync").classList.contains("active") || !vxModal.classList.contains("open")) return;
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
@@ -9344,7 +9550,7 @@ ${pts}
   $("vxShapeUndo").addEventListener("click", () => {
     const u = vs.undo.pop();
     if (!u) return;
-    vx.hand.shape = u.shape; vx.hand.pins = u.pins; vx.gpxShift = u.shift;
+    vx.hand.shape = u.shape; vx.hand.pins = u.pins; vx.gpxShift = u.shift; vx.hand.ghost = u.ghost;
     if (!vx.hand.shape && u.raw) vx.gpxRaw = u.raw; // back to the loaded GPX
     if (u.on !== undefined) { vx.hand.on = u.on; $("vxHandDrawn").checked = u.on; if (!u.on && vs.tool === "pin") vxSetTool("draw"); }
     vs.selV = null;
@@ -9460,8 +9666,8 @@ ${pts}
     $("moverModal").classList.add("open");
     if (!vt.map) {
       vt.map = L.map("vxTrackMap", { zoomControl: true, attributionControl: true });
-      const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 21, maxNativeZoom: 19, attribution: "Imagery © Esri" });
-      const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 21, maxNativeZoom: 19, attribution: "© OpenStreetMap contributors" });
+      const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 24, maxNativeZoom: 19, attribution: "Imagery © Esri" });
+      const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 24, maxNativeZoom: 19, attribution: "© OpenStreetMap contributors" });
       sat.addTo(vt.map);
       L.control.layers({ "Satellite": sat, "Map": osm }, null, { position: "topright" }).addTo(vt.map);
       vt.ghost = L.polyline([], { color: "#9ca3af", weight: 3, dashArray: "6 6", interactive: false }).addTo(vt.map);
@@ -11172,7 +11378,7 @@ ${pts}
     $("geError").before(rb);
     if (!ge.map) {
       ge.map = L.map("geMap", { zoomControl: true, attributionControl: false });
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 21, maxNativeZoom: 19 }).addTo(ge.map);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 24, maxNativeZoom: 19 }).addTo(ge.map);
       ge.map.on("zoomend moveend", geDrawMap);
     }
     if (ge.layers) ge.layers.remove();
