@@ -1089,6 +1089,7 @@
     #vxTrackMap { height: 380px; border-radius: 8px; border: 1px solid var(--border); }
     #rmMap { height: 420px; border-radius: 8px; border: 1px solid var(--border); }
     #rmMap .leaflet-interactive.rm-path { cursor: copy; }
+    #routeMakerModal .vx-resizable { position: relative; resize: both; min-width: min(640px, calc(100vw - 32px)); min-height: 320px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); }
     #routeMakerModal .vx-resizable.vx-big { width: calc(100vw - 24px) !important; height: calc(100vh - 24px) !important; }
     #routeMakerModal .vx-sized { display: flex; flex-direction: column; }
     #routeMakerModal .vx-sized #rmMap { flex: 1 1 auto; height: auto; min-height: 300px; }
@@ -1565,7 +1566,7 @@
         <p>Between pinned moments, the speed comes from the video (after <strong>🎞️ Estimate speed changes from the video</strong>), so stops are kept. Pinned moments are places, so they stay put when you edit the route.</p></div>
       <div class="hitem" data-k="start time length duration hh:mm:ss started timelapse interval route window typed"><h4>⏱ Started and Duration in the route window</h4><p>When the track is timed from the video, the route window shows <strong>Started</strong> and <strong>Duration</strong> under <strong>Recorded as</strong>. <strong>Started</strong> is the same as <strong>Recording started</strong> in the settings, in your computer's time zone: type the right time if the camera's clock was wrong. <strong>Duration</strong> shows how long the track lasts, as hh:mm:ss: the video's length, or for a time-lapse, its frames times the interval set in <strong>Recorded as</strong>. It follows the video and can't be typed here. <strong>💾 Save the route as GPX</strong> saves the track with these times. To make a GPX of any length, use <strong>🧭 Make a GPX route</strong>.</p></div>
       <div class="hitem" data-k="make gpx route maker draw route gpx.studio no video create gpx file start time length hh:mm:ss speed save gpx fix faulty gpx"><h4>🧭 Make a GPX route (no video needed)</h4><p><strong>☰ Menu › Make a GPX route</strong> draws a route and saves it as a GPX file, as gpx.studio does. It works on the website and the desktop version.</p>
-        <ol><li>Search for the place, then click the map where the route starts and along the way. Each click adds a point to the end. Click the line to add a bend, drag a point to move it, and double-click a point (or select it and click <strong>🗑 Remove point</strong>) to delete it. <strong>↶ Undo</strong> (Ctrl+Z), <strong>⇄ Reverse</strong> and <strong>✕ Clear route</strong> are underneath. The start point has a green ring and the end a red one.</li>
+        <ol><li>Search for the place, then click the map where the route starts and along the way. Each click adds a point to the end. Drag the orange line to bend it there (or click it to add a point without moving it), drag a point to move it, and double-click a point (or select it and click <strong>🗑 Remove point</strong>) to delete it. <strong>↶ Undo</strong> (Ctrl+Z), <strong>⇄ Reverse</strong> and <strong>✕ Clear route</strong> are underneath. The start point has a green ring and the end a red one.</li>
         <li>To fix a faulty GPX, click <strong>📂 Show a GPX underneath</strong>: it's shown as a dashed line to follow, and its start time and length are filled in. <strong>✏️ Use it as the route</strong> turns it into points you can edit, with fewer points along straight stretches.</li>
         <li>Set <strong>Started</strong> (your computer's time zone) and <strong>Moving time (hh:mm:ss)</strong>, and the <strong>average speed</strong> is worked out, in km/h or mph. Or type an <strong>average speed</strong> instead and the moving time is worked out from the distance.</li>
         <li><strong>💾 Save as GPX</strong> saves the file with one point a second, at a steady pace from start to end. Times are stored as UTC, as GPX files use.</li></ol>
@@ -2308,7 +2309,7 @@
     <button type="button" id="rmMaxBtn" class="vx-max-btn" title="Make this window fill the screen (or drag its bottom-right corner to resize it)" aria-label="Make this window bigger">⤢</button>
     <button type="button" id="rmXBtn" class="win-x" title="Close" aria-label="Close">✕</button>
     <h2 id="rmTitle">🧭 Make a GPX route</h2>
-    <p class="vx-note" style="margin-top:0;">Click the map where the route starts, then along the way: each click adds a point to the end. Click the line to add a bend, drag a point to move it, and double-click a point to remove it. Give the route a start time and a length, then save it as a GPX file. No video is needed.</p>
+    <p class="vx-note" style="margin-top:0;">Click the map where the route starts, then along the way: each click adds a point to the end. Drag the line to bend it (or click it to add a point), drag a point to move it, and double-click a point to remove it. Give the route a start time and a moving time, then save it as a GPX file. No video is needed.</p>
     <form class="vx-inline" id="rmSearch" style="margin-bottom:6px;flex-wrap:wrap;">
       <input type="search" id="rmQuery" placeholder="Search for a place" style="flex:1;min-width:180px;" aria-label="Search for a place" />
       <button type="submit">🔍 Search</button>
@@ -11184,6 +11185,7 @@ ${pts}
   function rmDraw() {
     if (!rm.map) return;
     rm.line.setLatLngs(rm.pts.map(q => [q.lat, q.lon]));
+    rmLineDragWire(); // once the line is on the map
     rm.ptLayer.clearLayers();
     rm.pts.forEach((q, k) => {
       const cls = `rm-pt${k === rm.sel ? " sel" : ""}${k === 0 ? " first" : k === rm.pts.length - 1 && rm.pts.length > 1 ? " last" : ""}`;
@@ -11211,8 +11213,16 @@ ${pts}
   function rmMapClick(e, onLine) {
     const ll = e.latlng;
     rmSnap();
-    if (onLine && rm.pts.length >= 2) {
-      // A bend: into the segment nearest the click
+    if (onLine && rm.pts.length >= 2) rmInsertBend(ll);
+    else {
+      rm.pts.push({ lat: ll.lat, lon: ll.lng });
+      rm.sel = rm.pts.length - 1;
+    }
+    rmDraw(); rmChanged();
+  }
+  // A bend: a new point in the stretch of line nearest ll
+  function rmInsertBend(ll) {
+    {
       const c = Math.cos(ll.lat * Math.PI / 180);
       let best = 0, bd = Infinity;
       for (let i = 0; i < rm.pts.length - 1; i++) {
@@ -11225,11 +11235,41 @@ ${pts}
       }
       rm.pts.splice(best + 1, 0, { lat: ll.lat, lon: ll.lng });
       rm.sel = best + 1;
-    } else {
-      rm.pts.push({ lat: ll.lat, lon: ll.lng });
-      rm.sel = rm.pts.length - 1;
+      return best + 1;
     }
-    rmDraw(); rmChanged();
+  }
+  // Press on the orange line and drag: a new point appears there and follows the pointer until it's let go
+  function rmLineDragWire() {
+    const el = rm.line.getElement && rm.line.getElement();
+    if (!el || el._rmWired) return;
+    el._rmWired = true;
+    el.addEventListener("pointerdown", ev => {
+      if (ev.button !== 0 || rm.pts.length < 2) return;
+      const x0 = ev.clientX, y0 = ev.clientY, start = rm.map.mouseEventToLatLng(ev);
+      let k = -1;
+      ev.stopPropagation();
+      rm.map.dragging.disable();
+      const move = e => {
+        if (k < 0) {
+          if (Math.hypot(e.clientX - x0, e.clientY - y0) < 5) return;
+          rmSnap();
+          k = rmInsertBend(start);
+        }
+        const ll = rm.map.mouseEventToLatLng(e);
+        rm.pts[k] = { lat: ll.lat, lon: ll.lng };
+        rm.line.setLatLngs(rm.pts.map(p => [p.lat, p.lon]));
+      };
+      const up = () => {
+        document.removeEventListener("pointermove", move);
+        document.removeEventListener("pointerup", up);
+        document.removeEventListener("pointercancel", up);
+        rm.map.dragging.enable();
+        if (k >= 0) { rm.skipClick = Date.now(); rmDraw(); rmChanged(); }
+      };
+      document.addEventListener("pointermove", move);
+      document.addEventListener("pointerup", up);
+      document.addEventListener("pointercancel", up);
+    });
   }
   // Fewer points along straight stretches (Douglas-Peucker, in metres), so a recorded GPX is easy to edit
   function rmSimplify(pts, tol) {
@@ -11280,8 +11320,10 @@ ${pts}
       rm.guideLine = L.polyline([], { color: "#64748b", weight: 3, opacity: 0.8, dashArray: "6 7", interactive: false }).addTo(rm.map);
       rm.line = L.polyline([], { color: "#f97316", weight: 5, className: "rm-path" }).addTo(rm.map);
       rm.ptLayer = L.layerGroup().addTo(rm.map);
-      rm.map.on("click", e => rmMapClick(e, false));
-      rm.line.on("click", e => { L.DomEvent.stop(e); rmMapClick(e, true); });
+      const skip = () => rm.skipClick && Date.now() - rm.skipClick < 400; // the click that ends a drag of the line
+      rm.map.on("click", e => { if (!skip()) rmMapClick(e, false); });
+      rm.line.on("click", e => { L.DomEvent.stop(e); if (!skip()) rmMapClick(e, true); });
+      rmLineDragWire();
       if (rm.pts.length) rm.map.fitBounds(L.latLngBounds(rm.pts.map(q => [q.lat, q.lon])), { padding: [30, 30], maxZoom: 17 });
       else {
         const c = typeof map !== "undefined" && map && map.getCenter ? map.getCenter() : null;
