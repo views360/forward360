@@ -939,6 +939,15 @@
     #vxModal.goal-none .vx-form, #vxModal.goal-none .po, #vxModal.goal-none .so, #vxModal.goal-none #vxEstimate { display: none !important; }
     .vx-blue-offer { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 8px; background: rgba(59,130,246,.10); }
     .vx-blue-offer p { margin: 0 0 8px; }
+    .up-check { border: 1px solid var(--border); border-left-width: 5px; border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: 13px; line-height: 1.5; }
+    .up-check.green { border-left-color: #22c55e; } .up-check.amber { border-left-color: #f59e0b; } .up-check.red { border-left-color: #ef4444; }
+    .up-check h4 { margin: 0 0 6px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .up-check .dot { width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto; }
+    .up-check ul { margin: 4px 0 0; padding-left: 18px; }
+    .up-check li { margin: 2px 0; }
+    .up-check li.red::marker { color: #ef4444; } .up-check li.amber::marker { color: #f59e0b; } .up-check li.green::marker { color: #22c55e; } .up-check li.info::marker { color: var(--muted); }
+    .up-check .hist { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .up-check .sub { color: var(--muted); font-size: 12px; }
     .vx-files { margin: 6px 0 12px; padding-left: 22px; line-height: 1.7; font-size: 13px; }
     .vx-goal label { flex: 1 1 220px; font-size: 13px; padding: 8px 12px; }
     #vxModal.goal-studio .po { display: none !important; }
@@ -1096,6 +1105,16 @@
     .ge-strip { position: relative; height: 150px; border-radius: 8px; overflow: hidden; background: #000 center / 100% 100% no-repeat; cursor: ew-resize; touch-action: none; border: 1px solid var(--border); }
     .ge-centre { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #10b981; box-shadow: 0 0 0 1px rgba(0,0,0,.4); pointer-events: none; }
     .ge-centre span { position: absolute; top: 4px; left: 5px; font-size: 10.5px; color: #fff; background: rgba(16,185,129,.85); padding: 0 5px; border-radius: 4px; }
+    .ge-viewtoggle { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 0 0 8px; }
+    .ge-viewtoggle button { border: 0; border-radius: 0; padding: 4px 14px; font-size: 12.5px; background: transparent; }
+    .ge-viewtoggle button.on { background: var(--accent, #3b82f6); color: #fff; }
+    .ge-sphere { position: relative; height: 300px; border-radius: 8px; overflow: hidden; background: #000; cursor: grab; touch-action: none; border: 1px solid var(--border); margin-bottom: 8px; }
+    .ge-sphere canvas { display: block; width: 100%; height: 100%; }
+    .ge-sphere-centre { position: absolute; top: 0; bottom: 0; left: 50%; width: 0; border-left: 1px dashed rgba(16,185,129,.8); pointer-events: none; }
+    .ge-facing { position: absolute; left: 8px; top: 6px; font-size: 11.5px; color: #fff; background: rgba(0,0,0,.55); padding: 1px 6px; border-radius: 4px; pointer-events: none; }
+    .ge-sphere-reset { position: absolute; right: 8px; top: 6px; padding: 2px 8px; font-size: 11.5px; }
+    @media (max-width: 760px) { .ge-sphere { height: 220px; } }
+    .ge-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
     .ge-mark { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #f97316; pointer-events: none; }
     .ge-tape { position: relative; height: 22px; overflow: hidden; border-bottom: 1px solid var(--border); font-size: 11px; color: var(--muted); }
     .ge-tape span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
@@ -1545,6 +1564,7 @@
       <div class="hitem" data-k="metadata exif xmp gps info"><h4>🔍 Metadata</h4><p>Shows the position, direction, and other data saved in the photo file.</p></div>
       <div class="hitem" data-k="nadir logo tripod cap patch disc"><h4>Nadir patch</h4><p>Covers the tripod or pole at the bottom of the photo with your logo or a plain disc. The <strong>Nadir</strong> switch turns it on (its settings open); <strong>⚙</strong> opens the settings again. Choose a logo (a round PNG with a transparent background works best), disc colour, size, which way the logo faces (direction of travel, north, or any angle), and all photos or just one. <strong>👇 Look down to check</strong>; drag the panel by its title to move it. Google allows a logo in the bottom quarter (or the top, not both). Very large photos may be too big to redraw on a phone.</p></div>
       <div class="hitem" data-k="nadir blue line video logo pole patch"><h4>Nadir patch on a blue line</h4><p>In the blue line settings, tick <strong>Nadir patch › Cover the pole or tripod</strong> to add the same logo or plain disc to every frame of the video. It uses the same logo, disc colour and size as the photo patch, and you can change them there or in the blue line settings. In a video, the top of the logo faces the centre of the picture. It isn’t added at <strong>Frame rate › Original</strong>, which copies the video unchanged.</p></div>
+      <div class="hitem" data-k="upload check traffic light risk history turned down inaccurate gps short 2 minutes learn"><h4>🚦 Upload check</h4><p>Before you make a blue line, the last step shows an <strong>Upload check</strong>: green (good to go), amber (some risk) or red (likely to be turned down), with the reasons. It looks for what’s known to make Google turn blue lines down: a route (or part) under 2 minutes, gaps or jumps in the GPS, a struggling GPS, long stops, speeds too fast for the frame rate, and very short distances.</p><p><strong>From your history:</strong> it also compares the new blue line with ones you’ve uploaded before (time-lapse or not, under 2 minutes, joined clips, frame rate, Original) and says how those turned out, such as “Your uploads under 2 minutes: 0 of 6 published”. A poor record raises the colour. Outcomes are learned each time you open 📋 My Street View uploads › Blue line videos, for the uploads shown, so look through the pages now and then. It learns only from blue lines uploaded with Forward360.</p></div>
       <div class="hitem f360-desktop-only" data-k="update new version download latest"><h4>Updates (desktop version)</h4><p>Once a day, when it starts, the desktop version asks the Forward360 website which version is current. If there’s a newer one, a note in the bottom-left corner offers the download. Nothing about you or your photos is sent: it only fetches a small file with the version number. The website version is always up to date. <button id="f360CheckUpdate">Check now</button></p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
     </section>
@@ -1599,6 +1619,7 @@
       <div class="hitem" data-k="list status open link resend"><h4>📷 Photos</h4><p>Your published photos with their status, heading, and Open links (which open facing your forward view and tilt), 100 to a page. Ticked photos stay ticked when you change page. <strong>Re-send headings &amp; links</strong> repairs a sequence, for example after deleting photos from it. <strong>🔗 Join…</strong> links a published sequence’s first or last photo to a nearby photo, such as the end of the sequence before it, without uploading anything again. Sequences published in the last two days are included even before Google lists them. To link any two published photos, tick both and click <strong>🔗 Link 2 selected</strong>.</p></div>
       <div class="hitem" data-k="blue line videos sequences list status failed reason track thumbnail delete find search"><h4>🎞️ Blue line videos</h4><p>Your blue line videos, newest first, 10 to a page, with when each was recorded, a small picture of its track, its length, views, and status. Google doesn't keep the file name of a video uploaded through its publishing interface, so the file name shows only for videos published from Forward360 in the same browser on the same device (the desktop version and the website each keep their own list). A failed video shows Google's reason and what it usually means. <strong>Not published</strong> means Google finished processing a video and then turned it down; Street View Studio shows the reason, such as “Inaccurate GPS”, which usually means the GPS track doesn't match the movement in the video. The <strong>Failed</strong> filter shows both kinds. Before trying a failed video again, open <strong>✏️ Check or trace the route on a map</strong> and make sure the route, the blue dot, and any pinned moments match what the video shows; and if the source was a normal video (not a time-lapse), try <strong>Frame rate › Original</strong>, which gives Google every frame and any motion data the camera stored. <strong>Open</strong> shows a published video in Google Maps, and <strong>Map</strong> shows where one that isn't published was recorded. Find videos by file name, or show only published, failed, or processing ones. Google sends each video's details separately, so a page can take a moment the first time; after that, finished videos are remembered in this browser. A video's track appears once Google has processed it, or straight away for videos published from this browser.</p></div>
       <div class="hitem" data-k="fix heading position rotate published edit"><h4>✏️ Fix direction / position</h4><p>Tick a photo and drag the picture sideways (or use the buttons) until the compass under it and the green line on the map are right, or drag its pin. Tick several to turn them all by the same amount. <strong>Save to Google</strong> updates Google's record without uploading again, and links are kept. Changes take a while to show.</p></div>
+      <div class="hitem" data-k="360 flat view look around published direction"><h4>Flat and 360° views of a published photo</h4><p>When one published photo is ticked, <strong>✏️ Fix direction / position</strong> can show it <strong>Flat</strong> (the whole photo laid out) or <strong>360°</strong> (look around inside it by dragging, as in Street View), which helps when checking which way it faces. The 360° view uses your original photo if it’s loaded in Forward360, otherwise Google’s copy; on the website, Google sometimes doesn’t allow its copy to be used, and the desktop version can always fetch it. Google doesn’t use lean and tilt changes on published photos, so to straighten a photo, level it with <strong>⊟ Level</strong> and publish it again.</p></div>
       <div class="hitem" data-k="delete remove published"><h4>🗑️ Delete</h4><p>Deletes the ticked photos or videos from Street View. Deleting a blue line video removes all of its imagery. Deleted photos may show as black images in Google Maps for a while.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
     </section>
@@ -1902,6 +1923,7 @@
           <select id="vxParts"><option value="1" selected>No: one video</option><option value="2">2 parts</option><option value="3">3 parts</option><option value="4">4 parts</option><option value="5">5 parts</option><option value="6">6 parts</option></select>
           <span class="vx-note" id="vxPartsNote" style="flex:1 1 260px;">Makes each part its own video and GPX, cut at the same moments, to publish separately. If Google keeps rejecting a long route, publishing it in parts can let the good stretches through, so only the bad stretch is lost. Try the whole route at Original frame rate first, though: all of it published is better than most of it.</span></div>
       </div>
+      <div class="up-check" id="vxUpCheck"></div>
       <div class="vx-warn" id="vxPrepWarnings"></div>
       <p class="vx-note" id="vxPrepNote"></p>
       <div class="modal-footer"><span></span>
@@ -2178,8 +2200,17 @@
   <div class="modal wide">
     <h2 id="gsvEditTitle">✏️ Fix direction / position</h2>
     <p class="vx-note" id="gsvEditIntro" style="margin-top:0;"></p>
-    <div class="ge-strip-wrap">
+    <div class="ge-viewtoggle" id="geViewToggle" role="group" aria-label="How to show the photo">
+      <button data-v="flat" class="on" title="The whole photo, laid out flat">Flat</button><button data-v="sphere" title="Look around inside the photo, as in Street View">360°</button>
+    </div>
+    <div class="ge-sphere" id="geSphere" style="display:none;" title="Drag to look around. Scroll to zoom.">
+      <div class="ge-sphere-centre"></div>
+      <span class="ge-facing" id="geFacing"></span>
+      <button class="ge-sphere-reset" id="geSphereReset" title="Look straight ahead, at the centre of the photo">Centre view</button>
+    </div>
+    <div class="ge-strip-wrap" id="geStripWrap">
       <div class="ge-strip" id="geStrip" title="Drag sideways to turn the photo. Click a spot to see which way it faces on the map.">
+        <canvas id="geCanvas" class="ge-canvas"></canvas>
         <div class="ge-centre"><span>centre</span></div>
         <div class="ge-mark" id="geMark" style="display:none;"></div>
       </div>
@@ -2241,7 +2272,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "5.0", F360_VERSION_DATE = "27 December 2026";
+const F360_VERSION = "5.1", F360_VERSION_DATE = "28 December 2026";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -7811,6 +7842,111 @@ function updateStreetViewArrows() {
     };
   }
 
+  // ---- Upload check: what's known to make Google turn a blue line down, plus your own history ----
+  // The facts about a prepared blue line that the check (and the upload record, for learning later) uses
+  function vxCheckFacts(plan, parts) {
+    const v = vx.video || {}, st = plan.stats;
+    const lens = (parts && parts.length > 1 ? parts : [plan]).map(q => q.b - q.a);
+    let maxGap = 0;
+    if (!vx.hand.on && vx.gpxBase) {
+      const ts = vx.gpxBase.points.map(p => p.t).filter(t => t >= plan.a - 1 && t <= plan.b + 1).sort((x, y) => x - y);
+      for (let i = 1; i < ts.length; i++) maxGap = Math.max(maxGap, ts[i] - ts[i - 1]);
+    }
+    const stopped = (plan.cleanSp || []).filter(x => x.v < 0.3).length / Math.max(1, (plan.cleanSp || []).length);
+    const clips = (vx.prepKey || "").split(" + ").filter(Boolean).length || 1;
+    return {
+      seconds: Math.round(plan.orig ? (v.duration || plan.b - plan.a) : plan.b - plan.a), shortest: Math.round(Math.min(...lens)), parts: lens.length,
+      fps: plan.orig ? null : plan.fps, orig: !!plan.orig, timelapse: plan.K !== 1,
+      joined: clips > 1 || /join/i.test(v.name || ""), traced: !!vx.hand.on,
+      maxGap: Math.round(maxGap), spikes: st.spikes || 0, jumps: st.jumps || 0, points: st.rawPoints || 0,
+      stoppedPct: Math.round(stopped * 100), avgKmh: +(st.avg * 3.6).toFixed(1), topKmh: +(st.cleanMax * 3.6).toFixed(1), distance: Math.round(st.dist),
+      width: v.width || null, untagged: plan.orig && v.spherical === false
+    };
+  }
+  // Google's own guide: the fastest speed for each frame rate (km/h)
+  const GSV_SPEED_FOR_FPS = fps => fps >= 7 ? 70 : fps >= 5 ? 45 : fps >= 3 ? 25 : 8;
+  // How this upload compares with ones like it that you've made before
+  function vxHistoryFor(f) {
+    const done = window.f360Seq.seqRecords().filter(r => r.outcome);
+    if (!done.length) return { lines: [], n: 0, level: "green" };
+    const band = x => x === null || x === undefined ? "orig" : x < 1 ? "under1" : x < 3 ? "1to2" : x < 5 ? "3to4" : "5up";
+    const recShort = r => typeof r.seconds === "number" ? r.seconds < 120 : null;
+    const recFps = r => r.orig || r.fps === "original" ? null : typeof r.outFps === "number" ? r.outFps : typeof r.fps === "number" ? r.fps : undefined;
+    const groups = [
+      { label: "time-lapse uploads", match: r => !!r.timelapse === true, on: f.timelapse },
+      { label: "normal-speed uploads", match: r => !r.timelapse, on: !f.timelapse },
+      { label: "uploads under 2 minutes", match: r => recShort(r) === true, on: f.shortest < 120 },
+      { label: "uploads joined from clips", match: r => r.joined === true, on: f.joined },
+      { label: "uploads at Original", match: r => !!r.orig, on: f.orig },
+      { label: `uploads at ${f.fps === null ? "Original" : f.fps + " fps"}`, match: r => recFps(r) !== undefined && band(recFps(r)) === band(f.fps), on: !f.orig },
+    ].filter(g => g.on);
+    const lines = []; let level = "green";
+    const count = rs => ({ n: rs.length, bad: rs.filter(r => r.outcome !== "published").length });
+    // The closest match: every one of these in common at once
+    const all = done.filter(r => groups.every(g => g.match(r)));
+    const describe = (label, c) => `Your ${label}: ${c.n - c.bad} of ${c.n} published${c.bad ? `, ${c.bad} turned down or failed` : ""}.`;
+    if (all.length >= 2 && groups.length > 1) {
+      const c = count(all), rate = c.bad / c.n;
+      const lv = c.n >= 3 && rate >= 0.75 ? "red" : rate >= 0.5 ? "amber" : rate <= 0.2 ? "green" : "info";
+      lines.push({ level: lv, text: describe(`uploads most like this one (${groups.map(g => g.label.replace(/ uploads|uploads /g, "").trim()).join(", ")})`, c) });
+      if (lv === "red") level = "red"; else if (lv === "amber" && level !== "red") level = "amber";
+    }
+    // Then the two most telling single patterns: clearly bad or clearly good, with enough uploads to go on
+    const telling = groups.map(g => ({ g, c: count(done.filter(g.match)) })).filter(x => x.c.n >= 3)
+      .map(x => ({ ...x, rate: x.c.bad / x.c.n })).filter(x => x.rate >= 0.5 || x.rate <= 0.2)
+      .sort((x, y) => y.c.n * Math.abs(y.rate - 0.5) - x.c.n * Math.abs(x.rate - 0.5)).slice(0, 2);
+    for (const { g, c, rate } of telling) {
+      if (rate >= 0.5) {
+        const lv = c.n >= 4 && rate >= 0.75 ? "red" : "amber";
+        lines.push({ level: lv, text: describe(g.label, c) });
+        if (lv === "red") level = "red"; else if (level !== "red") level = "amber";
+      } else lines.push({ level: "green", text: describe(g.label, c) });
+    }
+    return { lines, n: done.length, level };
+  }
+  function vxUploadCheck(plan, parts) {
+    const f = vxCheckFacts(plan, parts), items = [];
+    const add = (level, text) => items.push({ level, text });
+    const mmss = s => s < 120 ? `${s} s` : `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`;
+    const which = f.parts > 1 ? "The shortest part is" : "It's";
+    if (f.shortest < 60) add("red", `${which} only ${mmss(f.shortest)} long. Google asks for at least 2 minutes, and very short blue lines are often turned down.${f.parts > 1 ? " Use fewer parts." : " Join it to the clip before or after, or make photos instead."}`);
+    else if (f.shortest < 120) add("amber", `${which} ${mmss(f.shortest)} long. Google asks for at least 2 minutes.${f.parts > 1 ? " Fewer parts would make each one longer." : ""}`);
+    if (f.seconds > 3600 && f.parts === 1) add("red", `It's ${Math.round(f.seconds / 60)} minutes long. Google takes up to 60 minutes per video: split it into parts.`);
+    if (f.untagged) add("red", "The video isn't tagged as 360°, and Original copies it as it is. Choose a frame rate instead, which tags it.");
+    if (!f.traced) {
+      if (f.maxGap > 30) add("red", `The GPS has a gap of ${f.maxGap} s with no position. Google can't follow the route across it: cut that stretch out, or split the route there.`);
+      else if (f.maxGap > 10) add("amber", `The GPS has a gap of ${f.maxGap} s with no position. Short gaps are filled in, but long ones can make Google doubt the track.`);
+      if (f.jumps) add("amber", `The GPS jumps ${f.jumps} time${f.jumps === 1 ? "" : "s"} (accepted as real moves). If any are glitches, Google sees the track leap where the video doesn't.`);
+      if (f.points && f.spikes > 0.05 * f.points) add("amber", `${f.spikes} spike points were removed (${Math.round(f.spikes / f.points * 100)}% of the track): the GPS was struggling. Check the blue line on the map matches where you went.`);
+    }
+    if (f.stoppedPct > 25) add("amber", `You're standing still for ${f.stoppedPct}% of it. Google wants steady movement: cut the stops out if you can.`);
+    if (!f.orig) {
+      const lim = GSV_SPEED_FOR_FPS(f.fps);
+      if (f.avgKmh > lim) add("red", `The average speed, ${f.avgKmh} km/h, is above Google's ${lim} km/h for ${f.fps} fps. Choose a higher frame rate.`);
+      else if (f.topKmh > lim * 1.3) add("amber", `The top speed, ${f.topKmh} km/h, is well above Google's ${lim} km/h for ${f.fps} fps. A higher frame rate would suit the fast stretches.`);
+      if (f.fps < 1) add("info", `${f.fps} fps is below the 1 fps Google suggests for walking. Time-lapses at this rate often publish, but it gives Google less to match.`);
+    }
+    if (f.distance < 50) add("amber", `The route is only ${f.distance} m long: there may not be enough movement for Google to place it.`);
+    const hist = vxHistoryFor(f);
+    const rank = { green: 0, info: 0, amber: 1, red: 2 };
+    let level = items.reduce((m, x) => rank[x.level] > rank[m] ? x.level : m, "green");
+    if (rank[hist.level] > rank[level]) level = hist.level;
+    return { level, items, hist, facts: f };
+  }
+  function vxUploadCheckShow(plan, parts) {
+    const box = $("vxUpCheck");
+    if (!box) return;
+    const c = vxUploadCheck(plan, parts);
+    const head = { green: ["#22c55e", "Good to go", "Nothing here suggests Google will turn it down."], amber: ["#f59e0b", "Some risk", "It may still publish, but these have caused trouble before."], red: ["#ef4444", "Likely to be turned down", "Fix these first, or consider making photos instead."] }[c.level];
+    const li = x => `<li class="${x.level}">${escapeHtml(x.text)}</li>`;
+    box.className = `up-check ${c.level}`;
+    box.innerHTML = `<h4><span class="dot" style="background:${head[0]}"></span>Upload check: ${head[1]}</h4><div class="sub">${head[2]}</div>`
+      + (c.items.length ? `<ul>${c.items.map(li).join("")}</ul>` : "")
+      + `<div class="hist"><strong>From your history</strong> ${c.hist.n ? `<span class="sub">(${c.hist.n} blue line${c.hist.n === 1 ? "" : "s"} uploaded with Forward360 whose outcome is known)</span>` : ""}`
+      + (c.hist.lines.length ? `<ul>${c.hist.lines.map(li).join("")}</ul>` : `<div class="sub">${c.hist.n ? "None of your earlier uploads are much like this one yet." : "Nothing yet. As your uploads are processed, Forward360 learns which kinds Google publishes and which it turns down."}</div>`)
+      + `<div class="sub" style="margin-top:4px;">Outcomes are updated each time you open 📋 My Street View uploads › Blue line videos.</div></div>`;
+  }
+
   // The route seen from above, north up: as recorded (grey) and the new line (blue), to see wobble and cut corners
   function vxRouteChart(plan) {
     const cv = $("vxRouteChart"); if (!cv) return;
@@ -7941,6 +8077,8 @@ function updateStreetViewArrows() {
     }
     $("vxPrepSummary").innerHTML = rows.map(([k, val]) => `<dt>${k}</dt><dd>${escapeHtml(val)}</dd>`).join("");
     $("vxPrepWarnings").innerHTML = plan.warns.map(w => `<div>${escapeHtml(w)}</div>`).join("");
+    if (vxGoal() === "studio") vxUploadCheckShow(plan, !plan.orig && nParts > 1 ? vxPrepParts(plan, nParts) : null);
+    else $("vxUpCheck").innerHTML = "", $("vxUpCheck").className = "up-check";
     $("vxPrepNote").textContent = [...plan.notes, `A sudden speed change here means more than ${(st.joltStep * 3.6).toFixed(0)} km/h faster or slower from one second to the next.`].join(" ");
     $("vxPrepMake").disabled = false;
     requestAnimationFrame(() => { vxPrepChart(plan); vxRouteChart(plan); });
@@ -8319,7 +8457,8 @@ ${pts}
         const si = seqInfo(op);
         seqSave({ id: si.id, name: files.video.split("/").pop(), created: new Date().toISOString(), state: si.state, reason: si.reason,
                   track: seqThin(plan.out.map(q => [q.lat, q.lon])), orig: !!plan.orig, timelapse: plan.K !== 1, fps: plan.orig ? "original" : plan.fps, outFps: plan.fps,
-                  captured: iso(plan.capture), distance: Math.round(plan.stats.dist), prepKey: vx.prepKey || null, video: vx.video ? vx.video.name : null });
+                  captured: iso(plan.capture), distance: Math.round(plan.stats.dist), prepKey: vx.prepKey || null, video: vx.video ? vx.video.name : null,
+                  ...(f => ({ seconds: f.seconds, joined: f.joined, traced: f.traced, maxGap: f.maxGap, spikes: f.spikes, jumps: f.jumps, stoppedPct: f.stoppedPct, avgKmh: f.avgKmh, width: f.width }))(vxCheckFacts(plan)) }); // for the upload check to learn from
         msg.textContent = `${label(cur)}Uploaded. ${seqStateText(si)} You can also check it later in 📋 My Street View uploads.`;
         f360Notify.send("Forward360: blue line uploaded", `${files.video.split("/").pop()} is with Google now, waiting to be processed.`, "f360-seq-" + si.id);
         cur++;
@@ -8406,7 +8545,7 @@ ${pts}
       if (!vxModal.classList.contains("open") || !$("vxPubMsg")) return;
       try {
         const si = seqInfo(await webGoogle.getSequence(id));
-        seqSave({ ...(seqRecords().find(r => r.id === id) || { id }), state: si.state, reason: si.reason, checked: new Date().toISOString() });
+        seqSave({ ...(seqRecords().find(r => r.id === id) || { id }), state: si.state, reason: si.reason, checked: new Date().toISOString(), ...(si.state === "FAILED" ? { outcome: "failed" } : {}) });
         $("vxPubMsg").textContent = `${seqStateText(si, seqRecords().find(r => r.id === id))} (checked ${new Date().toLocaleTimeString()})`;
         if (si.state === "PROCESSED" || si.state === "FAILED") {
           const name = (seqRecords().find(r => r.id === id) || {}).name || "Your blue line";
@@ -8419,7 +8558,9 @@ ${pts}
     };
     vx.seqTimer = setTimeout(tick, 5000);
   }
-  window.f360Seq = { seqInfo, seqStateText, seqRecords, seqSave, seqShare, seqAdvice, SEQ_REASONS };
+  // Several records changed at once (outcomes learned from the uploads list): one save, one share
+  function seqSaveMany(list) { seqStore(list); seqShare(); }
+  window.f360Seq = { seqInfo, seqStateText, seqRecords, seqSave, seqSaveMany, seqShare, seqAdvice, SEQ_REASONS };
 
   // A download link for one of the blue line files (the local helper streams it)
   function vxDl(rel) {
@@ -10315,7 +10456,9 @@ ${pts}
     for (let attempt = 1; attempt <= maxTries && pending.length; attempt++) {
       const retry = [], hard = [];
       // The count moves on after each batch of 20, so a long sequence visibly progresses
-      const progress = sent => say(`Confirming headings${wantsLinks ? " and connecting photos" : ""}… (${Math.min(plan.size, plan.size - pending.length + sent - retry.length - hard.length)} of ${plan.size} done${attempt > 1 ? `, try ${attempt}` : ""})`);
+      // The count includes any photo outside this sequence that it's joined to: that photo gets a link back
+      const joined = plan.size - ids.length;
+      const progress = sent => say(`Confirming headings${wantsLinks ? " and connecting photos" : ""}… (${Math.min(plan.size, plan.size - pending.length + sent - retry.length - hard.length)} of ${plan.size} done${joined > 0 ? `: this sequence's ${ids.length} and the ${joined === 1 ? "photo" : `${joined} photos`} it's joined to` : ""}${attempt > 1 ? `, try ${attempt}` : ""})`);
       progress(0);
       for (let i = 0; i < pending.length; i += 20) {
         if (i) progress(i);
@@ -10431,6 +10574,10 @@ ${pts}
     if (gsq.failedIds && !fresh) return;
     const syn = gsqSyntax();
     const spellings = [v => `processing_state=${v}`, v => `processingState=${v}`];
+    // A browser that once decided Google couldn't answer this asks again after a day: the answer may have been
+    // a passing fault (no signal, a busy server) rather than Google not understanding the question
+    if (syn.failed === -1 && !(Date.now() - (syn.failedAt || 0) < 86400000)) { delete syn.failed; gsqSyntaxSave(syn); }
+    gsq.failedUnknown = false;
     let i = syn.failed === undefined ? 0 : syn.failed;
     while (i >= 0 && i < spellings.length) {
       try {
@@ -10447,10 +10594,13 @@ ${pts}
         return;
       } catch (e) {
         if (e && (e.stale || e.status === 429)) throw e;
-        i++;
+        if (e && e.status === 400) { i++; continue; } // Google doesn't understand this spelling: try the other
+        // Anything else is a passing fault: don't remember it, and say these couldn't be checked this time
+        gsq.failedIds = null; gsq.failedUnknown = true;
+        return;
       }
     }
-    syn.failed = -1; gsqSyntaxSave(syn); // Google refuses both: fall back to each video's own status
+    syn.failed = -1; syn.failedAt = Date.now(); gsqSyntaxSave(syn); // Google refuses both: fall back to each video's own status
     gsq.failedIds = new Set();
   }
   function gsqMatches(it, local) {
@@ -10698,16 +10848,32 @@ ${pts}
     return `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;"><button class="gsq-retry" data-id="${escapeHtml(it.id)}" title="${orig ? "Reopens this video's blue line prep with Frame rate › Original chosen: Google gets every frame and the camera's motion data" : "Reopens this video's blue line prep, to check the route or split it into parts"}">${orig ? "↻ Try again at Original" : "↻ Reopen its prep"}</button>`
       + `<button class="gsq-photos" data-id="${escapeHtml(it.id)}" title="Reopens this video's prep, with its track and synced moments, set up to make linked photos instead: Google publishes photos it won't take as a blue line, and photos can be levelled and fixed later">📷 Make photos instead</button></div>`;
   }
+  // Remember how each of your uploads turned out, so the upload check can learn which kinds Google publishes
+  function gsqLearnOutcomes(items) {
+    const recs = window.f360Seq.seqRecords();
+    let changed = false;
+    for (const it of items) {
+      const st = gsqState(it);
+      const out = st === "FAILED" ? "failed" : st === "REJECTED" ? "turned down" : st === "PROCESSED" && gsq.failedIds && !gsq.failedUnknown ? "published" : null;
+      const r = out && recs.find(x => x.id === it.id);
+      if (r && r.outcome !== out) { r.outcome = out; r.outcomeAt = new Date().toISOString(); changed = true; }
+    }
+    if (changed) window.f360Seq.seqSaveMany(recs);
+  }
   function gsqRender() {
     const { SEQ_REASONS } = window.f360Seq;
     const items = gsq.shown;
+    try { gsqLearnOutcomes(items); } catch (_) {}
     $("gsqRows").innerHTML = items.map(it => {
       const name = it.filename || it.name;
       const st = gsqState(it);
-      const [label, cls] = st === "PROCESSED" ? ["Published", "ok"] : st === "FAILED" ? [`Failed: ${it.reason || "no reason given"}`, "bad"]
+      const unchecked = st === "PROCESSED" && (gsq.failedUnknown || !gsq.failedIds); // couldn't ask Google which were turned down
+      const [label, cls] = unchecked ? ["Done by Google (not checked)", ""]
+        : st === "PROCESSED" ? ["Published", "ok"] : st === "FAILED" ? [`Failed: ${it.reason || "no reason given"}`, "bad"]
         : st === "REJECTED" ? [it.reason ? `Not published: ${it.reason}` : "Not published", "bad"]
         : st === "PROCESSING" ? ["Processing", ""] : st === "PENDING" ? ["Waiting", ""] : st === "ERR" ? ["Couldn't load", "bad"] : ["Loading…", ""];
-      const why = st === "FAILED" ? (SEQ_REASONS[it.reason] || "")
+      const why = unchecked ? "Google has finished with this blue line, but Forward360 couldn't ask Google this time whether it was published or turned down. Click ↻ Refresh to check again."
+        : st === "FAILED" ? (SEQ_REASONS[it.reason] || "")
         : st === "REJECTED" ? (it.reason && SEQ_REASONS[it.reason] ? SEQ_REASONS[it.reason] : "Google processed it, then turned it down. Street View Studio shows its reason, such as “Inaccurate GPS” (usually the GPS track doesn't match the movement in the video).")
         : it.error || "";
       const ml = gsqMapLink(it);
@@ -10981,6 +11147,9 @@ ${pts}
     if (!ge.photos.length) { alert("Google hasn't given a position for the selected photos yet, so they can't be edited. Try again once they've finished processing."); return; }
     ge.turn = 0; ge.markX = null;
     ge.pos = geSingle() ? photoLatLng(ge.photos[0]).slice() : null;
+    $("geViewToggle").style.display = "none"; // shown once a picture to look around in has loaded
+    gs.yaw = 0; gs.pitch = 0; gs.fov = 90;
+    geSetView("flat", false); // until a picture to look around in has loaded
     const n = ge.photos.length, noHeading = ge.photos.filter(p => geBase(p) === null).length;
     $("gsvEditTitle").textContent = geSingle() ? "✏️ Fix direction / position" : `✏️ Turn ${n} photos`;
     $("gsvEditIntro").innerHTML = (geSingle()
@@ -10993,6 +11162,7 @@ ${pts}
     $("gePosBox").style.display = geSingle() ? "" : "none";
     const thumb = ge.photos[0].thumbnailUrl;
     $("geStrip").style.backgroundImage = thumb ? `url("${thumb.replace(/"/g, "%22")}")` : "none";
+    geLoadPreview(geSingle() ? thumb : null);
     $("geMark").style.display = "none";
     $("geError").textContent = ""; $("geStatus").textContent = "";
     $("gsvEditModal").classList.add("open");
@@ -11064,6 +11234,7 @@ ${pts}
     const turned = Math.abs(norm180(ge.turn)) > 0.05;
     const moved = geSingle() && haversine(...photoLatLng(ph), ...ge.pos) > 0.3;
     $("geSave").disabled = !(turned || moved);
+    if (gs.mode === "sphere") geSphereRender();
     if (!skipMap) geDrawMap();
   }
 
@@ -11101,6 +11272,141 @@ ${pts}
   });
   document.querySelectorAll("#gsvEditModal [data-turn]").forEach(b => b.addEventListener("click", () => { ge.turn += Number(b.dataset.turn); geUpdate(); }));
   $("geResetTurn").addEventListener("click", () => { ge.turn = 0; geUpdate(); });
+  // A sharp copy of the photo to look around in, in the 360° view. The picture comes from, in order:
+  // 1. the original photo, if it's loaded in Forward360 (sharper, and needs nothing from Google);
+  // 2. Google's thumbnail, if Google lets the page read its pixels;
+  // 3. in the desktop version, the same thumbnail fetched by the helper on this computer, which always can.
+  // If none of these works, the flat view (Google's picture) is all there is, and the 360° switch stays hidden.
+  const GE_PREVIEW_W = 2048; // sharp enough to look around in the 360° view
+  // ---- 360° view: look around inside the preview, as in Street View ----
+  const gs = { r: null, scene: null, cam: null, tex: null, yaw: 0, pitch: 0, fov: 90, drag: null, mode: "flat" };
+  function geSphereInit() {
+    if (gs.r) return true;
+    if (typeof THREE === "undefined") return false;
+    try { gs.r = new THREE.WebGLRenderer({ antialias: true }); gs.r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); }
+    catch (_) { gs.r = null; return false; }
+    gs.scene = new THREE.Scene();
+    gs.cam = new THREE.PerspectiveCamera(gs.fov, 2, 0.1, 1000);
+    const geo = new THREE.SphereGeometry(500, 64, 40); geo.scale(-1, 1, 1);
+    gs.mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    gs.mesh.rotation.y = Math.PI; // the centre of the photo straight ahead at yaw 0
+    gs.scene.add(gs.mesh);
+    const el = $("geSphere");
+    el.insertBefore(gs.r.domElement, el.firstChild);
+    el.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; gs.drag = { x: e.clientX, y: e.clientY, yaw: gs.yaw, pitch: gs.pitch }; el.setPointerCapture(e.pointerId); el.style.cursor = "grabbing"; });
+    el.addEventListener("pointermove", e => {
+      if (!gs.drag) return;
+      const k = gs.fov / Math.max(1, el.clientHeight);
+      gs.yaw = gs.drag.yaw - (e.clientX - gs.drag.x) * k;
+      gs.pitch = Math.max(-85, Math.min(85, gs.drag.pitch + (e.clientY - gs.drag.y) * k));
+      geSphereRender();
+    });
+    const up = () => { gs.drag = null; el.style.cursor = "grab"; };
+    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    el.addEventListener("wheel", e => { e.preventDefault(); gs.fov = Math.max(30, Math.min(110, gs.fov + e.deltaY * 0.05)); geSphereRender(); }, { passive: false });
+    return true;
+  }
+  function geSphereRender() {
+    if (!gs.r || gs.mode !== "sphere") return;
+    const el = $("geSphere"), w = el.clientWidth || 600, h = el.clientHeight || 300;
+    gs.r.setSize(w, h, false);
+    gs.cam.aspect = w / h; gs.cam.fov = gs.fov; gs.cam.updateProjectionMatrix();
+    const phi = THREE.MathUtils.degToRad(90 - gs.pitch), th = THREE.MathUtils.degToRad(gs.yaw);
+    gs.cam.lookAt(new THREE.Vector3(Math.sin(phi) * Math.cos(th), Math.cos(phi), Math.sin(phi) * Math.sin(th)));
+    gs.r.render(gs.scene, gs.cam);
+    const ph = ge.photos[0], b = norm360(geCentre(ph) + gs.yaw);
+    $("geFacing").textContent = `Facing ${Math.round(b)}° ${compassName(b)}`;
+  }
+  function geSphereTexture() { // the copy of the photo, drawn onto the sphere
+    if (!gs.r) return;
+    if (!gs.tex || gs.tex.image !== $("geCanvas")) {
+      if (gs.tex) gs.tex.dispose();
+      gs.tex = new THREE.CanvasTexture($("geCanvas"));
+      gs.mesh.material.map = gs.tex; gs.mesh.material.needsUpdate = true;
+    }
+    gs.tex.needsUpdate = true;
+    geSphereRender();
+  }
+  function geSetView(mode, remember = true) {
+    if (mode === "sphere" && !geSphereInit()) mode = "flat"; // no 3D on this device
+    gs.mode = mode;
+    $("geViewToggle").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === mode));
+    $("geSphere").style.display = mode === "sphere" ? "" : "none";
+    $("geStripWrap").style.display = mode === "sphere" ? "none" : "";
+    if (mode === "sphere") geSphereTexture();
+    if (remember) try { localStorage.setItem("forward360.geView", mode); } catch (_) {}
+  }
+  $("geViewToggle").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) geSetView(b.dataset.v); });
+  $("geSphereReset").addEventListener("click", () => { gs.yaw = 0; gs.pitch = 0; gs.fov = 90; geSphereRender(); });
+  async function geLoadPreview(url) {
+    ge.src = null;
+    $("geCanvas").style.display = "none";
+    if (!geSingle()) return;
+    const token = ge.previewToken = {}, live = () => ge.previewToken === token;
+    const ph = ge.photos[0];
+    const show = c => {
+      if (!live()) return;
+      ge.src = c; geDrawPreview(); $("geViewToggle").style.display = "";
+      let v = "flat"; try { v = localStorage.getItem("forward360.geView") || "flat"; } catch (_) {}
+      if (v === "sphere") geSetView("sphere", false); // the view used last time
+    };
+    const fromImage = img => { // a 2:1 copy, small enough to redraw quickly; throws if the pixels can't be read
+      const w = Math.min(GE_PREVIEW_W, img.naturalWidth || img.width || GE_PREVIEW_W), h = Math.round(w / 2);
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const cx = c.getContext("2d"); cx.drawImage(img, 0, 0, w, h); cx.getImageData(0, 0, 1, 1);
+      return c;
+    };
+    const loadImg = (src, cors) => new Promise((res, rej) => {
+      const img = new Image(); if (cors) img.crossOrigin = "anonymous";
+      img.onload = () => res(img); img.onerror = () => rej(new Error("didn't load")); img.src = src;
+    });
+    // 1. The original, prepared the way it was for publishing (centred on the forward view, and levelled)
+    try { const c = await geFromOriginal(ph.photoId.id); if (c) return show(c); } catch (e) {}
+    if (!live()) return;
+    // 2. Google's thumbnail
+    if (url) { try { return show(fromImage(await loadImg(url, true))); } catch (e) {} }
+    if (!live()) return;
+    // 3. The desktop helper fetches it instead
+    if (url && !HOSTED && /^https?:$/.test(location.protocol)) {
+      try {
+        const st = await (await fetch("/api/status")).json();
+        const r = await fetch(`/api/thumb?url=${encodeURIComponent(url)}`, { headers: { "X-Token": st.token } });
+        if (!r.ok) throw new Error(r.status);
+        const obj = URL.createObjectURL(await r.blob());
+        try { return show(fromImage(await loadImg(obj, false))); } finally { URL.revokeObjectURL(obj); }
+      } catch (e) {}
+    }
+  }
+  // The original photo, if it's loaded and was published from here: redrawn small, the way publishing prepared it
+  async function geFromOriginal(id) {
+    const p = state.photos.find(q => q.gsvPhotoId === id && q.file);
+    if (!p) return null;
+    let rec = null;
+    for (const run of gsv.log.runs) { rec = run.photos.find(r => r.photoId === id); if (rec) break; }
+    const bitmap = await createImageBitmap(p.file);
+    const w = Math.min(GE_PREVIEW_W, bitmap.width), h = Math.round(w / 2);
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const cx = c.getContext("2d");
+    // Publishing centres the forward view when the photo is re-saved: the record shows it when the heading
+    // Google was given matches the forward view (both turn together if the direction is fixed later)
+    const centred = rec && rec.resaved && typeof rec.heading === "number" && typeof rec.forward === "number" && Math.abs(norm180(rec.heading - rec.forward)) < 1;
+    const shift = centred ? Math.round((norm180(p.yawOffset || 0) / 360) * w) : 0;
+    cx.drawImage(bitmap, shift, 0, w, h);
+    if (shift) cx.drawImage(bitmap, shift > 0 ? shift - w : shift + w, 0, w, h);
+    bitmap.close();
+    if (levelActive(p)) applyLevel(cx, w, h, p.level, (shift / w) * 2 * Math.PI);
+    return c;
+  }
+  function geDrawPreview() {
+    if (!ge.src) return;
+    const cv = $("geCanvas"), w = ge.src.width, h = ge.src.height;
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const cx = cv.getContext("2d");
+    cx.drawImage(ge.src, 0, 0);
+    cv.style.display = "block";
+    if (gs.mode === "sphere") geSphereTexture();
+  }
+
   $("geResetPos").addEventListener("click", () => { if (geSingle()) { ge.pos = photoLatLng(ge.photos[0]).slice(); geUpdate(); ge.map.panTo(ge.pos); } });
   function geClose() {
     $("gsvEditModal").classList.remove("open");
@@ -11156,7 +11462,9 @@ ${pts}
     await gsvSaveLog();
     let msg = ok.length ? `✓ Saved ${ok.length} photo${ok.length > 1 ? "s" : ""} to Google. It can take a while to show in Google Maps.` : "";
     if (busy) msg += ` ${busy} photo${busy > 1 ? "s are" : " is"} still being processed by Google, so ${busy > 1 ? "they" : "it"} couldn't be changed yet. Try again later.`;
-    if (failed.length) msg += ` Google refused ${failed.length}: ${failed[0]}`;
+    if (failed.length) msg += /PhotoSequence/i.test(failed[0])
+      ? ` Google refused ${failed.length}: it's part of a blue line, and Google doesn't allow changes to those.`
+      : ` Google refused ${failed.length}: ${failed[0]}`;
     geClose();
     gsv.list = null; await gsvFetchList(true); gsvRenderPhotos();
     $("gsvListInfo").textContent = msg.trim();
