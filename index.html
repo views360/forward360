@@ -105,6 +105,10 @@
     .ic-edit, .icon-btn.ic-edit { color: #fbbf24; }
     .ic-save, .icon-btn.ic-save { color: #34d399; }
     .ic-gsv  { color: #fb923c; }
+    /* The My Street View uploads icon, the same as the toolbar's, wherever the name appears in text */
+    .up-ic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.22em; margin-right: 0.25em; background-color: #fb923c;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z'/%3E%3Ccircle cx='8' cy='12.7' r='1.6'/%3E%3Cpath d='M15 6h6.5M15 11h6.5M16.5 16h5'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z'/%3E%3Ccircle cx='8' cy='12.7' r='1.6'/%3E%3Cpath d='M15 6h6.5M15 11h6.5M16.5 16h5'/%3E%3C/svg%3E") center / contain no-repeat; }
     .ic-help, .icon-btn.ic-help { color: #e5e7eb; }
     .icon-btn:hover:not(:disabled) { border-color: currentColor; }
     .inl { display: inline-flex; vertical-align: -3px; }
@@ -557,6 +561,9 @@
     #levelGuide .lg-v { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed rgba(125, 211, 252, .6); }
     #nadirPanel h4 { cursor: move; touch-action: none; user-select: none; margin: -12px -14px 8px; padding: 10px 14px 6px; position: sticky; top: -12px; z-index: 1; background: rgb(23, 26, 33); border-radius: 10px 10px 0 0; }
     #nadirPanel.moved { position: fixed; right: auto; max-height: calc(100vh - 20px); }
+    #labelPanel h4, #levelPanel h4 { cursor: move; touch-action: none; user-select: none; margin: -12px -14px 8px; padding: 10px 14px 6px; position: sticky; top: -12px; z-index: 1; background: rgb(23, 26, 33); }
+    #labelPanel.moved, #levelPanel.moved { position: fixed; right: auto; max-height: calc(100vh - 20px); }
+    #labelPanel h4 .drag-hint, #levelPanel h4 .drag-hint { font-weight: 400; font-size: 11px; color: var(--muted); margin-left: 6px; }
     #nadirPanel h4 .drag-hint { font-weight: 400; font-size: 11px; color: var(--muted); margin-left: 6px; }
     #nadirPanel h4 {  font-size: 13.5px; color: #fdba74; display: flex; justify-content: space-between; align-items: center; }
     #nadirPanel .modal-x { position: static; }
@@ -895,7 +902,7 @@
       .sv-arrow-btn svg { width: 44px; height: 25px; }
       #aimPrompt { width: calc(100% - 100px); font-size: 12.5px; }
       #nadirPanel, #levelPanel, #labelPanel { left: 8px; right: 8px; width: auto; top: 8px; max-height: calc(100% - 16px); }
-      #nadirPanel.moved { width: calc(100vw - 16px); max-height: 70vh; }
+      #nadirPanel.moved, #labelPanel.moved, #levelPanel.moved { width: calc(100vw - 16px); max-height: 70vh; }
       #dirInfo { width: calc(100% - 20px); font-size: 12px; max-height: calc(100% - 70px); overflow-y: auto; }
       .empty-state { padding: 16px; font-size: 13px; }
 
@@ -981,6 +988,13 @@
     #vxModal:not(.goal-studio) .so { display: none !important; }
     .vx-hand { margin: 6px 0 0 24px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; display: grid; gap: 6px; }
     .vx-hand input[type="datetime-local"] { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font-size: 12.5px; color-scheme: dark; }
+    .vx-batch-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .vx-batch-table th, .vx-batch-table td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .vx-batch-table td:first-child { max-width: 240px; overflow-wrap: anywhere; }
+    .vx-batch-table select { max-width: 220px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 2px 4px; }
+    .vx-batch-table .vb-status.ok { color: #4ade80; } .vx-batch-table .vb-status.bad { color: #f87171; }
+    .vx-batch-table .vb-status.busy { color: #f97316; font-weight: 700; } .vx-batch-table .vb-status.skip { color: var(--muted); }
+    .vx-batch-table .vb-status.warn { color: #fbbf24; }
     .vx-sync { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; }
     @media (max-width: 900px) { .vx-sync { grid-template-columns: 1fr; } }
     .vx-sync-frame { position: relative; aspect-ratio: 2 / 1; background: #000; border-radius: 8px; overflow: hidden; }
@@ -1227,7 +1241,7 @@
   <div class="toolbar-group" id="toolbar" role="toolbar" aria-label="Main tools">
     <label class="file-btn icon-btn ic-file with-label" title="Load 360° JPGs (one photo or a whole sequence), or Insta360 .insp photos" aria-label="Load 360° JPGs"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg><span class="ib-label">Load</span><input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg,.insp,.json,application/json" multiple /></label>
     <button id="extractVideoBtn" class="icon-btn ic-file" title="360° video + GPX: extract JPGs, or prep a blue line for Street View" aria-label="Video and GPX: extract JPGs or prep a blue line"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></button>
-    <button id="routeMakerBtn" class="icon-btn ic-file" title="Make a GPX route: draw it on a map, set its start and moving time, and save it as a .gpx" aria-label="Make a GPX route"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="5.5" r="2.2"/><path d="M6.8 17c3-1.5 2.5-5 5.5-5.5s4.5-2 5.4-4.6" stroke-dasharray="2.2 2.2"/></svg></button>
+    <button id="routeMakerBtn" class="icon-btn ic-file" title="Make or edit a GPX file: draw a route on a map, or open a GPX to change it, set its start and moving time, and save it as a .gpx" aria-label="Make or edit a GPX file"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="5.5" r="2.2"/><path d="M6.8 17c3-1.5 2.5-5 5.5-5.5s4.5-2 5.4-4.6" stroke-dasharray="2.2 2.2"/></svg></button>
     <span class="tb-sep" aria-hidden="true"></span>
     <button id="prevPhotoBtn" class="icon-btn ic-nav" disabled title="Previous photo (←)" aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button id="nextPhotoBtn" class="icon-btn ic-nav" disabled title="Next photo (→)" aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1248,7 +1262,7 @@
       <button data-proxy="projectInput"><span class="am-ic">📂</span>Open project</button>
       <button data-proxy="saveProjectBtn"><span class="am-ic">💾</span>Save project</button>
       <div class="am-h">GPX</div>
-      <button data-proxy="routeMakerBtn"><span class="am-ic ic-file"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="5.5" r="2.2"/><path d="M6.8 17c3-1.5 2.5-5 5.5-5.5s4.5-2 5.4-4.6" stroke-dasharray="2.2 2.2"/></svg></span>Make a GPX route</button>
+      <button data-proxy="routeMakerBtn"><span class="am-ic ic-file"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="5.5" r="2.2"/><path d="M6.8 17c3-1.5 2.5-5 5.5-5.5s4.5-2 5.4-4.6" stroke-dasharray="2.2 2.2"/></svg></span>Make or edit a GPX file</button>
       <div class="am-h">Move and edit</div>
       <button data-proxy="prevPhotoBtn"><span class="am-ic ic-nav"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>Previous photo</button>
       <button data-proxy="nextPhotoBtn"><span class="am-ic ic-nav"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>Next photo</button>
@@ -1364,7 +1378,7 @@
       </div>
     </div>
     <div id="levelPanel" role="dialog" aria-labelledby="levelTitle">
-      <h4><span id="levelTitle">⊟ Level the horizon</span><button class="modal-x" id="levelClose" title="Close" aria-label="Close level the horizon">✕</button></h4>
+      <h4 title="Drag to move"><span><span id="levelTitle">⊟ Level the horizon</span><span class="drag-hint">⠿ drag to move</span></span><button class="modal-x" id="levelClose" title="Close" aria-label="Close level the horizon">✕</button></h4>
       <div style="margin:0 0 6px;">Straightens a photo that leans. Look at the horizon, or the edge of a building, and line it up with the dashed guides.</div>
       <div class="nadir-row"><span style="width:80px;">Lean</span><input type="range" id="levelRoll" min="-20" max="20" step="0.1" value="0" aria-label="Lean left or right" /><input type="number" id="levelRollNum" step="0.1" min="-20" max="20" class="level-num" aria-label="Lean in degrees" /></div>
       <div class="nadir-row"><span style="width:80px;">Tilt</span><input type="range" id="levelPitch" min="-20" max="20" step="0.1" value="0" aria-label="Tilt forward or back" /><input type="number" id="levelPitchNum" step="0.1" min="-20" max="20" class="level-num" aria-label="Tilt in degrees" /></div>
@@ -1373,8 +1387,9 @@
       <p class="nadir-note">Shown in the viewer now and added when you save or publish; your original files aren't changed. Level a photo before adding blurred areas to it.</p>
     </div>
     <div id="labelPanel" role="dialog" aria-labelledby="labelTitle">
-      <h4><span id="labelTitle">🏷 Information panel</span><button class="modal-x" id="labelClose" title="Close" aria-label="Close information panel">✕</button></h4>
+      <h4 title="Drag to move"><span><span id="labelTitle">🏷 Information panel</span><span class="drag-hint">⠿ drag to move</span></span><button class="modal-x" id="labelClose" title="Close" aria-label="Close information panel">✕</button></h4>
       <div style="margin:0 0 6px;">A short caption painted into this photo, like a sign set into the ground in front of you, so people who look down see what this place is.</div>
+      <div class="nadir-row" id="labelTabs" style="gap:6px;"></div>
       <textarea id="labelText" rows="3" maxlength="240" placeholder="For example: Forest School Classroom. Outdoor lessons for all ages." aria-label="Panel text"></textarea>
       <div class="nadir-row"><span>Text size</span><select id="labelSize"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select>
         <input type="color" id="labelFg" value="#ffffff" aria-label="Text colour" title="Text colour" /></div>
@@ -1385,7 +1400,7 @@
       <div class="nadir-row"><span>Direction</span><input type="range" id="labelDir" min="-180" max="180" step="1" value="0" aria-label="Direction of the panel" /><span id="labelDirLabel" style="min-width:58px;text-align:right;"></span></div>
       <div class="nadir-row"><span>Below the horizon</span><input type="range" id="labelPitch" min="46" max="80" step="1" value="55" aria-label="How far below the horizon" /><span id="labelPitchLabel" style="min-width:34px;text-align:right;"></span></div>
       <p class="nadir-note" id="labelPlaceNote" style="margin-top:0;"></p>
-      <div class="nadir-row"><button id="labelLook">👇 Look at it</button><button id="labelOpenDown" title="Sets this photo's forward view to tilt down to the panel, so its Open links start looking at it. Google Maps may still open level">Open looking at it</button><button id="labelRemove">Remove panel</button></div>
+      <div class="nadir-row"><button id="labelLook">👇 Look at it</button><button id="labelOpenDown" title="Sets this photo's forward view to tilt down to the panel, so its Open links start looking at it. Google Maps may still open level">Open looking at it</button><button id="labelRemove">Remove this panel</button></div>
       <p class="nadir-note">Shown in the viewer now and painted in when you save or publish; your original files aren't changed. Google allows added text only in the bottom (or top) quarter of a 360° photo, so the panel always stays at least 45° below the horizon. Keep it short and about the place.</p>
     </div>
     <div id="nadirPanel" role="dialog" aria-labelledby="nadirTitle">
@@ -1579,10 +1594,10 @@
         <p>If the video already has the frame rate you choose, plays at real speed, has GPS from start to end, and you haven't chosen colour changes, a nadir patch, a smaller picture size or parts, Forward360 copies it as it is instead of making it again. That's much quicker, and nothing is lost. The settings summary says when this happens.</p>
         <p>A time-lapse is made the way Google has accepted 11K time-lapses: slowed to real speed with the x265 encoder at quality 18 (preset medium), with FFmpeg's own keyframe spacing and no 360° tag added. Forward360 makes it at 1 fps or more, even when the camera took a frame only every 2 seconds: each frame is then shown twice.</p>
         <p>Large videos keep their full size, including 8K and 11K. Above 8K the app uses the x265 software encoder (HEVC, H.265), which is slower, so allow extra time for long videos. For a video larger than 4K, <strong>Picture size</strong> (next to the frame rate) can make it smaller instead: 8K (7680×3840), 5.7K (5760×2880) or 4K (3840×1920), whichever are smaller than the video. It's smaller and quicker to make, with less detail. If Google keeps turning down a full-size video, try a smaller size to see whether the size is the problem. The report and your upload records note the size used.</p>
-        <p><strong>🌍 Publish it straight from Forward360.</strong> The finished screen has <strong>Publish this blue line to Street View</strong>. After you sign in to Google, the video is uploaded with its cleaned GPS track and start time. Google then processes it, which can take from minutes to days. The screen checks its progress while it's open, and <strong>📋 My Street View uploads › 🎞️ Blue line videos</strong> shows every blue line on your account. If Google's processing fails, you see what Google reports (often only a general code such as <em>FAILED_TO_REFINE_POSITIONS</em> or <em>GPS_DATA_GAP</em>) with some suggestions for what else to try. Big videos take a while: the upload shows how long is left at your connection's speed. Google's sign-in lasts about an hour, so for an upload longer than that you're asked to <strong>Continue with Google</strong> before the last step, and the video is never sent twice; if the last step still fails, <strong>Finish publishing</strong> retries it without uploading again. To remove a published blue line, use <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">Street View Studio</a>.</p>
-        <p><strong>🗺️ Finding a blue line.</strong> In 📋 My Street View uploads, <strong>Find by area</strong> opens a map: move and zoom it to where the blue line runs, and only blue lines passing through that area are listed. You can also type a page number to jump straight to it.</p>
+        <p><strong>🌍 Publish it straight from Forward360.</strong> The finished screen has <strong>Publish this blue line to Street View</strong>. After you sign in to Google, the video is uploaded with its cleaned GPS track and start time. Google then processes it, which can take from minutes to days. The screen checks its progress while it's open, and <strong><span class="up-ic" aria-hidden="true"></span>My Street View uploads › 🎞️ Blue line videos</strong> shows every blue line on your account. If Google's processing fails, you see what Google reports (often only a general code such as <em>FAILED_TO_REFINE_POSITIONS</em> or <em>GPS_DATA_GAP</em>) with some suggestions for what else to try. Big videos take a while: the upload shows how long is left at your connection's speed. Google's sign-in lasts about an hour, so for an upload longer than that you're asked to <strong>Continue with Google</strong> before the last step, and the video is never sent twice; if the last step still fails, <strong>Finish publishing</strong> retries it without uploading again. To remove a published blue line, use <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">Street View Studio</a>.</p>
+        <p><strong>🗺️ Finding a blue line.</strong> In <span class="up-ic" aria-hidden="true"></span>My Street View uploads, <strong>Find by area</strong> opens a map: move and zoom it to where the blue line runs, and only blue lines passing through that area are listed. You can also type a page number to jump straight to it.</p>
         <p><strong>⟂ A tipped or wavy horizon on a blue line.</strong> Google works out the tilt of a blue line's photos itself when it processes the video, and its photos can't be changed afterwards. To fix one, delete it and publish it again: at <strong>Original frame rate</strong> if it wasn't, as the camera's motion data helps Google judge which way is up. Or make it into photos instead (<strong>Photos from video</strong>): photos can be levelled before publishing, and fixed later.</p>
-        <p><strong>↻ Trying again.</strong> Each blue line prep is saved in this browser as you work: the GPX, any track moves and fixes, synced moments, and settings (the video itself isn't kept). Choose the same video again and Forward360 offers to carry on where you left off. If Google rejects a blue line, its row in 📋 My Street View uploads has <strong>↻ Try again at Original</strong> (or <strong>↻ Reopen its prep</strong>): choose the video when asked, and it opens on the last step, ready to make again. If a route keeps failing, <strong>📷 Make photos instead</strong> reopens it set up for linked photos, with its fixed track and synced moments: Google publishes photos it won't take as a blue line, and photos can be levelled and fixed later.</p></div>
+        <p><strong>↻ Trying again.</strong> Each blue line prep is saved in this browser as you work: the GPX, any track moves and fixes, synced moments, and settings (the video itself isn't kept). Choose the same video again and Forward360 offers to carry on where you left off. If Google rejects a blue line, its row in <span class="up-ic" aria-hidden="true"></span>My Street View uploads has <strong>↻ Try again at Original</strong> (or <strong>↻ Reopen its prep</strong>): choose the video when asked, and it opens on the last step, ready to make again. If a route keeps failing, <strong>📷 Make photos instead</strong> reopens it set up for linked photos, with its fixed track and synced moments: Google publishes photos it won't take as a blue line, and photos can be levelled and fixed later.</p></div>
       <div class="hitem" data-k="move track wrong place offset shift gps faulty misplaced drag gpx map relocate spikes jumpy smooth resize scale size too big overshoot degrees minutes rotate turn angle"><h4>🗺️ Move, resize, or turn a misplaced track, and remove spikes</h4><p>Some GPS receivers record a track in the wrong place, and sometimes the wrong size too. Click <strong>🗺️ Check or move the track</strong>: search for where you really were, click <strong>Move the start here</strong>, then drag the orange line until it sits on the path in the satellite view. If the track overshoots, falls short, or points slightly the wrong way, drag the <strong>red end dot</strong> to where you finished: the track resizes and turns around the green start so both ends land where you put them. <strong>Size</strong> and <strong>Turn</strong> fine-tune it (positive turns are clockwise). The times don't change, and the report records what was done.</p>
         <p><strong>🧮 Fix a GPS that got degrees and minutes mixed up</strong> undoes a common GPS fault exactly: the track comes out about 1⅔ times too big (so 60% is the right size) and tens of kilometres away. First search for where you really were and click <strong>📍 Move the start here</strong> to get it into the right area, then click the fix. If that doesn't put it right, line it up by hand.</p>
         <p>Do this before extracting or making the video and GPX. For JPGs you can also do it afterwards: <strong>☰ Menu › Move or resize all photos</strong> does the same for every photo in the app (Ctrl+Z undoes it).</p>
@@ -1603,10 +1618,12 @@
         <li><strong>Step 2 · 📌 Pin moments</strong>, available once there's a route: find a moment you can place, click that spot on the line, and click <strong>Pin</strong>. The blue dot shows where the track currently puts you at that moment.</li>
         <li><strong>💾 Save the route as GPX</strong> downloads the route, timed from the video, to keep or open in other tools.</li></ol>
         <p>Between pinned moments, the speed comes from the video (after <strong>🎞️ Estimate speed changes from the video</strong>), so stops are kept. Pinned moments are places, so they stay put when you edit the route.</p></div>
-      <div class="hitem" data-k="start time length duration hh:mm:ss started timelapse interval route window typed"><h4>⏱ Started and Duration in the route window</h4><p>When the track is timed from the video, the route window shows <strong>Started</strong> and <strong>Duration</strong> under <strong>Recorded as</strong>. <strong>Started</strong> is the same as <strong>Recording started</strong> in the settings, in your computer's time zone: type the right time if the camera's clock was wrong. <strong>Duration</strong> shows how long the track lasts, as hh:mm:ss: the video's length, or for a time-lapse, its frames times the interval set in <strong>Recorded as</strong>. It follows the video and can't be typed here. <strong>💾 Save the route as GPX</strong> saves the track with these times. To make a GPX of any length, use <strong>🧭 Make a GPX route</strong>.</p></div>
-      <div class="hitem" data-k="make gpx route maker draw route gpx.studio no video create gpx file start time length hh:mm:ss speed save gpx fix faulty gpx"><h4>🧭 Make a GPX route (no video needed)</h4><p><strong>☰ Menu › Make a GPX route</strong> draws a route and saves it as a GPX file, as gpx.studio does. It works on the website and the desktop version.</p>
+      <div class="hitem" data-k="start time length duration hh:mm:ss started timelapse interval route window typed"><h4>⏱ Started and Duration in the route window</h4><p>When the track is timed from the video, the route window shows <strong>Started</strong> and <strong>Duration</strong> under <strong>Recorded as</strong>. <strong>Started</strong> is the same as <strong>Recording started</strong> in the settings, in your computer's time zone: type the right time if the camera's clock was wrong. <strong>Duration</strong> shows how long the track lasts, as hh:mm:ss: the video's length, or for a time-lapse, its frames times the interval set in <strong>Recorded as</strong>. It follows the video and can't be typed here. <strong>💾 Save the route as GPX</strong> saves the track with these times. To make a GPX of any length, use <strong>🧭 Make or edit a GPX file</strong>.</p></div>
+      <div class="hitem" data-k="batch several many videos pairs upload publish blue lines all at once queue"><h4>📦 Batch: publish several blue lines as they are <span class="inl">(desktop)</span></h4><p>For videos you expect Google to accept. In 🎞️ <strong>360° video + GPX</strong>, click <strong>Batch: publish several as they are…</strong>, choose all the videos and all their GPX files, and each video is matched to a GPX by file name or by when it was recorded (change any match that's wrong, or choose “no GPX: skip”). Each pair gets a quick check: that the GPX covers the time the video was recorded, that their lengths fit (or that it looks like a time-lapse), and that the route lasts at least 2 minutes. Warnings show in amber; they don't stop anything.</p>
+        <p>Choose one <strong>Frame rate for all</strong> (or the suggestion for each, from its speed), then <strong>▶ Start</strong>. Forward360 makes and uploads each one in turn, with no route checks, colour, nadir patch, smaller picture size or parts; the GPS clean-up and the time-lapse check still happen, as for one video. You can watch each step, and <strong>Stop after this one</strong> finishes the current video and stops. If Google's sign-in runs out, it waits for you to click <strong>🔑 Sign in to carry on</strong>. At the end, the table shows what happened to each; follow them in <span class="up-ic" aria-hidden="true"></span>My Street View uploads, and open any that fail on their own to use every tool.</p></div>
+      <div class="hitem" data-k="make gpx route maker draw route gpx.studio no video create gpx file start time length hh:mm:ss speed save gpx fix faulty gpx"><h4>🧭 Make or edit a GPX file (no video needed)</h4><p><strong>☰ Menu › Make or edit a GPX file</strong> draws a route, or changes a GPX you have, and saves it as a GPX file, as gpx.studio does. <strong>📂 Open a GPX to edit</strong> turns a GPX into points you can drag, with the original as a dashed line underneath and its start and moving time filled in; saving makes a new file, at a steady pace over the moving time. It works on the website and the desktop version.</p>
         <ol><li>Search for the place, then click the map where the route starts and along the way. Each click adds a point to the end. Drag the orange line to bend it there (or click it to add a point without moving it), drag a point to move it, and double-click a point (or select it and click <strong>🗑 Remove point</strong>) to delete it. <strong>↶ Undo</strong> (Ctrl+Z), <strong>〰 Smooth the route (GPS wobble)</strong>, <strong>⇄ Reverse</strong> and <strong>✕ Clear route</strong> are underneath. The start point has a green ring and the end a red one.</li>
-        <li>To fix a faulty GPX, click <strong>📂 Show a GPX underneath</strong>: it's shown as a dashed line to follow, and its start time and length are filled in. <strong>✏️ Use it as the route</strong> turns it into points you can edit, with fewer points along straight stretches.</li>
+        <li>To fix a faulty GPX, click <strong>〰 Show a GPX underneath</strong>: it's shown as a dashed line to follow, and its start time and length are filled in. <strong>✏️ Use it as the route</strong> turns it into points you can edit, with fewer points along straight stretches.</li>
         <li>Set <strong>Started</strong> (your computer's time zone) and <strong>Moving time (hh:mm:ss)</strong>: type only the digits, and the colons are added for you, filling from the right (1530 becomes 00:15:30), and the <strong>average speed</strong> is worked out, in km/h or mph. Or type an <strong>average speed</strong> instead and the moving time is worked out from the distance.</li>
         <li><strong>💾 Save as GPX</strong> saves the file with one point a second, at a steady pace from start to end. Times are stored as UTC, as GPX files use.</li></ol>
         <p>The route is kept in this browser, so it's still there next time you open the window.</p></div>
@@ -1632,13 +1649,14 @@
       <div class="hitem" data-k="arrows street view links"><h4>Arrows</h4><p>Shows or hides the Street View-style arrows to the previous and next photo.</p></div>
       <div class="hitem" data-k="blur privacy face plate oval rectangle"><h4>Blur (faces and number plates)</h4><p>Google doesn't blur photos for you, and a published blur can't be removed, so check carefully. Turn on <strong>Blur</strong> (key <kbd>B</kbd>), choose a rectangle (plates, signs) or an oval (faces) in the bar at the top of the photo, and drag over each one. Click a blurred area to remove it; <strong>Done</strong> (or <kbd>Esc</kbd>) lets you look around again. The blur is added when you save or publish. A device that can't redraw a very large photo won't publish it without its blur.</p></div>
       <div class="hitem" data-k="information panel label caption sign text tour hotspot describe place"><h4>🏷 Information panel</h4><p>Paints a short caption into a photo, like a sign set into the ground in front of you, so people who look down see what this place is (for example, the name of a room in a tour). Click <strong>🏷 Panel</strong> under the viewer (or press I), type the text, and choose the text size and colour, the background colour and how see-through it is, and the border colour and thickness. <strong>Direction</strong> turns it around you (ahead is the forward view), and <strong>Below the horizon</strong> sets how far down it sits.</p>
-        <p>Google allows added text or graphics only in the bottom (or top) quarter of a 360° photo, so the panel always stays at least 45° below the horizon: if a large panel would reach higher, it's moved down for you, and the note says so. <strong>👇 Look at it</strong> turns the viewer to it. <strong>Open looking at it</strong> tilts this photo's forward view down, so its Open links start looking at the panel, though Google Maps may still open it level. The panel is shown in the viewer straight away and painted in when you save or publish; your original files aren't changed. Each photo has its own panel; the style you choose is remembered for the next one.</p></div>
+        <p>Google allows added text or graphics only in the bottom (or top) quarter of a 360° photo, so the panel always stays at least 45° below the horizon: if a large panel would reach higher, it's moved down for you, and the note says so. <strong>👇 Look at it</strong> turns the viewer to it. <strong>Open looking at it</strong> tilts this photo's forward view down, so its Open links start looking at the panel, though Google Maps may still open it level. The panel is shown in the viewer straight away and painted in when you save or publish; your original files aren't changed. The style you choose is remembered for the next panel.</p>
+        <p>A photo can have several panels, for example one facing each path at a junction: <strong>＋ Add another</strong> starts a new one (turned 60° from the last), the <strong>Panel 1</strong>, <strong>Panel 2</strong>… buttons choose which to edit, and <strong>Remove this panel</strong> deletes the one chosen. Drag the window by its title bar to move it out of the way of the photo; Level the horizon and the nadir patch windows move the same way.</p></div>
       <div class="hitem" data-k="level horizon lean tilt straighten roll"><h4>⊟ Level the horizon</h4><p>Straightens a photo that leans. Click <strong>⊟ Level</strong> (key <kbd>L</kbd>) and line the horizon or a building edge up with the dashed guides using <strong>Lean</strong>; look to the side and use <strong>Tilt</strong> if needed. <strong>Use for all photos</strong> applies the same correction to every photo. The photo is redrawn when you save or publish. Level before blurring.</p></div>
       <div class="hitem" data-k="colour color vivid sharpen sharpness"><h4>🎨 Colour and sharpness</h4><p>Corrects colours that came out too vivid and sharpens fine detail, for this photo or all of them (key <kbd>C</kbd>). See <a href="#help-colour" data-help-jump="help-colour">Colour and sharpness</a>.</p></div>
       <div class="hitem" data-k="metadata exif xmp gps info"><h4>🔍 Metadata</h4><p>Shows the position, direction, and other data saved in the photo file.</p></div>
       <div class="hitem" data-k="nadir logo tripod cap patch disc"><h4>Nadir patch</h4><p>Covers the tripod or pole at the bottom of the photo with your logo or a plain disc. The <strong>Nadir</strong> switch turns it on (its settings open); <strong>⚙</strong> opens the settings again. Choose a logo (a round PNG with a transparent background works best), disc colour, size, which way the logo faces (direction of travel, north, or any angle), and all photos or just one. <strong>👇 Look down to check</strong>; drag the panel by its title to move it. Google allows a logo in the bottom quarter (or the top, not both). Very large photos may be too big to redraw on a phone.</p></div>
       <div class="hitem" data-k="nadir blue line video logo pole patch"><h4>Nadir patch on a blue line</h4><p>In the blue line settings, tick <strong>Nadir patch › Cover the pole or tripod</strong> to add the same logo or plain disc to every frame of the video. It uses the same logo, disc colour and size as the photo patch, and you can change them there or in the blue line settings. In a video, the top of the logo faces the centre of the picture. It isn’t added at <strong>Frame rate › Original</strong>, which copies the video unchanged.</p></div>
-      <div class="hitem" data-k="upload check traffic light risk history turned down inaccurate gps short 2 minutes learn"><h4>🚦 Upload check</h4><p>Before you make a blue line, the last step shows an <strong>Upload check</strong>: green (good to go), amber (some risk) or red (likely to be turned down), with the reasons. It looks for what’s known to make Google turn blue lines down: a route (or part) under 2 minutes, gaps or jumps in the GPS, a struggling GPS, long stops, speeds too fast for the frame rate, and very short distances.</p><p><strong>From your history:</strong> it also compares the new blue line with ones you’ve uploaded before (time-lapse or not, under 2 minutes, joined clips, frame rate, Original) and says how those turned out, such as “Your uploads under 2 minutes: 0 of 6 published”. A poor record raises the colour. Outcomes are learned each time you open 📋 My Street View uploads › Blue line videos, for the uploads shown, so look through the pages now and then. It learns only from blue lines uploaded with Forward360.</p></div>
+      <div class="hitem" data-k="upload check traffic light risk history turned down inaccurate gps short 2 minutes learn"><h4>🚦 Upload check</h4><p>Before you make a blue line, the last step shows an <strong>Upload check</strong>: green (good to go), amber (some risk) or red (likely to be turned down), with the reasons. It looks for what’s known to make Google turn blue lines down: a route (or part) under 2 minutes, gaps or jumps in the GPS, a struggling GPS, long stops, speeds too fast for the frame rate, and very short distances.</p><p><strong>From your history:</strong> it also compares the new blue line with ones you’ve uploaded before (time-lapse or not, under 2 minutes, joined clips, frame rate, Original) and says how those turned out, such as “Your uploads under 2 minutes: 0 of 6 published”. A poor record raises the colour. Outcomes are learned each time you open <span class="up-ic" aria-hidden="true"></span>My Street View uploads › Blue line videos, for the uploads shown, so look through the pages now and then. It learns only from blue lines uploaded with Forward360.</p></div>
       <div class="hitem f360-desktop-only" data-k="update new version download latest"><h4>Updates (desktop version)</h4><p>Once a day, when it starts, the desktop version asks the Forward360 website which version is current. If there’s a newer one, a note in the bottom-left corner offers the download. Nothing about you or your photos is sent: it only fetches a small file with the version number. The website version is always up to date. <button id="f360CheckUpdate">Check now</button></p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
     </section>
@@ -1774,6 +1792,12 @@
     <button type="button" id="vxMaxBtn" class="vx-max-btn" title="Make this window fill the screen (or drag its bottom-right corner to resize it)" aria-label="Make this window bigger">⤢</button>
     <button type="button" id="vxXBtn" class="win-x" title="Close" aria-label="Close">✕</button>
     <h2 id="vxTitle">🎬 Extract geotagged frames from a 360° video</h2>
+    <div class="vx-blue-offer" id="vxBatchBar" style="display:none;margin:0 0 10px;">
+      <div class="vx-inline" style="flex-wrap:wrap;gap:6px 10px;"><strong>📦 Batch</strong> <span id="vxBatchNow"></span></div>
+      <div class="vx-inline" style="flex-wrap:wrap;gap:6px 10px;margin-top:4px;"><span class="busy-watch" id="vxBatchState"></span>
+        <button class="primary" id="vxBatchSignin" style="display:none;">🔑 Sign in to carry on</button>
+        <button id="vxBatchStop" title="Finishes the video being worked on now, then stops">Stop after this one</button></div>
+    </div>
 
     <div class="vx-step" id="vxStepCheck">
       <div id="vxCheckMsg"><p>Checking for FFmpeg…</p></div>
@@ -1799,6 +1823,8 @@
       </div>
       <p class="vx-note">To join consecutive clips of one recording (for example _007 and _008, where the camera split a long recording), choose all the videos at once, and if each clip has its own GPX, choose all those GPX files at once too. In the file window, click the first file, then hold <strong>Ctrl</strong> (Windows) or <strong>⌘ Cmd</strong> (Mac) and click each of the others. (Or click the first and <strong>Shift</strong>+click the last to take every clip in between.) The videos are joined in name order without re-encoding, and the GPX files become one track in time order. With one GPX per clip, any wait between clips is taken out of the track to match the joined video; each clip must start where the one before ended.</p>
       <p class="vx-note">The video is copied to a temporary folder on this computer so FFmpeg can read it. Nothing is sent over the internet.</p>
+      <div class="vx-blue-offer" style="margin-top:10px;"><strong>📦 Several videos ready to go?</strong> <button id="vxBatchOpen" title="Choose several videos and their GPX files, and publish them to Street View one after another as they are">Batch: publish several as they are…</button>
+        <div class="vx-note" style="margin-top:4px;">For videos you expect Google to accept: each is published with its GPX as it is, at one frame rate for all. If one fails, open it here on its own to use every tool.</div></div>
       <div class="vx-blue-offer" id="vxResumeBox" style="display:none;margin-top:10px;">
         <label class="vx-inline" style="cursor:pointer;align-items:flex-start;gap:8px;"><input type="checkbox" id="vxResume" checked style="margin-top:3px;" /> <span id="vxResumeText"></span></label>
         <div style="margin-top:6px;"><button id="vxResumeForget" title="Deletes this video's saved prep from this browser, so it starts afresh">🗑 Forget this saved prep</button> <span class="vx-note" style="margin:0;">Untick the box to start afresh just this once.</span></div>
@@ -1807,6 +1833,19 @@
       <div class="modal-footer"><span></span>
         <span class="vx-buttons"><button id="vxPickCancel">Cancel</button><button class="primary" id="vxPickNext" disabled>Next</button></span>
       </div>
+    </div>
+
+    <div class="vx-step" id="vxStepBatch">
+      <p>Publish several blue lines to Street View in one run, one after another, each video with its GPX, <strong>as they are</strong>: no route checks or tracing, colour, nadir patch, smaller picture size or parts. The GPS clean-up and the time-lapse check still happen, as for one video. If one fails, open it on its own afterwards to use every tool.</p>
+      <div class="vx-pick"><label class="file-btn" title="Choose all the videos to publish">🎞️ Choose videos…<input type="file" id="vxBatchVideos" multiple accept="video/mp4,video/quicktime,.mp4,.mov" /></label><span id="vxBatchVideosName" class="vx-filename">No videos chosen</span></div>
+      <div class="vx-pick"><label class="file-btn" title="Choose the GPX files for those videos, all at once">📍 Choose GPX files…<input type="file" id="vxBatchGpx" multiple accept=".gpx,application/gpx+xml" /></label><span id="vxBatchGpxName" class="vx-filename">No GPX chosen</span></div>
+      <p class="vx-note">Each video is matched to a GPX by file name, or by when it was recorded, then given a quick check: that the GPX covers the time the video was recorded, that their lengths fit (or that it looks like a time-lapse), and that the route lasts at least 2 minutes. Check the matches, and change any that are wrong.</p>
+      <div class="vx-inline" style="margin:6px 0;"><label for="vxBatchFps">Frame rate for all</label>
+        <select id="vxBatchFps"><option value="auto">Suggested for each, from its speed</option><option value="1">1 fps · walking</option><option value="3">3 fps · slow cycling or a boat</option><option value="5">5 fps · cycling or a faster boat</option><option value="7">7 fps · driving</option><option value="orig">Original · video unchanged (time-lapses use the suggestion)</option></select></div>
+      <div style="max-height:320px;overflow:auto;"><table class="vx-batch-table" id="vxBatchTable"></table></div>
+      <p class="vx-error" id="vxBatchError"></p>
+      <div class="modal-footer"><span class="vx-note" id="vxBatchSum" style="margin:0;"></span>
+        <span class="vx-buttons"><button id="vxBatchBack">Back</button><button class="primary" id="vxBatchStart" disabled>▶ Start</button></span></div>
     </div>
 
     <div class="vx-step" id="vxStepLoad">
@@ -2354,12 +2393,13 @@
   <div class="modal wide vx-resizable">
     <button type="button" id="rmMaxBtn" class="vx-max-btn" title="Make this window fill the screen (or drag its bottom-right corner to resize it)" aria-label="Make this window bigger">⤢</button>
     <button type="button" id="rmXBtn" class="win-x" title="Close" aria-label="Close">✕</button>
-    <h2 id="rmTitle">🧭 Make a GPX route</h2>
-    <p class="vx-note" style="margin-top:0;">Click the map where the route starts, then along the way: each click adds a point to the end. Drag the line to bend it (or click it to add a point), drag a point to move it, and double-click a point to remove it. Give the route a start time and a moving time, then save it as a GPX file. No video is needed.</p>
+    <h2 id="rmTitle">🧭 Make or edit a GPX file</h2>
+    <p class="vx-note" style="margin-top:0;">To change a GPX you have, click <strong>📂 Open a GPX to edit</strong>. To make a new one, click the map where the route starts, then along the way: each click adds a point to the end. Drag the line to bend it (or click it to add a point), drag a point to move it, and double-click a point to remove it. Give the route a start time and a moving time, then save it as a GPX file. No video is needed.</p>
     <form class="vx-inline" id="rmSearch" style="margin-bottom:6px;flex-wrap:wrap;">
       <input type="search" id="rmQuery" placeholder="Search for a place" style="flex:1;min-width:180px;" aria-label="Search for a place" />
       <button type="submit">🔍 Search</button>
-      <input type="file" id="rmGuideFile" accept=".gpx,application/gpx+xml" style="display:none;" /><button type="button" id="rmGuideBtn" title="Show a GPX file on the map as a faint dashed line, to follow or to use as the route">📂 Show a GPX underneath</button>
+      <input type="file" id="rmOpenFile" accept=".gpx,application/gpx+xml" style="display:none;" /><button type="button" id="rmOpenBtn" title="Open a GPX file to change it: its route becomes points you can drag, with the original shown as a dashed line underneath, and its start and moving time filled in">📂 Open a GPX to edit</button>
+      <input type="file" id="rmGuideFile" accept=".gpx,application/gpx+xml" style="display:none;" /><button type="button" id="rmGuideBtn" title="Show a GPX file on the map as a faint dashed line, to follow or to use as the route">〰 Show a GPX underneath</button>
       <button type="button" id="rmGuideUse" style="display:none;" title="Copies the dashed route into points you can edit, with fewer points along straight stretches">✏️ Use it as the route</button>
     </form>
     <p class="vx-error" id="rmError" style="margin:0 0 6px;"></p>
@@ -2401,7 +2441,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "5.12", F360_VERSION_DATE = "29 December 2026";
+const F360_VERSION = "5.15", F360_VERSION_DATE = "29 December 2026";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -4289,7 +4329,7 @@ function initForwardViews(photos, trustSaved) {
 const undoStack = [];
 function pushUndo(label) {
   if (!state.photos.length) return;
-  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified, blurs: (p.blurs || []).slice(), skip: !!p.skip, level: p.level ? { ...p.level } : null, colour: p.colour || null, label: p.label ? { ...p.label } : null })) });
+  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified, blurs: (p.blurs || []).slice(), skip: !!p.skip, level: p.level ? { ...p.level } : null, colour: p.colour || null, labels: labelsOf(p).map(l => ({ ...l })) })) });
   if (undoStack.length > 100) undoStack.shift();
   updateUndoBtn();
 }
@@ -4316,7 +4356,7 @@ function undoLast() {
   if (!u) return;
   u.items.forEach(it => {
     if (!state.photos.includes(it.p)) return;
-    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified, blurs: it.blurs, skip: it.skip, level: it.level, colour: it.colour, label: it.label });
+    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified, blurs: it.blurs, skip: it.skip, level: it.level, colour: it.colour, labels: it.labels });
   });
   refreshAfterBulkChange();
   updateUndoBtn();
@@ -4350,7 +4390,7 @@ const round6 = v => (v === null || v === undefined || !isFinite(v)) ? null : Mat
 function photoRecord(p) {
   return { name: p.name, size: p.file && p.file.size ? p.file.size : null, lat: round6(p.lat), lon: round6(p.lon),
            heading: round6(p.heading), yawOffset: round6(p.yawOffset || 0), viewPitch: Math.round(p.viewPitch || 0),
-           ...(p.blurs && p.blurs.length ? { blurs: p.blurs } : {}), ...(p.skip ? { skip: true } : {}), ...(levelActive(p) ? { level: p.level } : {}), ...(lookActive(p.colour) ? { colour: p.colour } : {}), ...(labelActive(p) ? { label: p.label } : {}) };
+           ...(p.blurs && p.blurs.length ? { blurs: p.blurs } : {}), ...(p.skip ? { skip: true } : {}), ...(levelActive(p) ? { level: p.level } : {}), ...(lookActive(p.colour) ? { colour: p.colour } : {}), ...(labelActive(p) ? { labels: labelsOf(p).filter(labelShown) } : {}) };
 }
 function readAutosave() {
   try { const d = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || "null"); return d && d.entries ? d : { entries: {} }; }
@@ -4376,7 +4416,7 @@ const recordDiffers = (p, e) =>
   Math.round(p.viewPitch || 0) !== Math.round(e.viewPitch || 0) ||
   JSON.stringify(p.blurs || []) !== JSON.stringify(e.blurs || []) || !!p.skip !== !!e.skip || JSON.stringify(levelActive(p) ? p.level : null) !== JSON.stringify(e.level || null) ||
   JSON.stringify(lookActive(p.colour) ? p.colour : null) !== JSON.stringify(e.colour || null) ||
-  JSON.stringify(labelActive(p) ? p.label : null) !== JSON.stringify(e.label || null);
+  JSON.stringify(labelActive(p) ? labelsOf(p).filter(labelShown) : null) !== JSON.stringify(e.labels || (e.label ? [e.label] : null));
 function applyRecord(p, e) {
   if (e.lat !== null && e.lon !== null && e.lat !== undefined) { p.lat = e.lat; p.lon = e.lon; }
   if (e.heading !== null && e.heading !== undefined) p.heading = norm360(e.heading);
@@ -4386,7 +4426,7 @@ function applyRecord(p, e) {
   p.skip = !!e.skip;
   p.level = e.level ? { ...e.level } : null;
   p.colour = e.colour ? Grade.sanitise(e.colour) : null;
-  p.label = e.label && e.label.text ? { ...e.label } : null;
+  p.labels = (e.labels || (e.label ? [e.label] : [])).filter(labelShown).map(l => ({ ...l })); delete p.label;
   p.modified = true;
 }
 let restoreOffer = null;
@@ -4947,7 +4987,14 @@ function showAlignToast(msg, note) {
   const LABEL_SIZE_DEG = { s: 1.6, m: 2.2, l: 3.0, xl: 4.0 };   // text height, in degrees of the view
   const LABEL_BORDER = { none: 0, thin: 0.08, medium: 0.16, thick: 0.28 }; // in text heights
   const LABEL_LIMIT = -45.5;                                       // the panel's top edge stays below this
-  const labelActive = p => !!(p && p.label && p.label.text && p.label.text.trim());
+  // A photo can have several panels: photo.labels = [...]. (An older single photo.label is moved into the list.)
+  function labelsOf(p) {
+    if (!p) return [];
+    if (p.label) { p.labels = [...(p.labels || []), p.label]; delete p.label; }
+    return p.labels || [];
+  }
+  const labelShown = lb => !!(lb && lb.text && lb.text.trim());
+  const labelActive = p => labelsOf(p).some(labelShown);
   function labelDefaults() {
     let st = {};
     try { st = JSON.parse(localStorage.getItem(LABEL_KEY) || "{}") || {}; } catch (_) {}
@@ -4996,14 +5043,15 @@ function showAlignToast(msg, note) {
     return { pitch, top: topEl(pitch), fits: topEl(pitch) <= LABEL_LIMIT && botEl(pitch) > -89.5, moved: pitch < want - 0.05 };
   }
   // The panel's direction, in degrees right of the original picture's centre
-  const labelYaw = p => -norm180(p.yawOffset || 0) + ((p.label && p.label.dir) || 0);
+  const labelYaw = (p, lb) => -norm180(p.yawOffset || 0) + ((lb && lb.dir) || 0);
   // Paint the panel into an equirectangular picture (w × h). shiftPx: how far the picture was moved right (re-save).
-  function applyLabel(ctx, w, h, photo, shiftPx) {
-    const lb = photo.label, R = w / (2 * Math.PI), deg = Math.PI / 180;
+  function applyLabel(ctx, w, h, photo, shiftPx) { labelsOf(photo).filter(labelShown).forEach(lb => applyOneLabel(ctx, w, h, photo, lb, shiftPx)); }
+  function applyOneLabel(ctx, w, h, photo, lb, shiftPx) {
+    const R = w / (2 * Math.PI), deg = Math.PI / 180;
     const { canvas, W, H } = labelCanvas(lb, R);
     const pl = labelPlace(lb, W, H, R);
     const P = canvas.getContext("2d").getImageData(0, 0, W, H).data;
-    const yaw = (labelYaw(photo) + (shiftPx / w) * 360) * deg, pit = pl.pitch * deg;
+    const yaw = (labelYaw(photo, lb) + (shiftPx / w) * 360) * deg, pit = pl.pitch * deg;
     const cx = Math.cos(pit) * Math.sin(yaw), cy = Math.sin(pit), cz = Math.cos(pit) * Math.cos(yaw); // centre
     const rx = Math.cos(yaw), rz = -Math.sin(yaw);                                                    // right
     const ux = cy * rz, uy = cz * rx - cx * rz, uz = -cy * rx;                                        // up = centre × right
@@ -5537,7 +5585,7 @@ function updateStreetViewArrows() {
     list.forEach(([lat, lng, h, date, link]) => {
       const m = L.circleMarker([lat, lng], { renderer: existingRenderer, radius: link ? 5 : 4, color: "#e9d5ff", weight: 1, fillColor: "#c084fc", fillOpacity: 0.5, interactive: true, bubblingMouseEvents: false })
         .bindTooltip(`Already on Street View${typeof h === "number" ? ` · faces ${Math.round(h)}°` : ""}${date ? ` · ${date}` : ""}`
-          + (link ? "<br><em>Click to open it in Street View</em>" : "<br><em>Open 📋 My Street View uploads once to make these clickable</em>"))
+          + (link ? "<br><em>Click to open it in Street View</em>" : "<br><em>Open <span class='up-ic' aria-hidden='true'></span>My Street View uploads once to make these clickable</em>"))
         .addTo(existingLayer);
       // Opens the photo in Google Maps in a new tab, facing the way it was published
       if (link) m.on("click", () => {
@@ -5719,7 +5767,7 @@ function updateStreetViewArrows() {
             ${p.gsvPhotoId ? '<span class="badge gsv" title="Published to Google Street View">🌍</span>' : ""}
             ${lookActive(p.colour) ? `<span class="badge" title="Colour and sharpness: ${colourSummary(p.colour)}, added when you save or publish">🎨</span>` : ""}
             ${levelActive(p) ? `<span class="badge" title="Levelled: lean ${p.level.roll.toFixed(1)}°, tilt ${p.level.pitch.toFixed(1)}°, added when you save or publish">⊟</span>` : ""}
-            ${labelActive(p) ? `<span class="badge blur" title="Information panel: ${escapeHtml(p.label.text.trim().slice(0, 60))}">🏷</span>` : ""}
+            ${labelActive(p) ? (ls => `<span class="badge blur" title="Information panel${ls.length > 1 ? "s" : ""}: ${escapeHtml(ls.map(l => l.text.trim().slice(0, 40)).join(" · "))}">🏷${ls.length > 1 ? " " + ls.length : ""}</span>`)(labelsOf(p).filter(labelShown)) : ""}
             ${p.blurs && p.blurs.length ? `<span class="badge blur" title="${p.blurs.length} blurred area${p.blurs.length > 1 ? "s" : ""}, added when you save or publish">🫥 ${p.blurs.length}</span>` : ""}
             ${badgeHtml}
             <button class="skip-btn${p.skip ? " on" : ""}" title="${p.skip ? "Include this photo again" : "Leave this photo out of publishing, downloads, and Aim all (it stays in the list) (X)"}" aria-label="${p.skip ? "Include this photo again" : "Leave this photo out"}">⊘</button>
@@ -5792,15 +5840,22 @@ function updateStreetViewArrows() {
     });
     $l("levelClose").addEventListener("click", () => show(false));
     $l("levelBtn").addEventListener("click", () => { if (state.activeIndex >= 0) show(!panel.classList.contains("show")); });
-    // ---- Information panel ----
+    // ---- Information panels (several per photo) ----
     (() => {
       const lp = document.getElementById("labelPanel"), $b = id => document.getElementById(id);
-      let editing = false;
+      let editing = false, li = 0, liFor = null; // li: which of this photo's panels is being edited (a new one at the end)
       const R = 4096 / (2 * Math.PI);
+      const cur = () => { const p = state.photos[state.activeIndex]; return p ? labelsOf(p)[li] || null : null; };
       function sync() {
         const p = state.photos[state.activeIndex];
-        const lb = (p && p.label) || labelDefaults();
-        if (document.activeElement !== $b("labelText")) $b("labelText").value = (p && p.label && p.label.text) || "";
+        if (p !== liFor) { liFor = p; li = 0; }
+        const list = labelsOf(p);
+        if (li > list.length) li = list.length;
+        const lb = cur() || { ...labelDefaults(), dir: list.length ? norm180(((list[list.length - 1].dir || 0) + 60)) : 0 };
+        const tabs = list.map((l, n) => `<button type="button" data-i="${n}" class="${n === li ? "primary" : ""}" title="${escapeHtml((l.text || "").trim().slice(0, 60))}">Panel ${n + 1}</button>`).join("") +
+          `<button type="button" data-i="${list.length}" class="${li === list.length ? "primary" : ""}" title="Add another panel to this photo, in another direction">＋ ${list.length ? "Add another" : "New panel"}</button>`;
+        if ($b("labelTabs").innerHTML !== tabs) $b("labelTabs").innerHTML = tabs; // unchanged buttons stay, so a click on one isn't lost
+        if (document.activeElement !== $b("labelText")) $b("labelText").value = (cur() && cur().text) || "";
         $b("labelSize").value = lb.size; $b("labelFg").value = lb.fg; $b("labelBg").value = lb.bg;
         $b("labelBgAlpha").value = String(lb.bgAlpha); $b("labelBorder").value = lb.border; $b("labelBorderW").value = lb.borderW;
         $b("labelBorder").disabled = lb.borderW === "none";
@@ -5809,16 +5864,21 @@ function updateStreetViewArrows() {
         $b("labelPitch").value = -(isFinite(lb.pitch) ? lb.pitch : -55);
         $b("labelPitchLabel").textContent = `${-(isFinite(lb.pitch) ? lb.pitch : -55)}°`;
         let note = "";
-        if (p && labelActive(p)) {
-          const { W, H } = labelCanvas(p.label, R), pl = labelPlace(p.label, W, H, R);
+        if (labelShown(cur())) {
+          const { W, H } = labelCanvas(cur(), R), pl = labelPlace(cur(), W, H, R);
           note = !pl.fits ? "⚠ There's too much text to fit below 45°: shorten it or choose a smaller text size."
             : pl.moved ? `Moved down to ${Math.round(-pl.pitch)}° below the horizon, so all of it stays at least 45° down, as Google requires.`
             : `Its highest corner is ${Math.round(-pl.top)}° below the horizon (Google's limit is 45°).`;
-        } else if (p) note = "Type the text above to add a panel to this photo.";
+        } else if (p) note = list.length ? "Type the text of the new panel above. Turn it with Direction so it doesn't sit on top of another." : "Type the text above to add a panel to this photo.";
         $b("labelPlaceNote").textContent = note;
-        $b("labelRemove").disabled = $b("labelOpenDown").disabled = $b("labelLook").disabled = !labelActive(p);
+        $b("labelRemove").disabled = $b("labelOpenDown").disabled = $b("labelLook").disabled = !labelShown(cur());
       }
       window.f360LabelSync = () => { if (lp.classList.contains("show")) sync(); };
+      $b("labelTabs").addEventListener("click", e => {
+        const b = e.target.closest("button[data-i]"); if (!b) return;
+        li = +b.dataset.i; editing = false; sync();
+        if (cur()) lookAt(); else $b("labelText").focus();
+      });
       function show(on) {
         lp.classList.toggle("show", on);
         $b("labelBtn").classList.toggle("level-open", on);
@@ -5827,45 +5887,49 @@ function updateStreetViewArrows() {
       function set(changes) {
         const p = state.photos[state.activeIndex];
         if (!p) return;
-        if (!editing) { pushUndo(p.label ? "change the information panel" : "add an information panel"); editing = true; }
-        const base = p.label || labelDefaults();
-        p.label = { ...base, ...changes };
-        const { text, ...style } = p.label;
-        try { localStorage.setItem(LABEL_KEY, JSON.stringify({ ...style, dir: 0 })); } catch (_) {} // the style for the next panel
-        if (!labelActive(p)) p.label = null;
+        const list = labelsOf(p);
+        if (!editing) { pushUndo(list[li] ? "change an information panel" : "add an information panel"); editing = true; }
+        const base = list[li] || { ...labelDefaults(), dir: list.length ? norm180(((list[list.length - 1].dir || 0) + 60)) : 0 };
+        const lb = { ...base, ...changes };
+        const { text, dir, ...style } = lb;
+        try { localStorage.setItem(LABEL_KEY, JSON.stringify(style)); } catch (_) {} // the style for the next panel
+        if (labelShown(lb)) list[li] = lb; else if (list[li]) list[li] = lb; // an emptied panel stays while it's edited
+        p.labels = list.filter((l, n) => labelShown(l) || n === li);
         p.modified = true;
         updateLabelPreview(); sync();
         renderFileList(); document.getElementById("downloadAllBtn").disabled = !canDownloadAll(); scheduleAutosave();
       }
-      const done = () => { editing = false; };
+      const done = () => { editing = false; const p = state.photos[state.activeIndex]; if (p && p.labels) p.labels = p.labels.filter(labelShown); };
       $b("labelText").addEventListener("input", e => set({ text: e.target.value }));
-      $b("labelText").addEventListener("change", done);
+      $b("labelText").addEventListener("change", () => { done(); sync(); });
       [["labelSize", "size"], ["labelFg", "fg"], ["labelBg", "bg"], ["labelBorder", "border"], ["labelBorderW", "borderW"]].forEach(([id, k]) =>
-        $b(id).addEventListener("input", e => { if (labelActive(state.photos[state.activeIndex])) set({ [k]: e.target.value }); else sync(); }));
-      $b("labelBgAlpha").addEventListener("input", e => { if (labelActive(state.photos[state.activeIndex])) set({ bgAlpha: +e.target.value }); });
-      $b("labelDir").addEventListener("input", e => { if (labelActive(state.photos[state.activeIndex])) set({ dir: +e.target.value }); });
-      $b("labelPitch").addEventListener("input", e => { if (labelActive(state.photos[state.activeIndex])) set({ pitch: -e.target.value }); });
+        $b(id).addEventListener("input", e => { if (labelShown(cur())) set({ [k]: e.target.value }); else sync(); }));
+      $b("labelBgAlpha").addEventListener("input", e => { if (labelShown(cur())) set({ bgAlpha: +e.target.value }); });
+      $b("labelDir").addEventListener("input", e => { if (labelShown(cur())) set({ dir: +e.target.value }); });
+      $b("labelPitch").addEventListener("input", e => { if (labelShown(cur())) set({ pitch: -e.target.value }); });
       ["labelSize", "labelFg", "labelBg", "labelBorder", "labelBorderW", "labelBgAlpha", "labelDir", "labelPitch"].forEach(id => $b(id).addEventListener("change", done));
-      const lookAt = () => {
-        const p = state.photos[state.activeIndex]; if (!labelActive(p)) return;
-        const { W, H } = labelCanvas(p.label, R);
-        state.cameraYawDeg = norm180(p.label.dir || 0);
-        state.cameraPitchDeg = Math.max(-85, labelPlace(p.label, W, H, R).pitch);
+      function lookAt() {
+        const lb = cur(); if (!labelShown(lb)) return;
+        const { W, H } = labelCanvas(lb, R);
+        state.cameraYawDeg = norm180(lb.dir || 0);
+        state.cameraPitchDeg = Math.max(-85, labelPlace(lb, W, H, R).pitch);
         updateCameraAndOverlays();
-      };
+      }
       $b("labelLook").addEventListener("click", () => { lookAt(); if (window.matchMedia("(max-width: 760px)").matches) show(false); });
       $b("labelOpenDown").addEventListener("click", () => {
-        const p = state.photos[state.activeIndex]; if (!labelActive(p)) return;
-        const { W, H } = labelCanvas(p.label, R);
+        const p = state.photos[state.activeIndex], lb = cur(); if (!labelShown(lb)) return;
+        const { W, H } = labelCanvas(lb, R);
         pushUndo("open looking at the panel");
-        p.viewPitch = Math.round(Math.max(-85, labelPlace(p.label, W, H, R).pitch));
+        p.viewPitch = Math.round(Math.max(-85, labelPlace(lb, W, H, R).pitch));
         p.modified = true;
         refreshAfterBulkChange();
-        showAlignToast(`✓ This photo's links now open looking ${-p.viewPitch}° down, at the panel`, "Google Maps may still open it level. Press Ctrl+Z to undo.");
+        showAlignToast(`✓ This photo's links now open looking ${-p.viewPitch}° down, at panel ${li + 1}`, "Google Maps may still open it level. Press Ctrl+Z to undo.");
       });
       $b("labelRemove").addEventListener("click", () => {
-        const p = state.photos[state.activeIndex]; if (!p || !p.label) return;
-        pushUndo("remove the information panel"); p.label = null; p.modified = true;
+        const p = state.photos[state.activeIndex]; if (!p || !cur()) return;
+        pushUndo("remove an information panel");
+        p.labels = labelsOf(p).filter((_, n) => n !== li);
+        li = Math.max(0, li - 1); editing = false; p.modified = true;
         updateLabelPreview(); sync(); renderFileList(); scheduleAutosave();
       });
       $b("labelClose").addEventListener("click", () => show(false));
@@ -5873,8 +5937,8 @@ function updateStreetViewArrows() {
         if (state.activeIndex < 0) return;
         const on = !lp.classList.contains("show");
         show(on);
-        if (on && labelActive(state.photos[state.activeIndex])) lookAt();
-        if (on && !labelActive(state.photos[state.activeIndex])) setTimeout(() => $b("labelText").focus(), 0);
+        if (on && labelShown(cur())) lookAt();
+        if (on && !labelShown(cur())) setTimeout(() => $b("labelText").focus(), 0);
       });
     })();
     // Colour: one look for this photo, or the same for every photo
@@ -6883,42 +6947,43 @@ function updateStreetViewArrows() {
   // picture. A flat disc seen from the centre covers exactly the same area as the patch painted on export.
   var nadirPreview = { mesh: null, tex: null };
   // The information panel in the 360° viewer: a flat picture at the same place the saved photo will have it
-  var labelPreview = { mesh: null, tex: null, key: "" };
+  var labelPreview = { meshes: [], key: "" };
   function updateLabelPreview() {
     const photo = state.photos[state.activeIndex];
-    const key = photo ? `${state.activeIndex}|${photo.yawOffset || 0}|${JSON.stringify(photo.label || null)}` : "";
+    const key = photo ? `${state.activeIndex}|${photo.yawOffset || 0}|${JSON.stringify(labelsOf(photo))}` : "";
     if (key === labelPreview.key) return; // nothing changed (the view only turned)
     labelPreview.key = key;
     if (window.f360LabelSync) window.f360LabelSync();
-    if (!labelActive(photo)) { if (labelPreview.mesh) labelPreview.mesh.visible = false; return; }
-    const R = 4096 / (2 * Math.PI);
-    const { canvas, W, H } = labelCanvas(photo.label, R), pl = labelPlace(photo.label, W, H, R);
-    if (!labelPreview.mesh) {
+    const list = photo ? labelsOf(photo).filter(labelShown) : [];
+    while (labelPreview.meshes.length < list.length) {
       const g = new THREE.BufferGeometry();
       g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(12), 3));
       g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array([0, 1, 1, 1, 1, 0, 0, 0]), 2));
       g.setIndex([0, 2, 1, 0, 3, 2]);
-      const m = new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, side: THREE.DoubleSide });
-      labelPreview.mesh = new THREE.Mesh(g, m);
-      labelPreview.mesh.renderOrder = 6;
-      sphereMesh.add(labelPreview.mesh);
+      const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, side: THREE.DoubleSide }));
+      mesh.renderOrder = 6;
+      sphereMesh.add(mesh);
+      labelPreview.meshes.push(mesh);
     }
-    if (labelPreview.tex) labelPreview.tex.dispose();
-    labelPreview.tex = new THREE.CanvasTexture(canvas);
-    labelPreview.tex.minFilter = THREE.LinearFilter;
-    labelPreview.mesh.material.map = labelPreview.tex; labelPreview.mesh.material.needsUpdate = true;
-    // In the sphere's own frame, picture column u faces (cos 2πu, sin 2πu) in x/z, as for the nadir patch
-    const psi = 2 * Math.PI * (labelYaw(photo) / 360 + 0.5), P = pl.pitch * Math.PI / 180, D = 150;
-    const c = [Math.cos(P) * Math.cos(psi), Math.sin(P), Math.cos(P) * Math.sin(psi)];
-    const r = [-Math.sin(psi), 0, Math.cos(psi)];
-    const u = [-Math.sin(P) * Math.cos(psi), Math.cos(P), -Math.sin(P) * Math.sin(psi)];
-    const hw = W / 2 / R, hh = H / 2 / R, pos = labelPreview.mesh.geometry.attributes.position.array;
-    [[-1, 1], [1, 1], [1, -1], [-1, -1]].forEach(([lx, ly], i) => {
-      for (let k = 0; k < 3; k++) pos[i * 3 + k] = D * (c[k] + lx * hw * r[k] + ly * hh * u[k]);
+    labelPreview.meshes.forEach((mesh, n) => {
+      const lb = list[n];
+      if (!lb) { mesh.visible = false; return; }
+      const R = 4096 / (2 * Math.PI);
+      const { canvas, W, H } = labelCanvas(lb, R), pl = labelPlace(lb, W, H, R);
+      if (mesh.material.map) mesh.material.map.dispose();
+      const tex = new THREE.CanvasTexture(canvas); tex.minFilter = THREE.LinearFilter;
+      mesh.material.map = tex; mesh.material.needsUpdate = true;
+      // In the sphere's own frame, picture column u faces (cos 2πu, sin 2πu) in x/z, as for the nadir patch
+      const psi = 2 * Math.PI * (labelYaw(photo, lb) / 360 + 0.5), P = pl.pitch * Math.PI / 180, D = 150 - n * 0.5;
+      const c = [Math.cos(P) * Math.cos(psi), Math.sin(P), Math.cos(P) * Math.sin(psi)];
+      const r = [-Math.sin(psi), 0, Math.cos(psi)];
+      const u = [-Math.sin(P) * Math.cos(psi), Math.cos(P), -Math.sin(P) * Math.sin(psi)];
+      const hw = W / 2 / R, hh = H / 2 / R, pos = mesh.geometry.attributes.position.array;
+      [[-1, 1], [1, 1], [1, -1], [-1, -1]].forEach(([lx, ly], i) => { for (let k = 0; k < 3; k++) pos[i * 3 + k] = D * (c[k] + lx * hw * r[k] + ly * hh * u[k]); });
+      mesh.geometry.attributes.position.needsUpdate = true;
+      mesh.geometry.computeBoundingSphere();
+      mesh.visible = true;
     });
-    labelPreview.mesh.geometry.attributes.position.needsUpdate = true;
-    labelPreview.mesh.geometry.computeBoundingSphere();
-    labelPreview.mesh.visible = true;
   }
 
   function updateNadirPreview() {
@@ -7016,8 +7081,10 @@ function updateStreetViewArrows() {
   });
   document.getElementById("nadirSettingsBtn").addEventListener("click", () => document.getElementById("nadirPanel").classList.toggle("show"));
   // Drag the panel by its title bar, anywhere in the window (over the map, say), so the photo stays visible.
-  (() => {
-    const panel = document.getElementById("nadirPanel"), bar = panel.querySelector("h4");
+  // The same for the information panel and level panels.
+  ["nadirPanel", "labelPanel", "levelPanel"].forEach(pid => {
+    const panel = document.getElementById(pid), bar = panel.querySelector("h4");
+    const KEY = pid === "nadirPanel" ? "forward360.nadirPos" : `forward360.${pid}Pos`;
     let start = null;
     const place = (x, y) => {
       const w = panel.offsetWidth, h = panel.offsetHeight;
@@ -7038,16 +7105,17 @@ function updateStreetViewArrows() {
     const end = e => {
       if (!start || e.pointerId !== start.id) return;
       start = null;
-      try { sessionStorage.setItem("forward360.nadirPos", JSON.stringify({ l: panel.style.left, t: panel.style.top })); } catch (err) {}
+      try { sessionStorage.setItem(KEY, JSON.stringify({ l: panel.style.left, t: panel.style.top })); } catch (err) {}
     };
     bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
     // Put it back where it was last left during this visit
     try {
-      const pos = JSON.parse(sessionStorage.getItem("forward360.nadirPos") || "null");
+      const pos = JSON.parse(sessionStorage.getItem(KEY) || "null");
       if (pos) { document.body.appendChild(panel); panel.classList.add("moved"); panel.style.left = pos.l; panel.style.top = pos.t; }
     } catch (err) {}
     window.addEventListener("resize", () => { if (panel.classList.contains("moved")) place(parseFloat(panel.style.left) || 0, parseFloat(panel.style.top) || 0); });
-  })();
+    if (pid !== "nadirPanel") ["pointerdown", "mousedown", "touchstart", "wheel"].forEach(ev => panel.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+  });
   document.getElementById("nadirClose").addEventListener("click", () => document.getElementById("nadirPanel").classList.remove("show"));
   ["pointerdown", "mousedown", "touchstart", "wheel"].forEach(ev =>
     document.getElementById("nadirPanel").addEventListener(ev, e => e.stopPropagation(), { passive: true }));
@@ -8350,7 +8418,7 @@ function updateStreetViewArrows() {
       + (c.items.length ? `<ul>${c.items.map(li).join("")}</ul>` : "")
       + `<div class="hist"><strong>From your history</strong> ${c.hist.n ? `<span class="sub">(${c.hist.n} blue line${c.hist.n === 1 ? "" : "s"} uploaded with Forward360 whose outcome is known)</span>` : ""}`
       + (c.hist.lines.length ? `<ul>${c.hist.lines.map(li).join("")}</ul>` : `<div class="sub">${c.hist.n ? "None of your earlier uploads are much like this one yet." : "Nothing yet. As your uploads are processed, Forward360 learns which kinds Google publishes and which it turns down."}</div>`)
-      + `<div class="sub" style="margin-top:4px;">Outcomes are updated each time you open 📋 My Street View uploads › Blue line videos.</div></div>`;
+      + `<div class="sub" style="margin-top:4px;">Outcomes are updated each time you open <span class="up-ic" aria-hidden="true"></span>My Street View uploads › Blue line videos.</div></div>`;
   }
 
   // The route seen from above, north up: as recorded (grey) and the new line (blue), to see wobble and cut corners
@@ -8713,7 +8781,7 @@ ${pts}
         
         <div class="vx-bar" id="vxPubBarWrap" style="display:none;margin-top:8px;"><div id="vxPubBar"></div></div>
         <p class="vx-note busy-watch" id="vxPubMsg" style="margin:8px 0 0;"></p>
-        <p class="vx-note" style="margin:6px 0 0;">To check on it later, see 📋 My Street View uploads, or <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">open Street View Studio ↗</a> for Google's own status and error messages.</p>
+        <p class="vx-note" style="margin:6px 0 0;">To check on it later, see <span class="up-ic" aria-hidden="true"></span>My Street View uploads, or <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">open Street View Studio ↗</a> for Google's own status and error messages.</p>
         <div id="vxPubReauth" class="reauth-box" role="alertdialog" aria-modal="true" aria-label="Sign in to Google again"><div class="reauth-card"><div class="reauth-icon" aria-hidden="true">🔑</div><h3>Sign in to Google again to carry on</h3><p data-reauth-msg>Your Google sign-in has run out. Confirm to carry on.</p><p class="reauth-why">Google's sign-in only lasts about an hour. Nothing is lost: what you were doing carries on as soon as you confirm.</p><button class="primary" id="vxPubReauthBtn">Continue with Google</button></div></div>
         <div class="vx-inline" style="margin-top:8px;"><button id="vxPubFinish" style="display:none;" title="The video is already with Google: this only sends its GPS track and asks Google to process it">↻ Finish publishing (no new upload)</button></div>
       </div>`;
@@ -8881,7 +8949,7 @@ ${pts}
         cur++;
         if (cur < list.length) return sendNext(); // the next part
         if (many) msg.textContent = `All ${list.length} parts are uploaded and with Google now. Check how each one does in 📋 My Street View uploads.`;
-        else vxSeqWatch(si.id);
+        else if (!vb.active) vxSeqWatch(si.id); // in a batch, the next video starts now; processing is followed in the uploads list
         return true;
       } catch (e) {
         vx.seqPending = uploadUrl;
@@ -8936,15 +9004,16 @@ ${pts}
       try {
         // Google's sign-in lasts about an hour. Start with a fresh one, straight from the click (it opens Google's window),
         // so a long upload has the whole hour; if it still runs out, you're asked to confirm before the last step.
-        if (!webGoogle.isSignedIn() || webGoogle.minutesLeft() < 55) await webGoogle.signIn();
+        if (!webGoogle.isSignedIn() || (!vb.active && webGoogle.minutesLeft() < 55)) await webGoogle.signIn();
         who();
-        if (!confirm(many ? `Publish all ${list.length} parts to Google Street View, one after another? Once Google has processed them, they will be public on Google Maps.`
+        if (!vb.active && !confirm(many ? `Publish all ${list.length} parts to Google Street View, one after another? Once Google has processed them, they will be public on Google Maps.`
           : "Publish this blue line to Google Street View? Once Google has processed it, it will be public on Google Maps.")) return;
         btn.disabled = true;
         busy(true);
-        await sendNext();
+        const sent = await sendNext();
         busy(false);
         btn.disabled = true; // with Google now; "Finish publishing" covers a failed last step
+        vxPubSettled({ ok: sent !== false, t: msg.textContent }); // uploaded: Google's processing is followed separately
       } catch (e) {
         busy(false);
         $("vxPubBarWrap").style.display = "none";
@@ -8952,9 +9021,13 @@ ${pts}
         msg.textContent = e.cancelled ? `Upload cancelled${many ? ` during part ${cur + 1}` : ""}. Nothing more was sent to Google.${done} You can close this window, or click Publish to start ${many && cur > 0 ? "that part" : "it"} again.`
           : `⚠ ${label(cur)}${e.message}${done}`;
         btn.disabled = false;
+        vxPubSettled({ ok: false, cancelled: !!e.cancelled, t: msg.textContent });
       }
     });
   }
+  // Tells a batch run that this video's upload has finished (or failed), straight away, without waiting for
+  // Google's processing, and without depending on timers (which a browser slows down in a background tab)
+  function vxPubSettled(r) { const f = vx.pubNotify; vx.pubNotify = null; if (f) f(r); }
   // While the finished screen is open, check on Google's processing now and then
   function vxSeqWatch(id) {
     clearTimeout(vx.seqTimer);
@@ -10587,6 +10660,220 @@ ${pts}
   });
   document.querySelectorAll(".vx-cancel-any").forEach(b => b.addEventListener("click", vxClose));
   document.getElementById("extractVideoBtn").addEventListener("click", vxOpen);
+  // =========================================================================
+  // 📦 BATCH: several videos, each with its GPX, published one after another as they are (no route checks,
+  // colour, nadir patch or parts), with one frame rate choice for all. It drives the same steps as one video,
+  // so every safeguard still applies; a video that fails can then be opened on its own with every tool.
+  // =========================================================================
+  const vb = { videos: [], gpx: [], rows: [], active: false, stop: false };
+  const vbBar = (state, now) => { $("vxBatchBar").style.display = vb.active ? "" : "none"; if (now !== undefined) $("vxBatchNow").textContent = now; if (state !== undefined) $("vxBatchState").textContent = state; };
+  const vbWait = (cond, ms = 0) => new Promise((res, rej) => {
+    const t0 = Date.now();
+    const tick = () => {
+      if (!vxModal.classList.contains("open")) return rej(new Error("The window was closed."));
+      let v; try { v = cond(); } catch (_) { v = false; }
+      if (v) return res(v);
+      if (ms && Date.now() - t0 > ms) return rej(new Error("Timed out."));
+      setTimeout(tick, 400);
+    };
+    tick();
+  });
+  // A GPX's first and last times (seconds), read quickly from its text
+  function vbGpxTimes(text) {
+    const ts = [...text.matchAll(/<trkpt[\s\S]*?<time>([^<]+)<\/time>/g)].map(m => { let s = m[1].trim(); if (!/([zZ]|[+-]\d\d:?\d\d)$/.test(s)) s += "Z"; return Date.parse(s) / 1000; }).filter(isFinite);
+    return ts.length ? { t0: Math.min(...ts), t1: Math.max(...ts) } : null;
+  }
+  // Match each video to a GPX: the same file name first, then the time in the video's name (in any time zone),
+  // then the time the video file was last saved (the end of the recording, on most cameras)
+  function vbMatch(video) {
+    const stem = n => n.replace(/\.[^.]+$/, "").toLowerCase().replace(/_gsv$|_fixed$/, "");
+    const vs = stem(video.name);
+    let g = vb.gpx.find(x => stem(x.file.name) === vs) || vb.gpx.find(x => stem(x.file.name).startsWith(vs) || vs.startsWith(stem(x.file.name)));
+    if (g) return { g, how: "same name" };
+    const m = video.name.match(/(\d{4})(\d{2})(\d{2})[_-]?(\d{2})(\d{2})(\d{2})/);
+    if (m) {
+      const t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) / 1000;
+      for (const k of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -6, 6, -7, 7, -8, 8, -9, 9, -10, 10, -11, 11, -12, 12, -13, 13, -14, 14]) {
+        g = vb.gpx.find(x => x.times && t + k * 3600 >= x.times.t0 - 120 && t + k * 3600 <= x.times.t1);
+        if (g) return { g, how: "recording time" };
+      }
+    }
+    const end = video.lastModified / 1000;
+    g = vb.gpx.find(x => x.times && end >= x.times.t0 && end <= x.times.t1 + 600);
+    return g ? { g, how: "file time" } : { g: null, how: "" };
+  }
+  // The video's length and recording time from its MP4 header, read in the browser (nothing is copied)
+  async function vbMp4Info(file) {
+    const rd = async (a, n) => new DataView(await file.slice(a, Math.min(file.size, a + n)).arrayBuffer());
+    const type = (dv, o) => String.fromCharCode(dv.getUint8(o), dv.getUint8(o + 1), dv.getUint8(o + 2), dv.getUint8(o + 3));
+    let pos = 0;
+    for (let guard = 0; pos + 8 <= file.size && guard < 200; guard++) {
+      const h = await rd(pos, 16);
+      let size = h.getUint32(0); const t = type(h, 4);
+      if (size === 1) size = Number(h.getBigUint64(8)); else if (size === 0) size = file.size - pos;
+      if (size < 8) break;
+      if (t === "moov") {
+        const m = await rd(pos, Math.min(size, 64 * 1048576));
+        for (let o = 8; o + 8 <= m.byteLength;) { // the movie header is a direct child of moov
+          const bs = m.getUint32(o), bt = type(m, o + 4);
+          if (bt === "mvhd") {
+            const v = m.getUint8(o + 8), at = o + 12;
+            const created = v === 1 ? Number(m.getBigUint64(at)) : m.getUint32(at);
+            const scale = v === 1 ? m.getUint32(at + 16) : m.getUint32(at + 8);
+            const dur = v === 1 ? Number(m.getBigUint64(at + 20)) : m.getUint32(at + 12);
+            return { duration: scale ? dur / scale : 0, created: created > 2082844800 + 946684800 ? created - 2082844800 : null };
+          }
+          if (bs < 8) break; o += bs;
+        }
+        return null;
+      }
+      pos += size;
+    }
+    return null;
+  }
+  // Quick checks that a video and its GPX belong together. Warnings don't stop anything: they say what to look at.
+  async function vbCheck(r) {
+    if (!r.g) { r.check = null; return; }
+    const g = r.g.times, warn = [];
+    let info = null; try { info = await vbMp4Info(r.video); } catch (_) {}
+    if (!g) { r.check = { level: "bad", text: "The GPX has no times, so it can't be matched to the video." }; return; }
+    const gd = g.t1 - g.t0;
+    if (!info || !info.duration) { r.check = { level: "warn", text: "Couldn't read the video's length here: it's checked when it's made." }; return; }
+    const vd = info.duration, ratio = gd / vd;
+    if (ratio > 1.8) warn.push(`the GPX lasts ${Math.round(ratio)}× as long as the video, so it will be treated as a time-lapse`);
+    else if (ratio < 0.6) warn.push(`the GPX (${Math.round(gd)} s) is much shorter than the video (${Math.round(vd)} s)`);
+    const real = ratio > 1.8 ? gd : vd;
+    if (real < 120) warn.push(`the route lasts under 2 minutes, which Google often turns down`);
+    // Recording time against the GPX's times, allowing for a camera clock set to another time zone
+    const name = r.video.name.match(/(\d{4})(\d{2})(\d{2})[_-]?(\d{2})(\d{2})(\d{2})/);
+    const starts = [info.created, name ? Date.UTC(+name[1], +name[2] - 1, +name[3], +name[4], +name[5], +name[6]) / 1000 : null].filter(x => x && isFinite(x));
+    if (starts.length) {
+      const fits = starts.some(t0 => Array.from({ length: 29 }, (_, k) => k - 14).some(k => { const a = t0 + k * 3600, b = a + real; return Math.min(b, g.t1) - Math.max(a, g.t0) > Math.min(real, gd) * 0.5; }));
+      if (!fits) warn.push("the video wasn't recorded at the time the GPX covers");
+    }
+    r.check = warn.length ? { level: "warn", text: "⚠ " + warn.map((w, i) => i ? w : w[0].toUpperCase() + w.slice(1)).join("; ") + "." } : { level: "ok", text: `✓ Looks right: ${Math.round(vd)} s of video, ${Math.round(gd)} s of GPX.` };
+  }
+  function vbRender() {
+    const tbl = $("vxBatchTable");
+    if (!vb.rows.length) { tbl.innerHTML = ""; $("vxBatchStart").disabled = true; $("vxBatchSum").textContent = ""; return; }
+    tbl.innerHTML = `<tr><th>Video</th><th>GPX</th><th>Status</th></tr>` + vb.rows.map((r, i) => `<tr>
+      <td title="${escapeHtml(r.video.name)}">🎞️ ${escapeHtml(r.video.name)} <span class="vx-note">${(r.video.size / 1048576).toFixed(0)} MB</span></td>
+      <td><select data-row="${i}" ${vb.active ? "disabled" : ""}><option value="">— no GPX: skip —</option>${vb.gpx.map((g, j) => `<option value="${j}" ${r.g === g ? "selected" : ""}>${escapeHtml(g.file.name)}</option>`).join("")}</select>${r.how && r.g ? ` <span class="vx-note">by ${r.how}</span>` : ""}</td>
+      <td class="vb-status ${r.status ? r.cls || "" : r.check ? r.check.level : ""}">${escapeHtml(r.status || (r.g ? (r.check ? r.check.text : "Checking…") : "Needs a GPX"))}</td></tr>`).join("");
+    tbl.querySelectorAll("select[data-row]").forEach(sel => sel.addEventListener("change", () => {
+      const r = vb.rows[+sel.dataset.row]; r.g = sel.value === "" ? null : vb.gpx[+sel.value]; r.how = r.g ? "your choice" : ""; r.status = ""; r.check = null; vbRender();
+      vbCheck(r).then(vbRender);
+    }));
+    const ready = vb.rows.filter(r => r.g).length;
+    $("vxBatchStart").disabled = vb.active || !ready;
+    $("vxBatchSum").textContent = vb.active ? "" : `${ready} of ${vb.rows.length} video${vb.rows.length === 1 ? "" : "s"} ready${ready < vb.rows.length ? "; the others are skipped" : ""}.`;
+  }
+  async function vbFiles() {
+    vb.videos = Array.from($("vxBatchVideos").files).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    const gf = Array.from($("vxBatchGpx").files).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    vb.gpx = await Promise.all(gf.map(async f => ({ file: f, times: vbGpxTimes(await f.text()) })));
+    vb.rows = vb.videos.map(v => { const { g, how } = vbMatch(v); return { video: v, g, how }; });
+    Promise.all(vb.rows.map(vbCheck)).then(vbRender);
+    $("vxBatchVideosName").textContent = vb.videos.length ? `${vb.videos.length} video${vb.videos.length === 1 ? "" : "s"}` : "No videos chosen";
+    $("vxBatchGpxName").textContent = vb.gpx.length ? `${vb.gpx.length} GPX file${vb.gpx.length === 1 ? "" : "s"}` : "No GPX chosen";
+    vbRender();
+  }
+  $("vxBatchVideos").addEventListener("change", vbFiles);
+  $("vxBatchGpx").addEventListener("change", vbFiles);
+  $("vxBatchOpen").addEventListener("click", () => { webGoogle.prepare().catch(() => {}); $("vxTitle").textContent = "📦 Batch: publish several blue lines as they are"; vxShow("vxStepBatch"); vbRender(); });
+  $("vxBatchBack").addEventListener("click", () => { if (!vb.active) vxOpen(); });
+  $("vxBatchStop").addEventListener("click", () => { vb.stop = true; $("vxBatchStop").disabled = true; $("vxBatchStop").textContent = "Stopping after this one…"; });
+  const vbSet = (input, file) => { const dt = new DataTransfer(); dt.items.add(file); $(input).files = dt.files; $(input).dispatchEvent(new Event("change")); };
+  const vbFire = (el, ev = "change") => el.dispatchEvent(new Event(ev, { bubbles: true }));
+  // Signed in with enough time left for an upload? If not, wait for a click (Google's window needs one)
+  async function vbSignedIn() {
+    if (webGoogle.isSignedIn() && webGoogle.minutesLeft() >= 15) return;
+    vbBar("Google's sign-in has run out: click 🔑 Sign in to carry on.");
+    $("vxBatchSignin").style.display = "";
+    await new Promise((res, rej) => {
+      $("vxBatchSignin").onclick = async () => { try { await webGoogle.signIn(); $("vxBatchSignin").style.display = "none"; res(); } catch (e) { vbBar(`⚠ ${e.message} Click 🔑 Sign in to try again.`); } };
+      vbWait(() => vb.stop).then(() => rej(new Error("Stopped."))).catch(() => {});
+    });
+  }
+  async function vbOne(r, i, n) {
+    const step = s => vbBar(s, `Video ${i + 1} of ${n}: ${r.video.name}`);
+    // 1 · Choose the pair, as if chosen by hand, without any saved prep
+    step("Reading the video…");
+    vxOpen();
+    await vbWait(() => $("vxStepPick").classList.contains("active"), 20000);
+    $("vxGpxHave").checked = true; vbFire($("vxGpxHave"));
+    vbSet("vxGpxInput", r.g.file); vbSet("vxVideoInput", r.video);
+    if ($("vxResume")) $("vxResume").checked = false;
+    vxResetPick();
+    if ($("vxPickNext").disabled) throw new Error("couldn't choose the files.");
+    $("vxPickNext").click();
+    await vbWait(() => $("vxStepSettings").classList.contains("active") || ($("vxStepPick").classList.contains("active") && $("vxPickError").textContent));
+    if (!$("vxStepSettings").classList.contains("active")) throw new Error($("vxPickError").textContent);
+    // 2 · Settings: a blue line, as it is, at the chosen frame rate (or the suggestion where that one can't be used)
+    const goal = document.querySelector('input[name="vxGoal"][value="studio"]'); goal.checked = true; vbFire(goal);
+    vx.colour = null;
+    $("vxSize").value = "orig"; vbFire($("vxSize"));
+    $("vxParts").value = "1"; vbFire($("vxParts"));
+    const want = $("vxBatchFps").value, opt = want !== "auto" && $("vxPrepFps").querySelector(`option[value="${want}"]`);
+    r.fpsNote = "";
+    if (opt && !opt.disabled) { $("vxPrepFps").value = want; vbFire($("vxPrepFps")); }
+    else if (want !== "auto") r.fpsNote = ` (${want === "orig" ? "Original" : want + " fps"} can't be used for it, so ${$("vxPrepFps").value === "orig" ? "Original" : $("vxPrepFps").value + " fps"} was)`;
+    if ($("vxPrepNext").disabled) throw new Error($("vxSettingsError") ? $("vxSettingsError").textContent || "the settings couldn't be used." : "the settings couldn't be used.");
+    $("vxPrepNext").click();
+    await vbWait(() => $("vxStepPrep").classList.contains("active"), 30000);
+    if (!vx.prep || vx.prep.error) throw new Error((vx.prep && vx.prep.error) || "the video and GPX couldn't be lined up.");
+    // 3 · Make the video and GPX
+    step(`Making the video${r.fpsNote ? "" : ""}…`);
+    await vxPrepRun();
+    if (!$("vxPubBtn")) {
+      const er = $("vxDoneMsg").querySelector(".vx-error");
+      throw new Error(er ? er.textContent.replace(/^The blue line prep stopped: /, "") : "publishing from Forward360 isn't available here.");
+    }
+    if (vb.stop && i < n) { /* still publish this one: it's made */ }
+    // 4 · Publish
+    await vbSignedIn();
+    step("Uploading to Google…");
+    // Move on as soon as the upload is done: Google's processing (minutes to days) is followed in the uploads list
+    const done = await new Promise(res => { vx.pubNotify = res; $("vxPubBtn").click(); });
+    if (!done.ok) { if (done.cancelled) vb.stop = true; throw new Error(done.t.replace(/^⚠\s*/, "")); }
+    return `✓ Uploaded: now with Google, waiting to be processed${r.fpsNote}`;
+  }
+  $("vxBatchStart").addEventListener("click", async () => {
+    const todo = vb.rows.filter(r => r.g);
+    if (!todo.length) return;
+    $("vxBatchError").textContent = "";
+    try { await webGoogle.prepare(); if (!webGoogle.isSignedIn() || webGoogle.minutesLeft() < 55) await webGoogle.signIn(); } // from the click, so Google's window can open
+    catch (e) { $("vxBatchError").textContent = `⚠ ${e.message}`; return; }
+    const warned = todo.filter(r => r.check && r.check.level !== "ok").length;
+    if (!confirm(`Publish ${todo.length} blue line${todo.length === 1 ? "" : "s"} to Google Street View, one after another, as they are? Once Google has processed them, they will be public on Google Maps.${warned ? `\n\n${warned} of them ${warned === 1 ? "has a warning" : "have warnings"} (in amber or red). To leave one out, set its GPX to “no GPX: skip”.` : ""}`)) return;
+    let nadirWas = null;
+    try { nadirWas = localStorage.getItem(VX_NADIR_KEY); localStorage.setItem(VX_NADIR_KEY, "0"); } catch (_) {} // as they are: no nadir patch
+    vb.active = true; vb.stop = false;
+    $("vxBatchStop").disabled = false; $("vxBatchStop").textContent = "Stop after this one";
+    vb.rows.forEach(r => { r.status = r.g ? "Waiting" : "Skipped: no GPX"; r.cls = r.g ? "" : "skip"; });
+    vbBar("Starting…", "");
+    let ok = 0, bad = 0;
+    for (let i = 0; i < todo.length; i++) {
+      const r = todo[i];
+      if (vb.stop) { r.status = "Not started (stopped)"; r.cls = "skip"; continue; }
+      r.status = "Working…"; r.cls = "busy";
+      try { r.status = await vbOne(r, i, todo.length); r.cls = "ok"; ok++; }
+      catch (e) { r.status = `✗ ${e.message}`; r.cls = "bad"; bad++; if (!vxModal.classList.contains("open")) vb.stop = true; }
+    }
+    vb.active = false;
+    try { if (nadirWas === null) localStorage.removeItem(VX_NADIR_KEY); else localStorage.setItem(VX_NADIR_KEY, nadirWas); } catch (_) {}
+    vbBar();
+    if (vxModal.classList.contains("open")) {
+      $("vxTitle").textContent = "📦 Batch: publish several blue lines as they are";
+      vxShow("vxStepBatch");
+      vbRender();
+      $("vxBatchSum").textContent = `Finished: ${ok} uploaded${bad ? `, ${bad} didn't work` : ""}${vb.stop ? " (stopped early)" : ""}. Google processes each one in its own time: follow them in 📋 My Street View uploads › Blue line videos. Open any that failed on their own to use every tool.`;
+    }
+    f360Notify.send("Forward360: batch finished", `${ok} blue line${ok === 1 ? "" : "s"} uploaded${bad ? `, ${bad} didn't work` : ""}.`, "f360-batch");
+  });
+  window.addEventListener("beforeunload", e => { if (vb.active) { e.preventDefault(); e.returnValue = ""; } });
+
+
 
   // =========================================================================
   // PUBLISH TO GOOGLE STREET VIEW (through the launcher's local server)
@@ -10925,7 +11212,7 @@ ${pts}
       ["Ready to publish", `${ok.length} of ${state.photos.length} loaded photo${state.photos.length === 1 ? "" : "s"}`],
       ["Blurred areas", (() => { const n = ok.filter(p => p.blurs && p.blurs.length).length; return n ? `${n} photo${n === 1 ? "" : "s"} (${ok.reduce((t, p) => t + ((p.blurs || []).length), 0)} areas)` : "none"; })()],
       ["Nadir patch", (() => { const n = ok.filter(nadirFor).length; return n ? `added to ${n === ok.length ? (n === 1 ? "this photo" : `all ${n} of these photos`) : `${n} of these photos`}` : "none"; })()],
-      ["Information panels", (() => { const n = ok.filter(labelActive).length; return n ? `on ${n} photo${n === 1 ? "" : "s"}` : "none"; })()],
+      ["Information panels", (() => { const n = ok.filter(labelActive).length, t = ok.reduce((a, p) => a + labelsOf(p).filter(labelShown).length, 0); return n ? `${t} on ${n} photo${n === 1 ? "" : "s"}` : "none"; })()],
       // With the built-in sign-in everyone shares one allowance: show what this browser has used today
       ...(WEB_SIGNIN && HOSTED_GOOGLE_CLIENT_ID
         ? [["Google's daily limit", `this needs about ${calls} requests; ${webGoogle.usedToday()} used from this browser today. Google allows Forward360 ${gsvDaily().toLocaleString("en-GB")} a day, shared by everyone using it, and resets at midnight Pacific time (8 or 9 am UK time)`]]
@@ -11065,7 +11352,7 @@ ${pts}
     else if (gsv.cancel) html += `<p>Stopped after ${run.photos.length} of ${ok.length} photos.</p>`;
     if (run.photos.length) {
       html += `<p>✓ ${run.photos.length} photo${run.photos.length === 1 ? "" : "s"} uploaded to Google Street View.</p>`;
-      if (nadirFailed) html += `<p class="vx-warn">⚠ ${nadirFailed} photo${nadirFailed > 1 ? "s were" : " was"} published without the nadir patch or levelling, because this device couldn't redraw photos this large. To add it, delete ${nadirFailed > 1 ? "them" : "it"} in 📋 My Street View uploads and publish again from a computer.</p>`;
+      if (nadirFailed) html += `<p class="vx-warn">⚠ ${nadirFailed} photo${nadirFailed > 1 ? "s were" : " was"} published without the nadir patch or levelling, because this device couldn't redraw photos this large. To add it, delete ${nadirFailed > 1 ? "them" : "it"} in <span class="up-ic" aria-hidden="true"></span>My Street View uploads and publish again from a computer.</p>`;
       if (resaveFailed) html += `<p class="vx-warn">⚠ ${resaveFailed} photo${resaveFailed > 1 ? "s" : ""} couldn't be re-saved with the forward view at the centre (this computer's browser couldn't handle images this large), so ${resaveFailed > 1 ? "they were" : "it was"} sent unchanged instead. ${resaveFailed > 1 ? "They'll" : "It'll"} still face the right way in Street View.</p>`;
       const wantsLinks = run.chain || run.joinStart || run.joinEnd || run.continueFrom || run.continueTo;
       {
@@ -11831,10 +12118,8 @@ ${pts}
     } catch (err) { $("rmError").textContent = `Search didn't work: ${err.message}`; }
   });
   $("rmGuideBtn").addEventListener("click", () => $("rmGuideFile").click());
-  $("rmGuideFile").addEventListener("change", async () => {
-    const f = $("rmGuideFile").files[0];
-    $("rmGuideFile").value = "";
-    if (!f) return;
+  // Show a GPX underneath (asRoute false), or open it to edit: shown underneath too, and copied into editable points
+  async function rmLoadGpx(f, asRoute) {
     $("rmError").textContent = "";
     try {
       const pts = rmReadGpx(await f.text());
@@ -11850,14 +12135,26 @@ ${pts}
         if (t1 - t0 >= 1) { $("rmLen").value = rmHms(t1 - t0); rm.lenSet = true; }
         notes.push(`Its start time and moving time (${rmHms(t1 - t0)}) are filled in below: change them if they're wrong.`);
       } else notes.push("It has no times, so set the start and moving time below.");
-      if (!$("rmName").value || $("rmName").value === "route") $("rmName").value = f.name.replace(/\.gpx$/i, "") + "_fixed";
+      if (asRoute || !$("rmName").value || $("rmName").value === "route") $("rmName").value = f.name.replace(/\.gpx$/i, "") + (asRoute ? "_edited" : "_fixed");
+      if (asRoute) {
+        if (rm.pts.length && !confirm(`Replace the route you've drawn with ${f.name}?`)) return;
+        rmUseGuide();
+        notes[0] = `Opened ${f.name} to edit: ${rm.pts.length} points to drag (fewer along straight stretches, from ${pts.length.toLocaleString("en-GB")}), with the original as a dashed line underneath.`;
+        notes.push("Saving makes a new file at a steady pace over the moving time; the original file isn't changed.");
+      }
       $("rmInfo").textContent = notes.join(" ");
       setTimeout(rmChanged, 2500);
     } catch (err) { $("rmError").textContent = err.message; }
-  });
+  }
+  $("rmGuideFile").addEventListener("change", () => { const f = $("rmGuideFile").files[0]; $("rmGuideFile").value = ""; if (f) rmLoadGpx(f, false); });
+  $("rmOpenFile").addEventListener("change", () => { const f = $("rmOpenFile").files[0]; $("rmOpenFile").value = ""; if (f) rmLoadGpx(f, true); });
+  $("rmOpenBtn").addEventListener("click", () => $("rmOpenFile").click());
   $("rmGuideUse").addEventListener("click", () => {
     if (!rm.guide) return;
     if (rm.pts.length && !confirm("Replace the route you've drawn with the dashed one?")) return;
+    rmUseGuide();
+  });
+  function rmUseGuide() {
     rmSnap();
     // Keep it editable: loosen the fit until there are at most 400 points
     let tol = 2, out = rmSimplify(rm.guide, tol);
@@ -11865,7 +12162,7 @@ ${pts}
     rm.pts = out.map(q => ({ lat: q.lat, lon: q.lon }));
     rm.sel = -1;
     rmDraw(); rmChanged();
-  });
+  }
   // One point a second, evenly along the route: a steady pace from start to end
   function rmBuildGpx() {
     const sec = Math.round(rmParseHms($("rmLen").value)), t0 = Math.round(Date.parse($("rmStart").value) / 1000);
@@ -12718,6 +13015,24 @@ ${pts}
     el.classList.toggle("gsv-busy", /…/.test(t) && !/[✓✅⚠❌✗]/.test(t));
   });
   busyMark();
+  // Wherever "📋 My Street View uploads" is written as text, show the toolbar's icon instead of the clipboard
+  function upIcons(root) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes("📋 My Street View uploads") ? 1 : 3 });
+    const hits = []; while (w.nextNode()) hits.push(w.currentNode);
+    hits.forEach(t => {
+      const parts = t.nodeValue.split("📋 "), frag = document.createDocumentFragment();
+      parts.forEach((txt, i) => {
+        if (i) { const ic = document.createElement("span"); ic.className = "up-ic"; ic.setAttribute("aria-hidden", "true"); frag.appendChild(ic); }
+        frag.appendChild(document.createTextNode(txt));
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+  upIcons(document.body);
+  new MutationObserver(recs => recs.forEach(r => {
+    const n = r.type === "characterData" ? r.target.parentNode : r.target;
+    if (n && n.textContent && n.textContent.includes("📋 My Street View uploads")) upIcons(n);
+  })).observe(document.body, { childList: true, characterData: true, subtree: true });
   let busyQueued = false;
   new MutationObserver(() => { if (!busyQueued) { busyQueued = true; requestAnimationFrame(() => { busyQueued = false; busyMark(); }); } }).observe(document.body, { childList: true, characterData: true, subtree: true });
   ["gsvCheckClose", "gsvSetupCancel", "gsvSigninCancel", "gsvPubClose", "gsvPhotosClose"].forEach(id => $(id).addEventListener("click", gsvClose));
