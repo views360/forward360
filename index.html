@@ -1057,8 +1057,8 @@
     .vx-pt-handle.stretch { border-radius: 4px; box-shadow: 0 0 0 3px rgba(251,191,36,.35); }
     /* Once the window is made bigger (button or corner), the editor fills it: the video and the map grow to the space */
     #vxModal .vx-sized:has(#vxStepSync.active) { display: flex; flex-direction: column; }
-    #vxModal .vx-sized #vxStepSync.active { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
-    #vxModal .vx-sized .vx-sync { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    #vxModal .vx-sized #vxStepSync.active { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+    #vxModal .vx-sized .vx-sync { flex: 1 1 auto; min-height: 420px; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
     #vxModal .vx-sized .vx-sync-video { display: flex; flex-direction: column; min-height: 0; }
     #vxModal .vx-sized .vx-sync-frame { aspect-ratio: auto; flex: 1 1 auto; min-height: 240px; }
     .vx-tools label { flex: 0 1 auto; padding: 6px 14px; font-size: 13px; align-items: center; gap: 8px; }
@@ -1076,7 +1076,8 @@
     .vx-vertex { background: #fff; border: 2px solid #f97316; border-radius: 50%; box-sizing: border-box; cursor: move; }
     .vx-vertex.sel { background: #f97316; border-color: #fff; }
     .vx-vertex.pinned { border-color: #f59e0b; box-shadow: 0 0 0 2px #f59e0b; }
-    .vx-sync-list { margin-top: 8px; font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px; }
+    /* Many pinned moments scroll within a few rows, so they never cover the buttons above */
+    .vx-sync-list { margin-top: 8px; font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px; flex: 0 0 auto; max-height: 92px; overflow-y: auto; align-content: flex-start; }
     .vx-sync-list span { border: 1px solid var(--border); border-radius: 14px; padding: 3px 4px 3px 10px; display: inline-flex; align-items: center; gap: 6px; }
     .vx-sync-list button { padding: 0 6px; font-size: 12px; line-height: 18px; }
     .vx-pin-icon { background: #f59e0b; color: #111; font: 700 11px/18px system-ui, sans-serif; text-align: center; border-radius: 50%; border: 2px solid #fff; }
@@ -1561,7 +1562,7 @@
         <p>Sharp corners in the drawing are rounded automatically. A drawn track is always an estimate, so Street View may still reject it; sync points make the biggest difference.</p></div>
       <div class="hitem" data-k="trace draw route no gpx without gpx shape points bend curve pin moments editor save route gpx"><h4>✏️ No GPX? Trace the route</h4><p>No GPX at all? On the first screen, choose <strong>No GPX available: I'll trace the route on a map</strong> and choose only the video. Then, in the settings, click <strong>✏️ Check or trace the route on a map</strong>. With a GPX (<strong>I have a GPX</strong>), the same button shows it on the satellite map beside the 360° video, with a blue dot where the GPX puts you at each moment. If it's right, just close the window and carry on. If it isn't, change the route or pin moments, and the track is then timed from the video instead of the GPX's times.</p>
         <p>The video frame shows in 360°: drag it to look around and scroll to zoom, which makes it easier to tell where you were. <strong>▭ Flat</strong> switches to the whole panorama. For a bigger video and map, click <strong>⤢</strong> at the top right of the window to fill the screen, or drag the window's bottom-right corner. <strong>↶ Undo</strong> (or Ctrl+Z) steps back through every change to the route and its pinned moments.</p>
-        <ol><li><strong>Step 1 · ✏️ Draw the route</strong>: plot the whole route first. Search for the place, then click the satellite map where the walk started, and along the way. Each click adds a point to the end; click the line to add a bend, drag a point to move it, and double-click a point (or select it and click <strong>Remove point</strong>) to delete it. <strong>Undo</strong> steps back.</li>
+        <ol><li><strong>Step 1 · ✏️ Draw the route</strong>: plot the whole route first. Search for the place, then click the satellite map where the walk started, and along the way. Each click adds a point to the end; drag the orange line to bend it there (or click it to add a point), use <strong>〰 Smooth the route (GPS wobble)</strong> to even out GPS zig-zags, drag a point to move it, and double-click a point (or select it and click <strong>Remove point</strong>) to delete it. <strong>Undo</strong> steps back.</li>
         <li>Optional, for tracing while you watch: tick <strong>pin each new point to the moment shown</strong>. Each point you add is pinned to the moment on screen, then the video moves on by the amount you choose (2 to 30 s), ready for the next point. A moment can only be pinned once, so two points can't share it.</li>
         <li><strong>Step 2 · 📌 Pin moments</strong>, available once there's a route: find a moment you can place, click that spot on the line, and click <strong>Pin</strong>. The blue dot shows where the track currently puts you at that moment.</li>
         <li><strong>💾 Save the route as GPX</strong> downloads the route, timed from the video, to keep or open in other tools.</li></ol>
@@ -1878,7 +1879,7 @@
 
     <div class="vx-step" id="vxStepSync">
       <div class="vx-seg vx-tools" role="radiogroup" aria-label="Editing tool">
-        <label title="Click the map to add points to the end of the route, click the line to add a bend, drag a point to move it"><input type="radio" name="vxTool" value="draw" /> <span><strong>1 · ✏️ Draw the route</strong><br><small>Plot the whole orange route first</small></span></label>
+        <label title="Click the map to add points to the end of the route, drag the line to bend it (or click it to add a point), drag a point to move it"><input type="radio" name="vxTool" value="draw" /> <span><strong>1 · ✏️ Draw the route</strong><br><small>Plot the whole orange route first</small></span></label>
         <label id="vxToolPinLabel" title="Find a moment in the video, click where you were on the route, then Pin"><input type="radio" name="vxTool" value="pin" /> <span><strong>2 · 📌 Pin moments</strong><br><small id="vxToolPinNote">Then pin moments along it</small></span></label>
       </div>
       <p class="vx-note" style="margin-top:0;" id="vxSyncHelp"></p>
@@ -1916,6 +1917,7 @@
           <div id="vxSyncMap"></div>
           <div class="vx-inline vx-draw-only" style="margin-top:6px;flex-wrap:wrap;">
             <button id="vxShapeDelete" disabled title="Remove the selected point (or double-click a point)">🗑 Remove point</button>
+            <button id="vxShapeSmooth" title="Evens out zig-zags where the points are close together, such as GPS wobble. The start, the end, and the corners of a drawn route stay put">〰 Smooth the route (GPS wobble)</button>
             <button id="vxShapeNew" title="Clear the route and draw it again from the start, with the GPX left on the map as a faint dashed line to follow">🆕 Start a new route</button>
             <div class="vx-pinnew">
               <label class="vx-inline" style="cursor:pointer;" title="For tracing while you watch: each point you add at the end of the route is pinned to the moment on screen, and the video then moves on, ready for the next point"><input type="checkbox" id="vxPinNew" /> Optional: pin each new point to the moment shown,</label>
@@ -1923,11 +1925,12 @@
             </div>
           </div>
           <div class="vx-inline vx-pin-only" style="margin-top:6px;"><button class="primary" id="vxSyncPin" disabled>📌 Pin: at this moment I was here</button> <span class="vx-note" id="vxSyncHint">Click the orange line where you were.</span></div>
+          <div class="vx-inline" style="margin-top:6px;flex-wrap:wrap;"><button id="vxShapeUndo" title="Undo the last change to the route or its pinned moments (Ctrl+Z)">↶ Undo</button><button id="vxShapeSave" title="Downloads the route, timed from the video, as a GPX file you can keep or open in other tools">💾 Save the route as GPX</button></div>
         </div>
       </div>
       <div id="vxSyncList" class="vx-sync-list"></div>
       <p class="vx-note" id="vxSyncInfo"></p>
-      <div class="modal-footer"><span class="vx-buttons"><button id="vxShapeUndo" title="Undo the last change to the route or its pinned moments (Ctrl+Z)">↶ Undo</button><button id="vxShapeSave" title="Downloads the route, timed from the video, as a GPX file you can keep or open in other tools">💾 Save the route as GPX</button></span><span class="vx-buttons"><button class="primary" id="vxSyncDone">Done</button></span></div>
+      <div class="modal-footer"><span></span><span class="vx-buttons"><button class="primary" id="vxSyncDone">Done</button></span></div>
     </div>
 
     <div class="vx-step" id="vxStepPts">
@@ -2360,7 +2363,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "5.8", F360_VERSION_DATE = "29 December 2026";
+const F360_VERSION = "5.10", F360_VERSION_DATE = "29 December 2026";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -9332,7 +9335,7 @@ ${pts}
     $("vxStepSync").classList.toggle("tool-draw", tool === "draw");
     $("vxStepSync").classList.toggle("tool-pin", tool === "pin");
     $("vxSyncHelp").innerHTML = tool === "draw"
-      ? "<strong>Step 1:</strong> plot the whole route. Click the map to add a point to the <strong>end</strong> of the route; click the line to add a bend, drag a point to move it, and double-click a point to remove it. On a curve, add a few points to follow it. When the orange route reaches the end of the walk, go to <strong>2 · Pin moments</strong>."
+      ? "<strong>Step 1:</strong> plot the whole route. Click the map to add a point to the <strong>end</strong> of the route; drag the line to bend it (or click it to add a point), drag a point to move it, and double-click a point to remove it. On a curve, add a few points to follow it. When the orange route reaches the end of the walk, go to <strong>2 · Pin moments</strong>."
       : "<strong>Step 2:</strong> find a moment in the video you can place on the map, such as reaching a gate, a bridge, or a corner. Click that spot on the orange line, then <strong>Pin</strong>. The track passes through every pinned spot at exactly that moment. The blue dot shows where the track currently puts you. To change the route, go back to step 1.";
     if (vs.map) vxSyncDraw();
   }
@@ -9430,26 +9433,65 @@ ${pts}
   }
 
   // Map clicks: in Draw, add to the end (or bend the line where it's clicked); in Pin, choose a spot on the route
+  // A new point in the stretch of drawn route nearest ll; returns its place
+  function vxShapeInsertAt(ll) {
+    const sh = vx.hand.shape;
+    const lat0 = sh[0].lat, mLon = 111320 * Math.cos(lat0 * Math.PI / 180);
+    const P = q => [(q.lon - sh[0].lon) * mLon, (q.lat - lat0) * 111320], [cx, cy] = P({ lat: ll.lat, lon: ll.lng });
+    let best = 0, bd = Infinity;
+    for (let k = 0; k < sh.length - 1; k++) {
+      const [ax, ay] = P(sh[k]), [bx, by] = P(sh[k + 1]), dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+      const t = L2 ? Math.max(0, Math.min(1, ((cx - ax) * dx + (cy - ay) * dy) / L2)) : 0;
+      const d = Math.hypot(cx - ax - t * dx, cy - ay - t * dy);
+      if (d < bd) { bd = d; best = k; }
+    }
+    sh.splice(best + 1, 0, { lat: ll.lat, lon: ll.lng });
+    return best + 1;
+  }
+  // Draw: press on the orange line and drag, and a new point appears there and follows the pointer
+  function vxLineDragWire() {
+    const el = vs.line && vs.line.getElement && vs.line.getElement();
+    if (!el || el._vxWired) return;
+    el._vxWired = true;
+    el.addEventListener("pointerdown", ev => {
+      if (ev.button !== 0 || vs.tool !== "draw" || !vxHasTrack()) return;
+      const x0 = ev.clientX, y0 = ev.clientY, start = vs.map.mouseEventToLatLng(ev);
+      let k = -1;
+      ev.stopPropagation();
+      vs.map.dragging.disable();
+      const move = e => {
+        if (k < 0) {
+          if (Math.hypot(e.clientX - x0, e.clientY - y0) < 5) return;
+          vxEditSnapshot();
+          vxEnsureShape();
+          if (vx.hand.shape.length < 2) return;
+          k = vxShapeInsertAt(start);
+        }
+        const ll = vs.map.mouseEventToLatLng(e);
+        vx.hand.shape[k] = { lat: ll.lat, lon: ll.lng };
+        vs.line.setLatLngs(vx.hand.shape.map(q => [q.lat, q.lon]));
+      };
+      const up = () => {
+        document.removeEventListener("pointermove", move);
+        document.removeEventListener("pointerup", up);
+        document.removeEventListener("pointercancel", up);
+        vs.map.dragging.enable();
+        if (k >= 0) { vs.skipClick = Date.now(); vs.selV = k; vxEdited(); }
+      };
+      document.addEventListener("pointermove", move);
+      document.addEventListener("pointerup", up);
+      document.addEventListener("pointercancel", up);
+    });
+  }
   function vxSyncMapClick(e, onLine) {
+    if (vs.skipClick && Date.now() - vs.skipClick < 400) return; // the click that ends a drag of the line
     const ll = e.latlng;
     if (vs.tool === "draw") {
       vxEditSnapshot();
       vxEnsureShape();
       const sh = vx.hand.shape;
-      if (onLine && sh.length >= 2) {
-        // Insert into the segment of the drawn points nearest the click
-        const lat0 = sh[0].lat, mLon = 111320 * Math.cos(lat0 * Math.PI / 180);
-        const P = q => [(q.lon - sh[0].lon) * mLon, (q.lat - lat0) * 111320], [cx, cy] = P({ lat: ll.lat, lon: ll.lng });
-        let best = 0, bd = Infinity;
-        for (let k = 0; k < sh.length - 1; k++) {
-          const [ax, ay] = P(sh[k]), [bx, by] = P(sh[k + 1]), dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
-          const t = L2 ? Math.max(0, Math.min(1, ((cx - ax) * dx + (cy - ay) * dy) / L2)) : 0;
-          const d = Math.hypot(cx - ax - t * dx, cy - ay - t * dy);
-          if (d < bd) { bd = d; best = k; }
-        }
-        sh.splice(best + 1, 0, { lat: ll.lat, lon: ll.lng });
-        vs.selV = best + 1;
-      } else {
+      if (onLine && sh.length >= 2) vs.selV = vxShapeInsertAt(ll);
+      else {
         sh.push({ lat: ll.lat, lon: ll.lng });
         vs.selV = sh.length - 1;
         if ($("vxPinNew").checked) {
@@ -9612,6 +9654,7 @@ ${pts}
   }
 
   function vxSyncDraw() {
+    vxLineDragWire(); // once the line is on the map
     const has = vxHasTrack(), path = has && vx.hand.on ? vx.hand.path : null;
     vs.ghost.setLatLngs(vx.hand.shape && vx.hand.ghost ? vx.hand.ghost : []);
     if ($("vxShapeNew")) $("vxShapeNew").style.display = vx.gpxOrig ? "" : "none"; // only useful with a GPX to follow
@@ -9677,6 +9720,38 @@ ${pts}
     vxEdited();
   }
   $("vxShapeDelete").addEventListener("click", vxShapeRemove);
+  // Smooth the route: the same gentle five-point average as elsewhere, only where points are close together
+  // (as in a recorded GPS track), so the start, the end, and the corners of a drawn route stay put
+  $("vxShapeSmooth").addEventListener("click", () => {
+    const sh = vx.hand.shape || (vxHasTrack() && vx.gpxShifted ? vxSimplify(vx.gpxShifted.points, 1.5) : null);
+    if (!sh || sh.length < 3) return;
+    const c = Math.cos(sh[0].lat * Math.PI / 180), W = [0.06, 0.24, 0.4, 0.24, 0.06];
+    const xy = sh.map(q => [q.lon * 111320 * c, q.lat * 110574]);
+    const gap = (i, j) => Math.hypot(xy[i][0] - xy[j][0], xy[i][1] - xy[j][1]);
+    let maxMove = 0;
+    const moves = [];
+    const out = sh.map((q, k) => {
+      if (k === 0 || k === sh.length - 1 || gap(k - 1, k) > 40 || gap(k, k + 1) > 40) return q;
+      let sx = 0, sy = 0, sw = 0;
+      for (let o = -2; o <= 2; o++) { const j = k + o; if (j < 0 || j >= xy.length) continue; sx += xy[j][0] * W[o + 2]; sy += xy[j][1] * W[o + 2]; sw += W[o + 2]; }
+      const d = Math.hypot(sx / sw - xy[k][0], sy / sw - xy[k][1]);
+      if (d < 0.01) return q;
+      maxMove = Math.max(maxMove, d);
+      const nq = { lat: sy / sw / 110574, lon: sx / sw / (111320 * c) };
+      moves.push([q, nq]);
+      return nq;
+    });
+    if (!moves.length) {
+      $("vxSyncInfo").textContent = "Nothing to smooth: smoothing evens out closely spaced GPS points, and these points are more than 40 m apart, as in a drawn route.";
+      return;
+    }
+    vxEditSnapshot();
+    vxEnsureShape();
+    moves.forEach(([q, nq]) => vx.hand.pins.forEach(p => { if (Math.abs(p.lat - q.lat) < 1e-9 && Math.abs(p.lon - q.lon) < 1e-9) { p.lat = nq.lat; p.lon = nq.lon; } }));
+    vx.hand.shape = out;
+    vxEdited();
+    $("vxSyncInfo").textContent = `✓ Route smoothed: ${moves.length} point${moves.length === 1 ? "" : "s"} moved, by up to ${maxMove < 0.1 ? "0.1" : maxMove.toFixed(1)} m. Click again for more, or Ctrl+Z to undo. ` + $("vxSyncInfo").textContent;
+  });
   $("vxShapeNew").addEventListener("click", vxShapeNew);
   document.addEventListener("keydown", e => {
     if (!$("vxStepSync").classList.contains("active") || !vxModal.classList.contains("open")) return;
