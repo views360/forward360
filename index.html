@@ -1198,7 +1198,6 @@
 <header>
   <div class="brand">
     <span><span class="f360-logo" aria-hidden="true"></span>Forward360 <span class="f360-ver" data-ver="short"></span></span>
-    <button id="routeMakerBtn" hidden title="Make a GPX route">🧭</button>
     <button id="helpBtn" class="icon-btn ic-help" title="How to use (?)" aria-label="How to use"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 1 1 5.1 3.1c-1 .5-1.7 1.2-1.7 2.4v.6"/><circle cx="12" cy="18.6" r="0.9" fill="currentColor" stroke="none"/></svg></button>
     <a class="juice-link" href="https://buymeacoffee.com/kelvinahill" target="_blank" rel="noopener" title="Buy me some juice" aria-label="Buy me some juice"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M19 3 L23 3" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/><path d="M21 3 L18 14" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/><path d="M8 9 H24 L22 28 a2 2 0 0 1 -2 2 H12 a2 2 0 0 1 -2 -2 Z" fill="rgba(255,255,255,0.12)" stroke="#e5e7eb" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 14 H22.8 L21.4 28 a1.4 1.4 0 0 1 -1.4 1.3 H12 a1.4 1.4 0 0 1 -1.4 -1.3 Z" fill="#f59e0b"/><path d="M9.2 14 H22.8 L22.6 16 H9.4 Z" fill="#fbbf24"/><circle cx="24.5" cy="10" r="4.2" fill="#fb923c" stroke="#fff7ed" stroke-width="1"/><path d="M24.5 6.3 V13.7 M20.8 10 H28.2 M21.9 7.4 L27.1 12.6 M27.1 7.4 L21.9 12.6" stroke="#fed7aa" stroke-width="0.8"/></svg></a>
   </div>
@@ -1209,6 +1208,7 @@
   <div class="toolbar-group" id="toolbar" role="toolbar" aria-label="Main tools">
     <label class="file-btn icon-btn ic-file with-label" title="Load 360° JPGs (one photo or a whole sequence), or Insta360 .insp photos" aria-label="Load 360° JPGs"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg><span class="ib-label">Load</span><input type="file" id="fileInput" accept=".jpg,.jpeg,image/jpeg,.insp,.json,application/json" multiple /></label>
     <button id="extractVideoBtn" class="icon-btn ic-file" title="360° video + GPX: extract JPGs, or prep a blue line for Street View" aria-label="Video and GPX: extract JPGs or prep a blue line"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></button>
+    <button id="routeMakerBtn" class="icon-btn ic-file" title="Make a GPX route: draw it on a map, set its start and moving time, and save it as a .gpx" aria-label="Make a GPX route"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="5.5" r="2.2"/><path d="M6.8 17c3-1.5 2.5-5 5.5-5.5s4.5-2 5.4-4.6" stroke-dasharray="2.2 2.2"/></svg></button>
     <span class="tb-sep" aria-hidden="true"></span>
     <button id="prevPhotoBtn" class="icon-btn ic-nav" disabled title="Previous photo (←)" aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button id="nextPhotoBtn" class="icon-btn ic-nav" disabled title="Next photo (→)" aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1217,7 +1217,7 @@
     <button id="downloadOneBtn" class="icon-btn ic-save" disabled title="Save current JPG (this photo, with your changes)" aria-label="Save current JPG"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="14" height="11" rx="1.5"/><circle cx="7" cy="7.5" r="1.3"/><path d="M3 13l4-4 3 3 2-2 4 4"/><path d="M19 10.5v9M15.8 16.5l3.2 3.2 3.2-3.2"/></svg></button>
     <button id="downloadAllBtn" class="icon-btn ic-save" disabled title="Download all modified photos (.zip)" aria-label="Download all modified photos as a zip"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 2.5v1.5M11 4v1.5M9.5 5.5V7M11 7v1.5M9.5 8.5V10" stroke-width="1.5"/><rect x="8.6" y="10.5" width="3.3" height="3.5" rx="0.6"/><path d="M15 13.5v5.5M12.8 17l2.2 2.2 2.2-2.2" stroke-width="1.6"/></svg></button>
     <span class="tb-sep" aria-hidden="true"></span>
-    <button id="publishGsvBtn" class="icon-btn ic-gsv" title="Publish to Street View" aria-label="Publish to Street View"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></button>
+    <button id="publishGsvBtn" class="icon-btn ic-gsv" disabled title="Publish to Street View (load photos first)" aria-label="Publish to Street View"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></button>
     <button id="myGsvBtn" class="icon-btn ic-gsv" title="My Street View uploads: your photos and blue line videos (status, links, and delete)" aria-label="My Street View uploads"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></button>
   </div>
   <div class="menu-wrap">
@@ -1229,7 +1229,7 @@
       <button data-proxy="projectInput"><span class="am-ic">📂</span>Open project</button>
       <button data-proxy="saveProjectBtn"><span class="am-ic">💾</span>Save project</button>
       <div class="am-h">GPX</div>
-      <button data-proxy="routeMakerBtn"><span class="am-ic">🧭</span>Make a GPX route</button>
+      <button data-proxy="routeMakerBtn"><span class="am-ic ic-file"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18.5" r="2.2"/><circle cx="19" cy="5.5" r="2.2"/><path d="M6.8 17c3-1.5 2.5-5 5.5-5.5s4.5-2 5.4-4.6" stroke-dasharray="2.2 2.2"/></svg></span>Make a GPX route</button>
       <div class="am-h">Move and edit</div>
       <button data-proxy="prevPhotoBtn"><span class="am-ic ic-nav"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>Previous photo</button>
       <button data-proxy="nextPhotoBtn"><span class="am-ic ic-nav"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>Next photo</button>
@@ -1302,8 +1302,8 @@
       <button id="viewCrosshair" style="display:none;" title="Set forward view as image centre" aria-label="Set forward view as image centre"></button>
       <div id="alignToast"></div>
       <button id="skipBtn" hidden></button>
-      <button id="smoothBtn" hidden></button>
-      <button id="moveAllBtn" hidden></button>
+      <button id="smoothBtn" hidden disabled></button>
+      <button id="moveAllBtn" hidden disabled></button>
       <div id="blurBar" role="status"><span id="blurBarText"></span><span class="blur-shape" role="group" aria-label="Shape"><button data-shape="rect" title="Rectangle: number plates, signs, windows" aria-label="Rectangle"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="1.5"/></svg></button><button data-shape="oval" title="Oval: faces" aria-label="Oval"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="10" cy="10" rx="6.5" ry="7.5"/></svg></button></span><span class="blur-bar-btns"><button id="blurUndoBtn" title="Undo (Ctrl+Z)">↶</button><button id="blurClearBtn">Clear all</button><button id="blurDoneBtn" class="primary">Done</button></span></div>
       <div id="blurDraw"></div>
       <div id="levelGuide" aria-hidden="true"><div class="lg-h"></div><div class="lg-h lg-h2"></div><div class="lg-h lg-h3"></div><div class="lg-v"></div></div>
@@ -1540,6 +1540,7 @@
         <li>Check the report, the speed chart (grey: as recorded; green: cleaned), the picture of the line from above, and the elevation chart (grey: as recorded; blue: the smoothed heights that go into the new GPX, if kept). <strong>Elevation</strong> is kept unless the track was moved, resized, turned, edited, or drawn, when its heights can't be trusted; Street View doesn't need it, so leave it out if the chart shows it's wrong, such as a boat well above sea level or a sudden jump. <strong>Split into parts</strong> makes the route into two to six separate videos, each with its own GPX, to publish separately: if Google keeps rejecting a long route, the good parts can still get through. With a lower frame rate, <strong>Pick the sharpest frame near each moment</strong> (on by default) checks every frame and keeps the sharpest within a quarter of a second of each moment, so a jolt or a blurred step isn't the one kept; at 2 fps or less, each frame is also encoded more carefully. <strong>Which to try:</strong> a lower frame rate first, because it uploads and processes faster. If Google won't publish it, try <strong>Original frame rate</strong>, which keeps information such as the camera's motion data and gives the whole route its best chance, though it's slower and can't be split. If that fails too, go back to a lower frame rate and split the route into parts, so most of it can still be published. Each setting sits above the chart it changes. Two of them tidy up the GPS. <strong>Smooth the timing</strong> fixes <em>when you were where</em>: it evens out your pace along the route; make it stronger if the green speed line is still jumpy, or lighter if the line cuts corners or your stops get blurred. <strong>Straighten the line</strong> fixes <em>the shape of the line</em>: it takes the side-to-side zigzag out of the blue line by moving it sideways only, so your pace and stops don't change: Standard suits most GPS tracks; choose Strong for a badly wandering track, or Off for a route you traced exactly. Stronger straightening cuts more off corners, so check the line on the map; the report says how far the line was moved. Then click <strong>Make the video and GPX</strong>.</li></ol>
         <p>The new video plays in real time, so the GPX lines up second for second without being stretched. The track is cleaned up: repeated times and impossible spikes are removed, it's resampled to one point a second on whole seconds, smoothed, and trimmed to the part both files cover. The video's recording time is set to the track's first point and it's tagged as 360°. These are the usual causes of “Inaccurate GPS” and “Jumpy GPS”. Everything is saved on your computer in a "&lt;video name&gt;_StreetView" folder inside the Forward360 folder, with a report of what changed. When it finishes, <strong>📂 Show the files in their folder</strong> opens that folder with the video selected, ready to add to your publishing tool; each file also has a <strong>⬇ Download</strong> link if you want a copy in your Downloads folder.</p>
         <p>If the video already has the frame rate you choose, plays at real speed, has GPS from start to end, and you haven't chosen colour changes, a nadir patch, a smaller picture size or parts, Forward360 copies it as it is instead of making it again. That's much quicker, and nothing is lost. The settings summary says when this happens.</p>
+        <p>A time-lapse is made the way Google has accepted 11K time-lapses: slowed to real speed with the x265 encoder at quality 18 (preset medium), with FFmpeg's own keyframe spacing and no 360° tag added. Forward360 suggests 1 fps for it, even when the camera took a frame only every 2 seconds: each frame is then shown twice. 0.5 fps is still there by choice.</p>
         <p>Large videos keep their full size, including 8K and 11K. Above 8K the app uses the x265 software encoder (HEVC, H.265), which is slower, so allow extra time for long videos. For a video larger than 8K, <strong>Picture size</strong> (next to the frame rate) can make it 8K (7680×3840) instead: it's smaller and quicker to make, with less detail. If Google keeps turning down a full-size video, try 8K to see whether the size is the problem. The report and your upload records note the size used.</p>
         <p><strong>🌍 Publish it straight from Forward360.</strong> The finished screen has <strong>Publish this blue line to Street View</strong>. After you sign in to Google, the video is uploaded with its cleaned GPS track and start time. Google then processes it, which can take from minutes to days. The screen checks its progress while it's open, and <strong>📋 My Street View uploads › 🎞️ Blue line videos</strong> shows every blue line on your account. If Google's processing fails, you see what Google reports (often only a general code such as <em>FAILED_TO_REFINE_POSITIONS</em> or <em>GPS_DATA_GAP</em>) with some suggestions for what else to try. Big videos take a while: the upload shows how long is left at your connection's speed. Google's sign-in lasts about an hour, so for an upload longer than that you're asked to <strong>Continue with Google</strong> before the last step, and the video is never sent twice; if the last step still fails, <strong>Finish publishing</strong> retries it without uploading again. To remove a published blue line, use <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">Street View Studio</a>.</p>
         <p><strong>🗺️ Finding a blue line.</strong> In 📋 My Street View uploads, <strong>Find by area</strong> opens a map: move and zoom it to where the blue line runs, and only blue lines passing through that area are listed. You can also type a page number to jump straight to it.</p>
@@ -1567,9 +1568,9 @@
         <p>Between pinned moments, the speed comes from the video (after <strong>🎞️ Estimate speed changes from the video</strong>), so stops are kept. Pinned moments are places, so they stay put when you edit the route.</p></div>
       <div class="hitem" data-k="start time length duration hh:mm:ss started timelapse interval route window typed"><h4>⏱ Started and Duration in the route window</h4><p>When the track is timed from the video, the route window shows <strong>Started</strong> and <strong>Duration</strong> under <strong>Recorded as</strong>. <strong>Started</strong> is the same as <strong>Recording started</strong> in the settings, in your computer's time zone: type the right time if the camera's clock was wrong. <strong>Duration</strong> shows how long the track lasts, as hh:mm:ss: the video's length, or for a time-lapse, its frames times the interval set in <strong>Recorded as</strong>. It follows the video and can't be typed here. <strong>💾 Save the route as GPX</strong> saves the track with these times. To make a GPX of any length, use <strong>🧭 Make a GPX route</strong>.</p></div>
       <div class="hitem" data-k="make gpx route maker draw route gpx.studio no video create gpx file start time length hh:mm:ss speed save gpx fix faulty gpx"><h4>🧭 Make a GPX route (no video needed)</h4><p><strong>☰ Menu › Make a GPX route</strong> draws a route and saves it as a GPX file, as gpx.studio does. It works on the website and the desktop version.</p>
-        <ol><li>Search for the place, then click the map where the route starts and along the way. Each click adds a point to the end. Drag the orange line to bend it there (or click it to add a point without moving it), drag a point to move it, and double-click a point (or select it and click <strong>🗑 Remove point</strong>) to delete it. <strong>↶ Undo</strong> (Ctrl+Z), <strong>⇄ Reverse</strong> and <strong>✕ Clear route</strong> are underneath. The start point has a green ring and the end a red one.</li>
+        <ol><li>Search for the place, then click the map where the route starts and along the way. Each click adds a point to the end. Drag the orange line to bend it there (or click it to add a point without moving it), drag a point to move it, and double-click a point (or select it and click <strong>🗑 Remove point</strong>) to delete it. <strong>↶ Undo</strong> (Ctrl+Z), <strong>〰 Smooth the route (GPS wobble)</strong>, <strong>⇄ Reverse</strong> and <strong>✕ Clear route</strong> are underneath. The start point has a green ring and the end a red one.</li>
         <li>To fix a faulty GPX, click <strong>📂 Show a GPX underneath</strong>: it's shown as a dashed line to follow, and its start time and length are filled in. <strong>✏️ Use it as the route</strong> turns it into points you can edit, with fewer points along straight stretches.</li>
-        <li>Set <strong>Started</strong> (your computer's time zone) and <strong>Moving time (hh:mm:ss)</strong>, and the <strong>average speed</strong> is worked out, in km/h or mph. Or type an <strong>average speed</strong> instead and the moving time is worked out from the distance.</li>
+        <li>Set <strong>Started</strong> (your computer's time zone) and <strong>Moving time (hh:mm:ss)</strong>: type only the digits, and the colons are added for you, filling from the right (1530 becomes 00:15:30), and the <strong>average speed</strong> is worked out, in km/h or mph. Or type an <strong>average speed</strong> instead and the moving time is worked out from the distance.</li>
         <li><strong>💾 Save as GPX</strong> saves the file with one point a second, at a steady pace from start to end. Times are stored as UTC, as GPX files use.</li></ol>
         <p>The route is kept in this browser, so it's still there next time you open the window.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
@@ -2325,12 +2326,13 @@
     <div class="vx-inline" style="margin-top:6px;flex-wrap:wrap;">
       <button type="button" id="rmRemove" disabled title="Remove the selected point (or double-click a point)">🗑 Remove point</button>
       <button type="button" id="rmUndo" disabled title="Undo the last change (Ctrl+Z)">↶ Undo</button>
+      <button type="button" id="rmSmooth" disabled title="Evens out zig-zags along the route, such as GPS wobble in a GPX you're using as the route. The start and end stay put">〰 Smooth the route (GPS wobble)</button>
       <button type="button" id="rmReverse" title="Make the end the start, and the start the end">⇄ Reverse</button>
       <button type="button" id="rmClear" title="Remove the whole route and start again">✕ Clear route</button>
     </div>
     <div class="rm-time">
       <label class="vx-inline">Started <input type="datetime-local" id="rmStart" step="1" title="When the route starts, in your computer's time zone" /></label>
-      <label class="vx-inline" title="How long the route takes while moving, in hours, minutes and seconds. The average speed is worked out from it">Moving time (hh:mm:ss) <input type="text" id="rmLen" placeholder="hh:mm:ss" inputmode="numeric" /></label>
+      <label class="vx-inline" title="How long the route takes while moving. Just type the digits: the colons are added for you, filling from the right (1530 becomes 00:15:30)">Moving time (hh:mm:ss) <input type="text" id="rmLen" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" /></label>
       <label class="vx-inline" title="Worked out from the distance and the moving time. Or type a speed, and the moving time is worked out instead">Average speed <input type="number" id="rmSpeed" min="0.1" max="300" step="0.1" /></label>
       <select id="rmUnit" aria-label="Speed in"><option value="kmh">km/h</option><option value="mph">mph</option></select>
       <label class="vx-inline">File name <input type="text" id="rmName" style="width:200px;" />.gpx</label>
@@ -2358,7 +2360,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "5.7", F360_VERSION_DATE = "29 December 2026";
+const F360_VERSION = "5.8", F360_VERSION_DATE = "29 December 2026";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -5540,6 +5542,11 @@ function updateStreetViewArrows() {
   }
 
   function renderFileList() {
+    // Tools that only work on loaded photos (the menu mirrors these)
+    const placed = state.photos.filter(p => !p.skip && p.lat !== null && p.lon !== null).length;
+    document.getElementById("publishGsvBtn").disabled = !state.photos.length;
+    document.getElementById("smoothBtn").disabled = placed < 3;
+    document.getElementById("moveAllBtn").disabled = placed < 1;
     const listEl = document.getElementById("fileList");
     listEl.innerHTML = "";
     document.getElementById("fileCountLabel").textContent = `${state.photos.length} photo${state.photos.length === 1 ? "" : "s"} loaded`;
@@ -7632,10 +7639,11 @@ function updateStreetViewArrows() {
       $("vxTlInterval").value = nice.reduce((a, b) => Math.abs(b - n) < Math.abs(a - n) ? b : a);
     } else $("vxRecMode").value = "normal";
     $("vxPrepFps").value = vxModeKeyForSpeed(gpxTypicalSpeed(g) * 3.6);
-    // Never suggest more frames than the video has (a time-lapse every 2 s: 0.5 fps); 1 fps stays available by choice
+    // Never suggest more frames than the video has, but never less than 1 fps: a time-lapse every 2 s is made at
+    // 1 fps with each frame shown twice, as Google has accepted, rather than 0.5 fps (still there by choice)
     const realFps = v.fps ? v.fps / vxPrepK() : 60;
-    if (parseFloat($("vxPrepFps").value) > realFps + 1e-6) {
-      const fit = Array.from($("vxPrepFps").options).map(o => parseFloat(o.value)).filter(x => x <= realFps + 1e-6).sort((x, y) => y - x)[0];
+    if (parseFloat($("vxPrepFps").value) > Math.max(1, realFps) + 1e-6) {
+      const fit = Array.from($("vxPrepFps").options).map(o => parseFloat(o.value)).filter(x => x >= 1 && x <= Math.max(1, realFps) + 1e-6).sort((x, y) => y - x)[0];
       if (fit) $("vxPrepFps").value = String(fit);
     }
     vxPrepFpsLimits();
@@ -8287,6 +8295,13 @@ ${pts}
       $("vxEleNote").textContent = changed ? "Left out because the track was moved, resized, turned, edited, or drawn, so its heights can't be trusted. Street View doesn't need them."
         : "Street View doesn't need it. Check the chart below, and leave it out if it's wrong, such as a boat shown well above sea level.";
     }
+    // No heights in the GPX at all: there's nothing to keep
+    const hasEle = ((vx.gpxBase && vx.gpxBase.points) || []).some(p => p.ele !== null && p.ele !== undefined && isFinite(p.ele));
+    $("vxEle").querySelector('option[value="keep"]').disabled = !hasEle;
+    if (!hasEle) {
+      $("vxEle").value = "drop";
+      $("vxEleNote").textContent = "The GPX has no elevation, so there's nothing to keep. Street View doesn't need it.";
+    }
     vxShow("vxStepPrep"); vxPrepShow();
   });
   $("vxEle").addEventListener("change", () => { vx.eleTouched = true; vxPrepShow(); });
@@ -8322,6 +8337,9 @@ ${pts}
         const big = ["libx265", "libx264", "libkvazaar"];
         encoders = [...big.filter(e => encoders.includes(e)), ...encoders.filter(e => !big.includes(e))];
       }
+      // A time-lapse is made the way Google has accepted 11K time-lapses: x265 first, at any size
+      const plainTl = !plan.orig && plan.K !== 1;
+      if (plainTl && encoders.includes("libx265")) encoders = ["libx265", ...encoders.filter(e => e !== "libx265")];
       if (!encoders.length) throw new Error("FFmpeg has none of the video encoders this needs.");
       let nadirB64 = null;
       if (vxNadirUsed(plan)) { $("vxRunDetail").textContent = "Drawing the nadir patch…"; nadirB64 = await nadirBandPng(vx.video.width, vx.video.height); }
@@ -8337,7 +8355,7 @@ ${pts}
           if (!tried.includes(enc)) tried.push(enc);
           $("vxRunDetail").textContent = partTxt + (plan.orig ? "Copying the original video…" : `Encoding with ${enc}…`);
           const tlSecs = $("vxRecMode").value === "timelapse" ? parseFloat($("vxTlInterval").value) : NaN;
-          const body = JSON.stringify({ id: vx.video.id, encoder: enc, copy: plan.orig, fps: q.fps, k: q.K, ss: q.ss, t: q.tSrc,
+          const body = JSON.stringify({ id: vx.video.id, encoder: enc, copy: plan.orig, fps: q.fps, k: q.K, ss: q.ss, t: q.tSrc, ...(plainTl ? { plain: true } : {}),
             ...(q.K !== 1 && tlSecs > 0 ? { tl: tlSecs } : {}),
             ...(vxPrepBestOn() ? { best: true } : {}),
             ...(vxSize8k() ? { size: "8k" } : {}),
@@ -8358,7 +8376,7 @@ ${pts}
             $("vxRunMsg").textContent = info.phase === "choosing" ? `Choosing the sharpest frames: ${Math.floor(frac * 100)}%` : `${plan.orig ? "Copying" : "Making"} the video${n > 1 ? "s" : ""}: ${Math.floor(frac * 100)}%`;
             $("vxRunDetail").textContent = partTxt + `${plan.orig ? "unchanged copy" : enc}${info.scaled ? ` (reduced to ${info.width ? info.width + "×" + info.height : "4096×2048"})` : ""}` + (eta !== null ? ` · about ${eta < 90 ? eta + " s" : Math.round(eta / 60) + " min"} left` : "");
           }
-          if (info.state === "done") { partUsed = used = enc; vx.lastEncoder = enc; files.scaled = info.scaled; files.scaledTo = info.width ? `${info.width}x${info.height}` : null; files.tagged = info.tagged; files.size = info.size;
+          if (info.state === "done") { partUsed = used = enc; vx.lastEncoder = enc; files.scaled = info.scaled; files.scaledTo = info.width ? `${info.width}x${info.height}` : null; files.tagged = info.tagged; files.plain = !!info.plain; files.size = info.size;
             if (info.best) { files.best = true; files.swapped = info.swapped || 0; files.frames = info.frames || 0; }
             const bestErr = info.best_error || info.bestError;
             if (bestErr) files.bestError = String(bestErr).split("\n").filter(Boolean).slice(-2).join(" ").slice(0, 300);
@@ -8394,7 +8412,7 @@ ${pts}
       </div>
       <ul class="vx-files">
         ${ok.map(({ plan: q, files: f }) => `${n > 1 ? `<li style="list-style:none;margin-left:-18px;margin-top:6px;"><strong>Part ${q.part} of ${n}</strong> · ${Math.round(q.b - q.a)} s · ${(q.stats.dist / 1000).toFixed(2)} km</li>` : ""}
-        <li>🎞️ <strong>${escapeHtml(f.video.split("/").pop())}</strong> ${vxDl(f.video)} · ${plan.orig ? `${plan.same ? "copied as it is" : "the original, unchanged"} (${+plan.fps.toFixed(2)} fps)` : plan.fps + " fps"} · ${(f.size / 1048576).toFixed(f.size > 1048576 * 10 ? 0 : 1)} MB${f.best ? ` · sharpest frames picked (${f.swapped} of ${f.frames} swapped for a sharper one)` : f.bestError ? " · the sharpest frames couldn't be used, so the frame on each moment was kept (the report says why)" : ""}${f.tagged ? " · tagged as 360°" : ""}${f.scaled ? (f.scaledTo && !/^4096x/.test(f.scaledTo) ? ` · reduced to ${f.scaledTo.replace("x", "×")}, as chosen in Picture size` : " · reduced to 4096×2048 (this computer's FFmpeg can't encode larger)") : ""}</li>
+        <li>🎞️ <strong>${escapeHtml(f.video.split("/").pop())}</strong> ${vxDl(f.video)} · ${plan.orig ? `${plan.same ? "copied as it is" : "the original, unchanged"} (${+plan.fps.toFixed(2)} fps)` : plan.fps + " fps"} · ${(f.size / 1048576).toFixed(f.size > 1048576 * 10 ? 0 : 1)} MB${f.best ? ` · sharpest frames picked (${f.swapped} of ${f.frames} swapped for a sharper one)` : f.bestError ? " · the sharpest frames couldn't be used, so the frame on each moment was kept (the report says why)" : ""}${f.tagged ? " · tagged as 360°" : ""}${f.plain ? " · made as a time-lapse that Google has accepted (x265, quality 18, no 360° tag added)" : ""}${f.scaled ? (f.scaledTo && !/^4096x/.test(f.scaledTo) ? ` · reduced to ${f.scaledTo.replace("x", "×")}, as chosen in Picture size` : " · reduced to 4096×2048 (this computer's FFmpeg can't encode larger)") : ""}</li>
         <li>📍 <strong>${escapeHtml(f.gpx.split("/").pop())}</strong> ${vxDl(f.gpx)} · ${q.stats.outPoints} points, one a second, matching the video</li>
         <li>📝 <strong>${escapeHtml(f.report.split("/").pop())}</strong> ${vxDl(f.report)} · what was changed</li>`).join("")}
       </ul>
@@ -11209,6 +11227,7 @@ ${pts}
     $("rmInfo").textContent = [msgs.join(" · "), ...probs].filter(Boolean).join("  ");
     $("rmSave").disabled = !(rm.pts.length >= 2 && L > 0 && sec >= 1 && !isNaN(start));
     $("rmRemove").disabled = !(rm.sel >= 0 && rm.sel < rm.pts.length);
+    $("rmSmooth").disabled = rm.pts.length < 3;
   }
   function rmDraw() {
     if (!rm.map) return;
@@ -11369,6 +11388,38 @@ ${pts}
   $("rmXBtn").addEventListener("click", rmClose);
   $("rmUndo").addEventListener("click", rmUndo);
   $("rmRemove").addEventListener("click", () => rmRemoveAt(rm.sel));
+  // Smooth the route: the same gentle five-point average as for photos, with the start and end kept in place
+  $("rmSmooth").addEventListener("click", () => {
+    const P = rm.pts;
+    if (P.length < 3) return;
+    const c = Math.cos(P[0].lat * Math.PI / 180), W = [0.06, 0.24, 0.4, 0.24, 0.06];
+    const xy = P.map(q => [q.lon * 111320 * c, q.lat * 110574]);
+    rmSnap();
+    // Only where the points are close together, as in a recorded GPS track: the corners of a drawn route stay put
+    const gap = (i, j) => Math.hypot(xy[i][0] - xy[j][0], xy[i][1] - xy[j][1]);
+    let maxMove = 0, moved = 0;
+    rm.pts = xy.map((v, k) => {
+      if (k === 0 || k === xy.length - 1 || gap(k - 1, k) > 40 || gap(k, k + 1) > 40) return P[k];
+      moved++;
+      let sx = 0, sy = 0, sw = 0;
+      for (let o = -2; o <= 2; o++) { const j = k + o; if (j < 0 || j >= xy.length) continue; sx += xy[j][0] * W[o + 2]; sy += xy[j][1] * W[o + 2]; sw += W[o + 2]; }
+      maxMove = Math.max(maxMove, Math.hypot(sx / sw - v[0], sy / sw - v[1]));
+      return { lat: sy / sw / 110574, lon: sx / sw / (111320 * c) };
+    });
+    if (!moved) { rm.undo.pop(); $("rmUndo").disabled = !rm.undo.length; $("rmError").textContent = "Nothing to smooth: smoothing evens out closely spaced GPS points, and these points are more than 40 m apart, as in a drawn route."; return; }
+    rmDraw(); rmChanged();
+    $("rmError").textContent = `✓ Route smoothed: ${moved} point${moved === 1 ? "" : "s"} moved, by up to ${maxMove < 0.1 ? "0.1" : maxMove.toFixed(1)} m. Click again for more, or Ctrl+Z to undo.`;
+  });
+  // Moving time: type only digits and the colons appear, filling from the right like a timer (1530 → 00:15:30)
+  $("rmLen").addEventListener("input", () => {
+    const el = $("rmLen"), v = el.value;
+    if (/[a-z]/i.test(v)) return; // "1h 20m" is still understood, as typed
+    const d = v.replace(/\D/g, "").replace(/^0+(?=\d{7})/, "").slice(-6);
+    if (!d) { el.value = ""; return; }
+    const p = d.padStart(6, "0");
+    el.value = `${p.slice(0, 2)}:${p.slice(2, 4)}:${p.slice(4)}`;
+    el.setSelectionRange(el.value.length, el.value.length);
+  });
   $("rmReverse").addEventListener("click", () => { if (rm.pts.length < 2) return; rmSnap(); rm.pts.reverse(); rm.sel = -1; rmDraw(); rmChanged(); });
   $("rmClear").addEventListener("click", () => { if (!rm.pts.length) return; rmSnap(); rm.pts = []; rm.sel = -1; rmDraw(); rmChanged(); });
   $("rmLen").addEventListener("change", () => {
