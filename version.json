@@ -1,1 +1,1 @@
-{"version": "5.6", "date": "28 December 2026", "notes": "Windows: FFmpeg now includes the x264 and x265 encoders, used for 11K blue lines."}
+{"version": "5.7", "date": "29 December 2026", "notes": "A blue line video that already has the chosen frame rate and needs no changes is copied as it is, instead of being made again."}
