@@ -647,7 +647,17 @@
     /* Search and Aim all side by side along the top; the search box narrows to make room */
     #map .leaflet-top.leaflet-left { display: flex; align-items: flex-start; right: 10px; }
     #map .leaflet-top.leaflet-left .map-search { flex: 0 1 290px; min-width: 140px; }
-    #map .leaflet-top.leaflet-left #aimAllBtn { flex: none; }
+    #map .leaflet-top.leaflet-left #aimAllBtn, #map .leaflet-top.leaflet-left #tourBtn { flex: none; }
+    #tourBtn.on { border-color: #f97316; color: #fdba74; }
+    #tourBar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 1100; display: none; width: min(460px, calc(100% - 24px));
+      background: rgba(23, 26, 33, 0.97); border: 1px solid #f97316; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text); }
+    #tourBar.show { display: block; }
+    #tourBar .tour-head { display: flex; justify-content: space-between; align-items: center; color: #fdba74; margin-bottom: 4px; }
+    #tourBar .modal-x { position: static; }
+    #tourBar .tour-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    #tourBar button { font-size: 12.5px; padding: 5px 9px; }
+    #tourBar .tour-note { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; }
+    #tourMsg.warn { color: #fbbf24; }
     #map .leaflet-top.leaflet-left .leaflet-control { margin-right: 0; }
     #map .leaflet-bottom.leaflet-left .leaflet-control { margin-right: 0; }
     #map .leaflet-bottom .leaflet-control { margin-bottom: 10px; }
@@ -1444,6 +1454,13 @@
   <section class="map-pane">
     <div id="map"></div>
     <button id="aimAllBtn" class="map-ctl-btn" disabled title="Aim all at next pin: point every photo's direction of travel (its green line) towards the next photo's pin on the map, as a starting point for a sequence. You can still fine-tune each photo afterwards." aria-label="Aim all at next pin"><span class="aim-ic" aria-hidden="true">🎯</span><span>Aim all</span></button>
+    <button id="tourBtn" class="map-ctl-btn" disabled title="Link photos for a virtual tour: click two photos on the map to link them, or a link to remove it, so a junction or a room with several doors links the way it really does" aria-label="Link photos for a tour"><span class="aim-ic">🔗</span>Link photos</button>
+    <div id="tourBar" role="dialog" aria-labelledby="tourBarTitle">
+      <div class="tour-head"><strong id="tourBarTitle">🔗 Link photos for a tour</strong><button class="modal-x" id="tourDone" title="Finish linking" aria-label="Finish linking">✕</button></div>
+      <div id="tourMsg">Click a photo, then another to link them (or unlink them, if they're linked already). Click a link to remove it.</div>
+      <div class="tour-row"><button id="tourChain" title="Link each photo to the next one in the list, as a starting point">⛓ Start from the chain</button><button id="tourClear" title="Remove every link">✕ Clear all links</button><button class="primary" id="tourDoneBtn">Done</button></div>
+      <p class="tour-note">ⓘ Google may add its own links between photos that are close together, and may leave out or change the ones you make: Google has the last say. If it links photos that shouldn't be, delete them in My Street View uploads, move them further apart here, and publish them again.</p>
+    </div>
     <div id="dirInfo" role="dialog" aria-labelledby="dirInfoTitle">
       <h4 id="dirInfoTitle">The green dot/line: Direction of travel</h4>
       <p>The green line shows the direction of travel and should roughly follow the dotted connector between photos. Click <b>Aim all at next pin</b> to reset all directions, or move the green dot to adjust individual photos.</p>
@@ -1701,6 +1718,8 @@
       <div class="hitem" data-k="sign in google account login"><h4>Signing in</h4><p>Sign in with the Google account to publish under; Google asks you to allow Forward360 to manage your Street View photos. Nothing to set up, on the website or the desktop version.</p></div>
       <div class="hitem" data-k="summary daily limit quota requests 2000"><h4>The summary</h4><p>How many photos are ready, how many have blurred areas or a nadir patch, and <strong>Google's daily limit</strong>: roughly how many requests this needs and how many this browser has used today. Google allows Forward360 4,000 a day, shared by everyone using it; it resets at midnight Pacific time (8 or 9 am UK time). If a batch runs out, publish the rest the next day: Forward360 carries on where it stopped.</p></div>
       <div class="hitem" data-k="check gaps duplicates stray"><h4>Check before publishing</h4><p>Points out photos with no position, photos on top of each other, big gaps, and stray photos, with a button to go to each.</p></div>
+      <div class="hitem" data-k="tour virtual tour link photos branch junction connect connections rooms doors"><h4>🔗 Link photos for a tour</h4><p>For a tour where one photo leads to several others (a junction, or a room with several doors), not just a single chain. Click <strong>🔗 Link photos</strong> at the top of the map, then click a photo and another to link them; click the same pair again, or click a link, to remove it. After each link, the last photo you clicked stays chosen, so you can carry on from it. <strong>⛓ Start from the chain</strong> links each photo to the next in the list as a starting point; <strong>✕ Clear all links</strong> removes them. Links show as orange lines, are kept with your work and in project files, and can be undone with Ctrl+Z.</p>
+        <p>When you publish, <strong>Connect them as linked on the map</strong> sends your links instead of the chain (you can tick both). Google asks for links only between nearby spots, so a link longer than about 30 m is flagged. ⓘ Google may add its own links between photos that are close together, and may leave out or change the ones you make: Google has the last say. If it links photos that shouldn't be, delete them in My Street View uploads, move them further apart, and publish them again.</p></div>
       <div class="hitem" data-k="connect chain join resave centre publish"><h4>Options and Publish</h4><p>Choose whether to connect the photos in a chain and optionally join the start or end to a photo published before. Leave <strong>Re-save each photo so its centre is the forward view</strong> on: Google Maps opens photos facing the centre of the picture. Your changes are included even if you haven't downloaded them.</p></div>
       <div class="hitem" data-k="review processing links days"><h4>After publishing</h4><p>Google reviews each photo before it goes live, and links can take up to 4 days to appear.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
@@ -1841,7 +1860,8 @@
       <div class="vx-pick"><label class="file-btn" title="Choose the GPX files for those videos, all at once">📍 Choose GPX files…<input type="file" id="vxBatchGpx" multiple accept=".gpx,application/gpx+xml" /></label><span id="vxBatchGpxName" class="vx-filename">No GPX chosen</span></div>
       <p class="vx-note">Each video is matched to a GPX by file name, or by when it was recorded, then given a quick check: that the GPX covers the time the video was recorded, that their lengths fit (or that it looks like a time-lapse), and that the route lasts at least 2 minutes. Check the matches, and change any that are wrong.</p>
       <div class="vx-inline" style="margin:6px 0;"><label for="vxBatchFps">Frame rate for all</label>
-        <select id="vxBatchFps"><option value="auto">Suggested for each, from its speed</option><option value="1">1 fps · walking</option><option value="3">3 fps · slow cycling or a boat</option><option value="5">5 fps · cycling or a faster boat</option><option value="7">7 fps · driving</option><option value="orig">Original · video unchanged (time-lapses use the suggestion)</option></select></div>
+        <select id="vxBatchFps"><option value="orig" selected>Original · each video uploaded as it is (quickest)</option><option value="auto">Suggested for each, from its speed (makes each video again)</option><option value="1">1 fps · walking (makes each video again)</option><option value="3">3 fps · slow cycling or a boat (makes each video again)</option><option value="5">5 fps · cycling or a faster boat (makes each video again)</option><option value="7">7 fps · driving (makes each video again)</option></select></div>
+      <p class="vx-note" style="margin-top:0;">With <strong>Original</strong>, each video is uploaded exactly as it is, with no slow “Making the video” step. Choosing a frame rate makes each video again at that rate, which takes much longer. A time-lapse is always made again, because it has to be slowed to real speed.</p>
       <div style="max-height:320px;overflow:auto;"><table class="vx-batch-table" id="vxBatchTable"></table></div>
       <p class="vx-error" id="vxBatchError"></p>
       <div class="modal-footer"><span class="vx-note" id="vxBatchSum" style="margin:0;"></span>
@@ -2226,6 +2246,11 @@
           <div class="vx-form">
             <span></span>
             <label class="vx-inline" style="cursor:pointer;"><input type="checkbox" id="gsvChain" checked /> Connect the photos in a chain (each to the one before and after)</label>
+            <span id="gsvTourGap" style="display:none;"></span>
+            <div id="gsvTourWrap" style="display:none;">
+              <label class="vx-inline" style="cursor:pointer;"><input type="checkbox" id="gsvTour" checked /> <span>Connect them as linked on the map, for a tour (<span id="gsvTourN"></span>)</span></label>
+              <div class="vx-note" style="margin:3px 0 0 24px;">ⓘ Google may add its own links between photos that are close together, and may leave out or change the ones you make: Google has the last say. If it links photos that shouldn't be, delete them in My Street View uploads, move them further apart, and publish them again.</div>
+            </div>
             <span></span>
             <div>
               <label class="vx-inline" style="cursor:pointer;"><input type="checkbox" id="gsvRotate" checked /> Re-save each photo so its centre is the forward view (recommended)</label>
@@ -2441,7 +2466,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "5.15", F360_VERSION_DATE = "29 December 2026";
+const F360_VERSION = "5.17", F360_VERSION_DATE = "29 December 2026";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -4329,7 +4354,7 @@ function initForwardViews(photos, trustSaved) {
 const undoStack = [];
 function pushUndo(label) {
   if (!state.photos.length) return;
-  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified, blurs: (p.blurs || []).slice(), skip: !!p.skip, level: p.level ? { ...p.level } : null, colour: p.colour || null, labels: labelsOf(p).map(l => ({ ...l })) })) });
+  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified, blurs: (p.blurs || []).slice(), skip: !!p.skip, level: p.level ? { ...p.level } : null, colour: p.colour || null, labels: labelsOf(p).map(l => ({ ...l })), tour: (p.tour || []).slice() })) });
   if (undoStack.length > 100) undoStack.shift();
   updateUndoBtn();
 }
@@ -4356,7 +4381,7 @@ function undoLast() {
   if (!u) return;
   u.items.forEach(it => {
     if (!state.photos.includes(it.p)) return;
-    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified, blurs: it.blurs, skip: it.skip, level: it.level, colour: it.colour, labels: it.labels });
+    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified, blurs: it.blurs, skip: it.skip, level: it.level, colour: it.colour, labels: it.labels, tour: it.tour });
   });
   refreshAfterBulkChange();
   updateUndoBtn();
@@ -4390,7 +4415,7 @@ const round6 = v => (v === null || v === undefined || !isFinite(v)) ? null : Mat
 function photoRecord(p) {
   return { name: p.name, size: p.file && p.file.size ? p.file.size : null, lat: round6(p.lat), lon: round6(p.lon),
            heading: round6(p.heading), yawOffset: round6(p.yawOffset || 0), viewPitch: Math.round(p.viewPitch || 0),
-           ...(p.blurs && p.blurs.length ? { blurs: p.blurs } : {}), ...(p.skip ? { skip: true } : {}), ...(levelActive(p) ? { level: p.level } : {}), ...(lookActive(p.colour) ? { colour: p.colour } : {}), ...(labelActive(p) ? { labels: labelsOf(p).filter(labelShown) } : {}) };
+           ...(p.blurs && p.blurs.length ? { blurs: p.blurs } : {}), ...(p.skip ? { skip: true } : {}), ...(levelActive(p) ? { level: p.level } : {}), ...(lookActive(p.colour) ? { colour: p.colour } : {}), ...(labelActive(p) ? { labels: labelsOf(p).filter(labelShown) } : {}), ...(p.tour && p.tour.length ? { tour: p.tour } : {}) };
 }
 function readAutosave() {
   try { const d = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || "null"); return d && d.entries ? d : { entries: {} }; }
@@ -4416,7 +4441,8 @@ const recordDiffers = (p, e) =>
   Math.round(p.viewPitch || 0) !== Math.round(e.viewPitch || 0) ||
   JSON.stringify(p.blurs || []) !== JSON.stringify(e.blurs || []) || !!p.skip !== !!e.skip || JSON.stringify(levelActive(p) ? p.level : null) !== JSON.stringify(e.level || null) ||
   JSON.stringify(lookActive(p.colour) ? p.colour : null) !== JSON.stringify(e.colour || null) ||
-  JSON.stringify(labelActive(p) ? labelsOf(p).filter(labelShown) : null) !== JSON.stringify(e.labels || (e.label ? [e.label] : null));
+  JSON.stringify(labelActive(p) ? labelsOf(p).filter(labelShown) : null) !== JSON.stringify(e.labels || (e.label ? [e.label] : null)) ||
+  JSON.stringify(p.tour && p.tour.length ? p.tour : null) !== JSON.stringify(e.tour || null);
 function applyRecord(p, e) {
   if (e.lat !== null && e.lon !== null && e.lat !== undefined) { p.lat = e.lat; p.lon = e.lon; }
   if (e.heading !== null && e.heading !== undefined) p.heading = norm360(e.heading);
@@ -4427,6 +4453,7 @@ function applyRecord(p, e) {
   p.level = e.level ? { ...e.level } : null;
   p.colour = e.colour ? Grade.sanitise(e.colour) : null;
   p.labels = (e.labels || (e.label ? [e.label] : [])).filter(labelShown).map(l => ({ ...l })); delete p.label;
+  p.tour = Array.isArray(e.tour) ? e.tour.slice() : [];
   p.modified = true;
 }
 let restoreOffer = null;
@@ -4633,7 +4660,7 @@ document.addEventListener("keydown", e => {
     case "c": case "C": click("colourBtn"); break;
     case "x": case "X": if (state.activeIndex >= 0) { toggleSkip(state.activeIndex); e.preventDefault(); } break;
     case "?": click("helpBtn"); break;
-    case "Escape": if (document.getElementById("blurBtn").classList.contains("on")) click("blurBtn"); break;
+    case "Escape": if (document.getElementById("blurBtn").classList.contains("on")) click("blurBtn"); else if (document.getElementById("tourBar").classList.contains("show")) click("tourDone"); break;
   }
 });
 
@@ -5621,9 +5648,18 @@ function updateStreetViewArrows() {
   let markersLayer = L.layerGroup().addTo(map);
   let coneLayer = L.layerGroup().addTo(map);
 
+  var tour = { on: false, sel: -1 };
   function rebuildMapPins() {
     markersLayer.clearLayers();
     const coords = [];
+    // Tour links: solid orange lines between linked photos (clickable to remove while linking)
+    const idx = new Map(state.photos.map((p, i) => [photoKey(p), i]));
+    state.photos.forEach((p, i) => (p.tour || []).forEach(k => {
+      const j = idx.get(k), q = j === undefined ? null : state.photos[j];
+      if (!q || j < i || p.lat === null || q.lat === null) return;
+      const ln = L.polyline([[p.lat, p.lon], [q.lat, q.lon]], { color: "#f97316", weight: tour.on ? 5 : 3, opacity: tour.on ? 0.95 : 0.7, interactive: tour.on }).addTo(markersLayer);
+      if (tour.on) { ln.bindTooltip("Click to remove this link", { sticky: true }); ln.on("click", e => { L.DomEvent.stop(e); tourToggle(i, j); rebuildMapPins(); }); }
+    }));
 
     state.photos.forEach((p, idx) => {
       if (p.lat === null || p.lon === null) return;
@@ -5657,7 +5693,8 @@ function updateStreetViewArrows() {
         zIndexOffset: isActive ? 1000 : 0
       }).addTo(markersLayer);
 
-      marker.on("click", () => selectPhoto(idx));
+      marker.on("click", () => { if (tour.on) tourClick(idx); else selectPhoto(idx); });
+      if (tour.on && idx === tour.sel) L.circleMarker([p.lat, p.lon], { radius: 17, color: "#f97316", weight: 3, fill: false, interactive: false }).addTo(markersLayer);
       if (isActive) {
         marker.on("dragstart", () => pushUndo("move photo"));
         marker.on("dragend", e => {
@@ -6084,6 +6121,7 @@ function updateStreetViewArrows() {
   "toggleInspectorBtn",
   "downloadOneBtn",
   "aimAllBtn",
+  "tourBtn",
   "setForwardBtn",
   "saveProjectBtn",
   "nadirBtn",
@@ -6628,7 +6666,7 @@ function updateStreetViewArrows() {
     document.getElementById("viewCrosshair").style.display = "none";
     [
       "prevPhotoBtn", "nextPhotoBtn", "toggleArrowsBtn", "toggleInspectorBtn",
-      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn", "blurBtn", "levelBtn", "colourBtn", "labelBtn"
+      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "tourBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn", "blurBtn", "levelBtn", "colourBtn", "labelBtn"
     ].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
     clearUndo();
     hideRestoreBanner();
@@ -6661,6 +6699,61 @@ function updateStreetViewArrows() {
   });
   map.addControl(new SearchControl());
   new MapButtonControl({ position: "topleft", el: document.getElementById("aimAllBtn") }).addTo(map);
+  new MapButtonControl({ position: "topleft", el: document.getElementById("tourBtn") }).addTo(map);
+  // ---- 🔗 Link photos for a tour: each photo's links are kept as the other photos' keys, in photo.tour ----
+  const tourIndex = () => new Map(state.photos.map((p, i) => [photoKey(p), i]));
+  function tourLinked(a, b) { return (state.photos[a].tour || []).includes(photoKey(state.photos[b])); }
+  function tourToggle(a, b) {
+    const pa = state.photos[a], pb = state.photos[b], ka = photoKey(pa), kb = photoKey(pb);
+    const on = tourLinked(a, b);
+    pushUndo(on ? "unlink photos" : "link photos");
+    pa.tour = (pa.tour || []).filter(k => k !== kb); pb.tour = (pb.tour || []).filter(k => k !== ka);
+    if (!on) { pa.tour.push(kb); pb.tour.push(ka); }
+    pa.modified = pb.modified = true;
+    scheduleAutosave();
+    const d = pa.lat !== null && pb.lat !== null ? haversine(pa.lat, pa.lon, pb.lat, pb.lon) : null;
+    const msg = document.getElementById("tourMsg");
+    msg.classList.toggle("warn", !on && d !== null && d > 30);
+    msg.textContent = on ? `Unlinked ${pa.name} and ${pb.name}.`
+      : `Linked ${pa.name} and ${pb.name}${d !== null ? ` (${d < 10 ? d.toFixed(1) : Math.round(d)} m apart)` : ""}.` +
+        (d !== null && d > 30 ? " ⚠ That's quite far: Google asks for links only between nearby spots, and may leave out a long one." : " Click another photo to link on from it.");
+  }
+  function tourClick(i) {
+    if (tour.sel === i) { tour.sel = -1; document.getElementById("tourMsg").textContent = "Click a photo, then another to link them."; }
+    else if (tour.sel < 0) { tour.sel = i; document.getElementById("tourMsg").classList.remove("warn"); document.getElementById("tourMsg").textContent = `${state.photos[i].name} chosen: now click the photo to link it to (or unlink it from).`; }
+    else { tourToggle(tour.sel, i); tour.sel = i; }
+    rebuildMapPins();
+  }
+  function tourShow(on) {
+    tour.on = on; tour.sel = -1;
+    // The direction line and its handle are hidden while linking, so they can't be clicked instead of a photo
+    if (on) map.removeLayer(coneLayer); else if (!map.hasLayer(coneLayer)) map.addLayer(coneLayer);
+    document.getElementById("tourBar").classList.toggle("show", on);
+    document.getElementById("tourBtn").classList.toggle("on", on);
+    if (on) { document.getElementById("tourMsg").classList.remove("warn"); document.getElementById("tourMsg").textContent = "Click a photo, then another to link them (or unlink them, if they're linked already). Click a link to remove it."; }
+    rebuildMapPins();
+  }
+  document.getElementById("tourBtn").addEventListener("click", () => tourShow(!tour.on));
+  document.getElementById("tourDone").addEventListener("click", () => tourShow(false));
+  document.getElementById("tourDoneBtn").addEventListener("click", () => tourShow(false));
+  document.getElementById("tourChain").addEventListener("click", () => {
+    const list = state.photos.map((p, i) => i).filter(i => !state.photos[i].skip && state.photos[i].lat !== null);
+    if (list.length < 2) return;
+    pushUndo("link photos as a chain");
+    list.forEach((i, n) => { if (n) { const a = state.photos[list[n - 1]], b = state.photos[i];
+      a.tour = [...new Set([...(a.tour || []), photoKey(b)])]; b.tour = [...new Set([...(b.tour || []), photoKey(a)])]; a.modified = b.modified = true; } });
+    scheduleAutosave(); rebuildMapPins();
+    document.getElementById("tourMsg").textContent = `Linked ${list.length} photos in a chain. Now add the branches: click a photo, then another.`;
+  });
+  document.getElementById("tourClear").addEventListener("click", () => {
+    if (!state.photos.some(p => p.tour && p.tour.length)) return;
+    pushUndo("clear the links");
+    state.photos.forEach(p => { if (p.tour && p.tour.length) { p.tour = []; p.modified = true; } });
+    scheduleAutosave(); rebuildMapPins();
+    document.getElementById("tourMsg").textContent = "All links removed.";
+  });
+  ["pointerdown", "mousedown", "touchstart", "wheel", "click", "dblclick"].forEach(ev => document.getElementById("tourBar").addEventListener(ev, e => e.stopPropagation()));
+
   let lastSearchPlace = null;
   const searchResults = document.getElementById("mapSearchResults");
   function showMoveHere(place) {
@@ -10817,13 +10910,15 @@ ${pts}
     const want = $("vxBatchFps").value, opt = want !== "auto" && $("vxPrepFps").querySelector(`option[value="${want}"]`);
     r.fpsNote = "";
     if (opt && !opt.disabled) { $("vxPrepFps").value = want; vbFire($("vxPrepFps")); }
-    else if (want !== "auto") r.fpsNote = ` (${want === "orig" ? "Original" : want + " fps"} can't be used for it, so ${$("vxPrepFps").value === "orig" ? "Original" : $("vxPrepFps").value + " fps"} was)`;
+    else if (want !== "auto") r.fpsNote = want === "orig" && $("vxRecMode").value === "timelapse"
+      ? ` (a time-lapse, so made again at real speed, ${$("vxPrepFps").value} fps)`
+      : ` (${want === "orig" ? "Original" : want + " fps"} can't be used for it, so ${$("vxPrepFps").value === "orig" ? "Original" : $("vxPrepFps").value + " fps"} was)`;
     if ($("vxPrepNext").disabled) throw new Error($("vxSettingsError") ? $("vxSettingsError").textContent || "the settings couldn't be used." : "the settings couldn't be used.");
     $("vxPrepNext").click();
     await vbWait(() => $("vxStepPrep").classList.contains("active"), 30000);
     if (!vx.prep || vx.prep.error) throw new Error((vx.prep && vx.prep.error) || "the video and GPX couldn't be lined up.");
     // 3 · Make the video and GPX
-    step(`Making the video${r.fpsNote ? "" : ""}…`);
+    step(vx.prep.orig ? "Copying the video, unchanged…" : "Making the video…");
     await vxPrepRun();
     if (!$("vxPubBtn")) {
       const er = $("vxDoneMsg").querySelector(".vx-error");
@@ -11238,6 +11333,12 @@ ${pts}
     $("gsvPublishBtn").textContent = `Publish ${ok.length} photo${ok.length === 1 ? "" : "s"}`;
     $("gsvPublishBtn").disabled = !ok.length;
     $("gsvChain").disabled = ok.length < 2;
+    // Tour links between the photos being published: offered instead of the chain
+    const okKeys = new Set(ok.map(photoKey));
+    const tourPairs = new Set(); ok.forEach(p => (p.tour || []).forEach(k => { if (okKeys.has(k)) tourPairs.add([photoKey(p), k].sort().join("\n")); }));
+    $("gsvTourWrap").style.display = $("gsvTourGap").style.display = tourPairs.size ? "" : "none";
+    $("gsvTourN").textContent = `${tourPairs.size} link${tourPairs.size === 1 ? "" : "s"}`;
+    if (tourPairs.size && !gsv.tourOffered) { $("gsvChain").checked = false; $("gsvTour").checked = true; gsv.tourOffered = true; }
 
     // Offer nearby photos the user published before, to join this sequence onto
     for (const id of ["gsvJoinStart", "gsvJoinEnd"]) $(id).innerHTML = '<option value="">Nothing</option>';
@@ -11321,7 +11422,7 @@ ${pts}
             if (ex.nadirFailed) nadirFailed++;
             const photo = await (await vxApi(`/api/gsv/upload?lat=${p.lat}&lng=${p.lon}`, { method: "PUT", body: ex.blob })).json();
             p.gsvPhotoId = photo.photoId.id;
-            results[i] = { name: p.name, photoId: p.gsvPhotoId, lat: p.lat, lon: p.lon, heading: Number(ex.heading.toFixed(2)), forward: Number(norm360(p.heading).toFixed(2)), pitch: Math.round(p.viewPitch || 0), resaved: !!ex.resaved };
+            results[i] = { key: photoKey(p), name: p.name, photoId: p.gsvPhotoId, lat: p.lat, lon: p.lon, heading: Number(ex.heading.toFixed(2)), forward: Number(norm360(p.heading).toFixed(2)), pitch: Math.round(p.viewPitch || 0), resaved: !!ex.resaved };
             break;
           } catch (err) {
             if (gsvIsDailyLimit(err)) { failure = failure || gsvDailyLimitError(); return; }
@@ -11344,6 +11445,19 @@ ${pts}
     };
     await Promise.all([worker(0), worker(1)]);
     run.photos = results.filter(Boolean);
+    // Tour links between photos that were published: as pairs of Google photo IDs
+    if ($("gsvTour").checked && $("gsvTourWrap").style.display !== "none") {
+      const idOf = new Map(run.photos.map(ph => [ph.key, ph.photoId])), seen = new Set();
+      run.links = [];
+      ok.forEach(p => (p.tour || []).forEach(k => {
+        const a = idOf.get(photoKey(p)), b = idOf.get(k);
+        if (!a || !b) return;
+        const tag = [a, b].sort().join(" "); if (seen.has(tag)) return; seen.add(tag);
+        run.links.push([a, b]);
+      }));
+      if (!run.links.length) delete run.links;
+    }
+    gsv.tourOffered = false;
     if (run.photos.length) { gsv.log.runs.unshift(run); await gsvSaveLog(); }
     renderFileList();
 
@@ -11354,7 +11468,7 @@ ${pts}
       html += `<p>✓ ${run.photos.length} photo${run.photos.length === 1 ? "" : "s"} uploaded to Google Street View.</p>`;
       if (nadirFailed) html += `<p class="vx-warn">⚠ ${nadirFailed} photo${nadirFailed > 1 ? "s were" : " was"} published without the nadir patch or levelling, because this device couldn't redraw photos this large. To add it, delete ${nadirFailed > 1 ? "them" : "it"} in <span class="up-ic" aria-hidden="true"></span>My Street View uploads and publish again from a computer.</p>`;
       if (resaveFailed) html += `<p class="vx-warn">⚠ ${resaveFailed} photo${resaveFailed > 1 ? "s" : ""} couldn't be re-saved with the forward view at the centre (this computer's browser couldn't handle images this large), so ${resaveFailed > 1 ? "they were" : "it was"} sent unchanged instead. ${resaveFailed > 1 ? "They'll" : "It'll"} still face the right way in Street View.</p>`;
-      const wantsLinks = run.chain || run.joinStart || run.joinEnd || run.continueFrom || run.continueTo;
+      const wantsLinks = run.chain || (run.links && run.links.length) || run.joinStart || run.joinEnd || run.continueFrom || run.continueTo;
       {
         $("gsvStopBtn").disabled = false;
         gsv.cancel = false;
@@ -11399,6 +11513,7 @@ ${pts}
       if (i < 0) continue;
       const out = [];
       if (r.chain) { if (i > 0) out.push(r.photos[i - 1].photoId); if (i < r.photos.length - 1) out.push(r.photos[i + 1].photoId); }
+      (r.links || []).forEach(([a, b]) => { if (a === id) out.push(b); if (b === id) out.push(a); });
       if (i === 0) out.push(r.joinStart, r.continueFrom);
       if (i === r.photos.length - 1) out.push(r.joinEnd, r.continueTo);
       // and any later sequence joined onto it
@@ -11415,6 +11530,7 @@ ${pts}
     const ids = run.photos.map(p => p.photoId);
     const plan = new Map(ids.map(id => [id, new Set()]));
     if (run.chain) ids.forEach((id, i) => { if (i > 0) plan.get(id).add(ids[i - 1]); if (i < ids.length - 1) plan.get(id).add(ids[i + 1]); });
+    (run.links || []).forEach(([a, b]) => { if (plan.has(a) && plan.has(b)) { plan.get(a).add(b); plan.get(b).add(a); } }); // tour links
     const joins = [[run.joinStart, ids[0]], [run.continueFrom, ids[0]],
                    [run.joinEnd, ids[ids.length - 1]], [run.continueTo, ids[ids.length - 1]]].filter(([t]) => t);
     try {
@@ -11437,7 +11553,7 @@ ${pts}
     } catch (err) {
       return { ok: false, message: `Couldn't read the earlier photo to join to (${err.message}). The sequence was published without that join.` };
     }
-    const wantsLinks = run.chain || run.joinStart || run.joinEnd || run.continueFrom || run.continueTo;
+    const wantsLinks = run.chain || (run.links && run.links.length) || run.joinStart || run.joinEnd || run.continueFrom || run.continueTo;
     const headingOf = new Map(run.photos.filter(p => typeof p.heading === "number").map(p => [p.photoId, p.heading]));
     let pending = [...plan].map(([id, set]) => {
       const photo = { photoId: { id } }, mask = [];
@@ -12385,7 +12501,7 @@ ${pts}
       const n = live.length + unlisted;
       div.innerHTML = `<span><strong>${escapeHtml(fmtTime(run.date))}</strong> · ${n} photo${n > 1 ? "s" : ""}
         · ${counts.ok} published${counts.wait ? `, ${counts.wait} processing` : ""}${counts.bad ? `, ${counts.bad} rejected` : ""}${unlisted ? ` (${unlisted} not listed by Google yet)` : ""}
-        · ${run.connected ? "connected" : (run.chain || run.joinStart || run.joinEnd || run.continueFrom || run.continueTo) ? "⚠ not connected yet" : "not connected"}
+        · ${run.connected ? "connected" : (run.chain || (run.links && run.links.length) || run.joinStart || run.joinEnd || run.continueFrom || run.continueTo) ? "⚠ not connected yet" : "not connected"}
         ${wrong ? ` · <span style="color:#fcd34d;">⚠ ${wrong} heading${wrong > 1 ? "s" : ""} differ from the app</span>` : ""}</span>
         <span class="vx-buttons">
           <button data-act="join" title="Link this sequence's first or last photo to a nearby photo you published before or after it, so Street View can walk from one to the other">🔗 Join…</button>
@@ -12893,7 +13009,7 @@ ${pts}
       }
       await gsvSaveLog();
       gsv.list = null; await gsvFetchList(true); gsvRenderPhotos();
-      say("✓ The two photos are linked. Links can take up to 4 days to appear in Street View.");
+      say("✓ The two photos are linked. Links can take up to 4 days to appear in Street View. ⓘ Google may add its own links between photos that are close together, and has the last say on which links it shows.");
     } catch (err) {
       say("Couldn't link the photos: " + err.message);
     }
