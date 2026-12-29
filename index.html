@@ -647,8 +647,20 @@
     /* Search and Aim all side by side along the top; the search box narrows to make room */
     #map .leaflet-top.leaflet-left { display: flex; align-items: flex-start; right: 10px; }
     #map .leaflet-top.leaflet-left .map-search { flex: 0 1 290px; min-width: 140px; }
-    #map .leaflet-top.leaflet-left #aimAllBtn, #map .leaflet-top.leaflet-left #tourBtn { flex: none; }
-    #tourBtn.on { border-color: #f97316; color: #fdba74; }
+    #map .leaflet-top.leaflet-left #aimAllBtn, #map .leaflet-top.leaflet-left #tourBtn, #map .leaflet-top.leaflet-left #floorBtn { flex: none; }
+    #tourBtn.on, #floorBtn.on { border-color: #f97316; color: #fdba74; }
+    #floorBar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 1100; display: none; width: min(460px, calc(100% - 24px));
+      background: rgba(23, 26, 33, 0.97); border: 1px solid #f97316; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text); }
+    #floorBar.show { display: block; }
+    #floorBar .tour-head { display: flex; justify-content: space-between; align-items: center; color: #fdba74; margin-bottom: 4px; }
+    #floorBar .modal-x { position: static; }
+    #floorBar .tour-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    #floorBar button { font-size: 12.5px; padding: 5px 9px; }
+    #floorBar input { width: 64px; padding: 4px 6px; }
+    #floorBar .tour-note { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; }
+    .floor-tag { position: absolute; top: calc(100% + 2px); left: 50%; transform: translateX(-50%); background: #7c3aed; color: #fff; font-size: 10px; font-weight: 700; line-height: 1; padding: 2px 4px; border-radius: 4px; white-space: nowrap; pointer-events: none; }
+    .tour-dist { background: rgba(23, 26, 33, 0.9); color: #fdba74; border: 1px solid #f97316; border-radius: 9px; font-size: 11px; font-weight: 600; padding: 1px 6px; white-space: nowrap; transform: translate(-50%, -50%); display: inline-block; pointer-events: none; }
+    .tour-dist.far { color: #fbbf24; border-color: #fbbf24; }
     #tourBar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 1100; display: none; width: min(460px, calc(100% - 24px));
       background: rgba(23, 26, 33, 0.97); border: 1px solid #f97316; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text); }
     #tourBar.show { display: block; }
@@ -1455,9 +1467,18 @@
     <div id="map"></div>
     <button id="aimAllBtn" class="map-ctl-btn" disabled title="Aim all at next pin: point every photo's direction of travel (its green line) towards the next photo's pin on the map, as a starting point for a sequence. You can still fine-tune each photo afterwards." aria-label="Aim all at next pin"><span class="aim-ic" aria-hidden="true">🎯</span><span>Aim all</span></button>
     <button id="tourBtn" class="map-ctl-btn" disabled title="Link photos for a virtual tour: click two photos on the map to link them, or a link to remove it, so a junction or a room with several doors links the way it really does" aria-label="Link photos for a tour"><span class="aim-ic">🔗</span>Link photos</button>
+    <button id="floorBtn" class="map-ctl-btn" disabled title="Floors: give photos inside a building a floor, so Google Maps shows a floor picker and people can move between floors" aria-label="Set floors"><span class="aim-ic">🏢</span>Floors</button>
+    <div id="floorBar" role="dialog" aria-labelledby="floorBarTitle">
+      <div class="tour-head"><strong id="floorBarTitle">🏢 Floors</strong><button class="modal-x" id="floorDone" title="Finish setting floors" aria-label="Finish setting floors">✕</button></div>
+      <div class="tour-row"><label>Floor number <input type="number" id="floorNum" value="0" min="-20" max="200" step="1" title="0 is the ground floor, 1 the floor above, -1 the floor below" /></label><label>Shown as <input type="text" id="floorName" value="G" maxlength="3" title="Up to 3 characters, shown in Google Maps' floor picker" /></label></div>
+      <div id="floorMsg">Click photos on the map to put them on this floor. Click a photo again to take its floor off.</div>
+      <div class="tour-row"><button id="floorAll" title="Put every photo on this floor">Put all on this floor</button><button id="floorClear" title="Take the floor off every photo">✕ Remove all floors</button><button class="primary" id="floorDoneBtn">Done</button></div>
+      <p class="tour-note">ⓘ The number orders the floors (0 is the ground floor, -1 the floor below); the name, up to 3 characters, is what Google Maps shows in its floor picker. Use floors only for photos inside a building, and give every photo in that building one.</p>
+    </div>
     <div id="tourBar" role="dialog" aria-labelledby="tourBarTitle">
       <div class="tour-head"><strong id="tourBarTitle">🔗 Link photos for a tour</strong><button class="modal-x" id="tourDone" title="Finish linking" aria-label="Finish linking">✕</button></div>
       <div id="tourMsg">Click a photo, then another to link them (or unlink them, if they're linked already). Click a link to remove it.</div>
+      <div id="tourStats" class="tour-note" style="margin-top:4px;"></div>
       <div class="tour-row"><button id="tourChain" title="Link each photo to the next one in the list, as a starting point">⛓ Start from the chain</button><button id="tourClear" title="Remove every link">✕ Clear all links</button><button class="primary" id="tourDoneBtn">Done</button></div>
       <p class="tour-note">ⓘ Google may add its own links between photos that are close together, and may leave out or change the ones you make: Google has the last say. If it links photos that shouldn't be, delete them in My Street View uploads, move them further apart here, and publish them again.</p>
     </div>
@@ -1718,7 +1739,8 @@
       <div class="hitem" data-k="sign in google account login"><h4>Signing in</h4><p>Sign in with the Google account to publish under; Google asks you to allow Forward360 to manage your Street View photos. Nothing to set up, on the website or the desktop version.</p></div>
       <div class="hitem" data-k="summary daily limit quota requests 2000"><h4>The summary</h4><p>How many photos are ready, how many have blurred areas or a nadir patch, and <strong>Google's daily limit</strong>: roughly how many requests this needs and how many this browser has used today. Google allows Forward360 4,000 a day, shared by everyone using it; it resets at midnight Pacific time (8 or 9 am UK time). If a batch runs out, publish the rest the next day: Forward360 carries on where it stopped.</p></div>
       <div class="hitem" data-k="check gaps duplicates stray"><h4>Check before publishing</h4><p>Points out photos with no position, photos on top of each other, big gaps, and stray photos, with a button to go to each.</p></div>
-      <div class="hitem" data-k="tour virtual tour link photos branch junction connect connections rooms doors"><h4>🔗 Link photos for a tour</h4><p>For a tour where one photo leads to several others (a junction, or a room with several doors), not just a single chain. Click <strong>🔗 Link photos</strong> at the top of the map, then click a photo and another to link them; click the same pair again, or click a link, to remove it. After each link, the last photo you clicked stays chosen, so you can carry on from it. <strong>⛓ Start from the chain</strong> links each photo to the next in the list as a starting point; <strong>✕ Clear all links</strong> removes them. Links show as orange lines, are kept with your work and in project files, and can be undone with Ctrl+Z.</p>
+      <div class="hitem" data-k="tour virtual tour link photos branch junction connect connections rooms doors"><h4>🔗 Link photos for a tour</h4><p>For a tour where one photo leads to several others (a junction, or a room with several doors), not just a single chain. Click <strong>🔗 Link photos</strong> at the top of the map, then click a photo and another to link them; click the same pair again, or click a link, to remove it. After each link, the last photo you clicked stays chosen, so you can carry on from it. <strong>⛓ Start from the chain</strong> links each photo to the next in the list as a starting point; <strong>✕ Clear all links</strong> removes them. Links show as orange lines, are kept with your work and in project files, and can be undone with Ctrl+Z. Each link shows the distance between its two photos on the map, once you zoom in far enough for it to fit, with links over 30 m marked ⚠, and the linking window shows the number of links and the longest.</p></div>
+      <div class="hitem" data-k="floor floors level levels storey storeys building indoor picker basement ground"><h4>🏢 Floors</h4><p>For photos inside a building with more than one floor. Click <strong>🏢 Floors</strong> at the top of the map, set the floor number (0 is the ground floor, 1 the floor above, -1 the floor below) and how it's shown (up to 3 characters, such as G, 1 or B1), then click the photos on that floor. Click a photo again to take its floor off. Each photo shows its floor under its pin. When you publish, the floors are sent with the photos, so Google Maps can show a floor picker. Give every photo in the building a floor, and leave outdoor photos without one. Floors are kept with your work and in project files, and can be undone with Ctrl+Z.</p>
         <p>When you publish, <strong>Connect them as linked on the map</strong> sends your links instead of the chain (you can tick both). Google asks for links only between nearby spots, so a link longer than about 30 m is flagged. ⓘ Google may add its own links between photos that are close together, and may leave out or change the ones you make: Google has the last say. If it links photos that shouldn't be, delete them in My Street View uploads, move them further apart, and publish them again.</p></div>
       <div class="hitem" data-k="connect chain join resave centre publish"><h4>Options and Publish</h4><p>Choose whether to connect the photos in a chain and optionally join the start or end to a photo published before. Leave <strong>Re-save each photo so its centre is the forward view</strong> on: Google Maps opens photos facing the centre of the picture. Your changes are included even if you haven't downloaded them.</p></div>
       <div class="hitem" data-k="review processing links days"><h4>After publishing</h4><p>Google reviews each photo before it goes live, and links can take up to 4 days to appear.</p></div>
@@ -2466,7 +2488,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "5.17", F360_VERSION_DATE = "29 December 2026";
+const F360_VERSION = "5.18", F360_VERSION_DATE = "29 December 2026";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -4354,7 +4376,7 @@ function initForwardViews(photos, trustSaved) {
 const undoStack = [];
 function pushUndo(label) {
   if (!state.photos.length) return;
-  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified, blurs: (p.blurs || []).slice(), skip: !!p.skip, level: p.level ? { ...p.level } : null, colour: p.colour || null, labels: labelsOf(p).map(l => ({ ...l })), tour: (p.tour || []).slice() })) });
+  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified, blurs: (p.blurs || []).slice(), skip: !!p.skip, level: p.level ? { ...p.level } : null, colour: p.colour || null, labels: labelsOf(p).map(l => ({ ...l })), tour: (p.tour || []).slice(), floor: p.floor ? { ...p.floor } : null })) });
   if (undoStack.length > 100) undoStack.shift();
   updateUndoBtn();
 }
@@ -4381,7 +4403,7 @@ function undoLast() {
   if (!u) return;
   u.items.forEach(it => {
     if (!state.photos.includes(it.p)) return;
-    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified, blurs: it.blurs, skip: it.skip, level: it.level, colour: it.colour, labels: it.labels, tour: it.tour });
+    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified, blurs: it.blurs, skip: it.skip, level: it.level, colour: it.colour, labels: it.labels, tour: it.tour, floor: it.floor });
   });
   refreshAfterBulkChange();
   updateUndoBtn();
@@ -4415,7 +4437,7 @@ const round6 = v => (v === null || v === undefined || !isFinite(v)) ? null : Mat
 function photoRecord(p) {
   return { name: p.name, size: p.file && p.file.size ? p.file.size : null, lat: round6(p.lat), lon: round6(p.lon),
            heading: round6(p.heading), yawOffset: round6(p.yawOffset || 0), viewPitch: Math.round(p.viewPitch || 0),
-           ...(p.blurs && p.blurs.length ? { blurs: p.blurs } : {}), ...(p.skip ? { skip: true } : {}), ...(levelActive(p) ? { level: p.level } : {}), ...(lookActive(p.colour) ? { colour: p.colour } : {}), ...(labelActive(p) ? { labels: labelsOf(p).filter(labelShown) } : {}), ...(p.tour && p.tour.length ? { tour: p.tour } : {}) };
+           ...(p.blurs && p.blurs.length ? { blurs: p.blurs } : {}), ...(p.skip ? { skip: true } : {}), ...(levelActive(p) ? { level: p.level } : {}), ...(lookActive(p.colour) ? { colour: p.colour } : {}), ...(labelActive(p) ? { labels: labelsOf(p).filter(labelShown) } : {}), ...(p.tour && p.tour.length ? { tour: p.tour } : {}), ...(p.floor ? { floor: p.floor } : {}) };
 }
 function readAutosave() {
   try { const d = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || "null"); return d && d.entries ? d : { entries: {} }; }
@@ -4442,7 +4464,8 @@ const recordDiffers = (p, e) =>
   JSON.stringify(p.blurs || []) !== JSON.stringify(e.blurs || []) || !!p.skip !== !!e.skip || JSON.stringify(levelActive(p) ? p.level : null) !== JSON.stringify(e.level || null) ||
   JSON.stringify(lookActive(p.colour) ? p.colour : null) !== JSON.stringify(e.colour || null) ||
   JSON.stringify(labelActive(p) ? labelsOf(p).filter(labelShown) : null) !== JSON.stringify(e.labels || (e.label ? [e.label] : null)) ||
-  JSON.stringify(p.tour && p.tour.length ? p.tour : null) !== JSON.stringify(e.tour || null);
+  JSON.stringify(p.tour && p.tour.length ? p.tour : null) !== JSON.stringify(e.tour || null) ||
+  JSON.stringify(p.floor || null) !== JSON.stringify(e.floor || null);
 function applyRecord(p, e) {
   if (e.lat !== null && e.lon !== null && e.lat !== undefined) { p.lat = e.lat; p.lon = e.lon; }
   if (e.heading !== null && e.heading !== undefined) p.heading = norm360(e.heading);
@@ -4454,6 +4477,7 @@ function applyRecord(p, e) {
   p.colour = e.colour ? Grade.sanitise(e.colour) : null;
   p.labels = (e.labels || (e.label ? [e.label] : [])).filter(labelShown).map(l => ({ ...l })); delete p.label;
   p.tour = Array.isArray(e.tour) ? e.tour.slice() : [];
+  p.floor = e.floor && isFinite(e.floor.number) ? { number: Math.round(e.floor.number), name: String(e.floor.name || "").slice(0, 3) } : null;
   p.modified = true;
 }
 let restoreOffer = null;
@@ -4660,7 +4684,7 @@ document.addEventListener("keydown", e => {
     case "c": case "C": click("colourBtn"); break;
     case "x": case "X": if (state.activeIndex >= 0) { toggleSkip(state.activeIndex); e.preventDefault(); } break;
     case "?": click("helpBtn"); break;
-    case "Escape": if (document.getElementById("blurBtn").classList.contains("on")) click("blurBtn"); else if (document.getElementById("tourBar").classList.contains("show")) click("tourDone"); break;
+    case "Escape": if (document.getElementById("blurBtn").classList.contains("on")) click("blurBtn"); else if (document.getElementById("tourBar").classList.contains("show")) click("tourDone"); else if (document.getElementById("floorBar").classList.contains("show")) click("floorDone"); break;
   }
 });
 
@@ -5648,7 +5672,7 @@ function updateStreetViewArrows() {
   let markersLayer = L.layerGroup().addTo(map);
   let coneLayer = L.layerGroup().addTo(map);
 
-  var tour = { on: false, sel: -1 };
+  var tour = { on: false, sel: -1 }, floorMode = { on: false };
   function rebuildMapPins() {
     markersLayer.clearLayers();
     const coords = [];
@@ -5658,6 +5682,13 @@ function updateStreetViewArrows() {
       const j = idx.get(k), q = j === undefined ? null : state.photos[j];
       if (!q || j < i || p.lat === null || q.lat === null) return;
       const ln = L.polyline([[p.lat, p.lon], [q.lat, q.lon]], { color: "#f97316", weight: tour.on ? 5 : 3, opacity: tour.on ? 0.95 : 0.7, interactive: tour.on }).addTo(markersLayer);
+      // The distance between the two photos, at the middle of the link
+      const d = haversine(p.lat, p.lon, q.lat, q.lon), far = d > 30;
+      // Only where the link is long enough on screen to hold its label without covering the pins
+      if (map.latLngToLayerPoint([p.lat, p.lon]).distanceTo(map.latLngToLayerPoint([q.lat, q.lon])) < 70) return;
+      const fl = p.floor && q.floor && p.floor.number !== q.floor.number ? " ↕" : "";
+      L.marker([(p.lat + q.lat) / 2, (p.lon + q.lon) / 2], { interactive: false, keyboard: false, zIndexOffset: -2000,
+        icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<span class="tour-dist${far ? " far" : ""}">${far ? "⚠ " : ""}${d < 10 ? d.toFixed(1) : Math.round(d)} m${fl}</span>` }) }).addTo(markersLayer);
       if (tour.on) { ln.bindTooltip("Click to remove this link", { sticky: true }); ln.on("click", e => { L.DomEvent.stop(e); tourToggle(i, j); rebuildMapPins(); }); }
     }));
 
@@ -5681,8 +5712,9 @@ function updateStreetViewArrows() {
           justify-content:center;
           border:2px solid #fff;
           box-shadow:0 2px 6px rgba(0,0,0,0.5);
+          position:relative;
           ${p.skip ? "opacity:.45;border-style:dashed;" : ""}
-        " ${p.skip ? 'title="Left out of publishing and downloads"' : ""}>${idx + 1}</div>`,
+        " ${p.skip ? 'title="Left out of publishing and downloads"' : p.floor ? `title="Floor ${escapeHtml(p.floor.name || String(p.floor.number))}"` : ""}>${idx + 1}${p.floor ? `<span class="floor-tag">${escapeHtml(p.floor.name || String(p.floor.number))}</span>` : ""}</div>`,
         iconSize: [isActive ? 26 : 20, isActive ? 26 : 20],
         iconAnchor: [isActive ? 13 : 10, isActive ? 13 : 10]
       });
@@ -5693,7 +5725,7 @@ function updateStreetViewArrows() {
         zIndexOffset: isActive ? 1000 : 0
       }).addTo(markersLayer);
 
-      marker.on("click", () => { if (tour.on) tourClick(idx); else selectPhoto(idx); });
+      marker.on("click", () => { if (tour.on) tourClick(idx); else if (floorMode.on) floorClick(idx); else selectPhoto(idx); });
       if (tour.on && idx === tour.sel) L.circleMarker([p.lat, p.lon], { radius: 17, color: "#f97316", weight: 3, fill: false, interactive: false }).addTo(markersLayer);
       if (isActive) {
         marker.on("dragstart", () => pushUndo("move photo"));
@@ -5712,6 +5744,16 @@ function updateStreetViewArrows() {
     if (coords.length > 1) {
       L.polyline(coords, { color: "#94a3b8", weight: 3, dashArray: "6, 6" }).addTo(markersLayer);
     }
+    if (tour.on) tourStats();
+  }
+  function tourStats() {
+    const idx = new Map(state.photos.map((p, i) => [photoKey(p), i])), ds = [];
+    state.photos.forEach((p, i) => (p.tour || []).forEach(k => { const j = idx.get(k), q = j === undefined ? null : state.photos[j];
+      if (q && j > i && p.lat !== null && q.lat !== null) ds.push(haversine(p.lat, p.lon, q.lat, q.lon)); }));
+    const el = document.getElementById("tourStats"), f = d => `${d < 10 ? d.toFixed(1) : Math.round(d)} m`;
+    if (!ds.length) { el.textContent = ""; return; }
+    const far = ds.filter(d => d > 30).length, tot = ds.reduce((a, b) => a + b, 0);
+    el.textContent = `📏 ${ds.length} link${ds.length === 1 ? "" : "s"}: shortest ${f(Math.min(...ds))}, longest ${f(Math.max(...ds))}, average ${f(tot / ds.length)}` + (far ? ` · ⚠ ${far} over 30 m` : "");
   }
 
   function updateMapCone(photo, lookBearing) {
@@ -6122,6 +6164,7 @@ function updateStreetViewArrows() {
   "downloadOneBtn",
   "aimAllBtn",
   "tourBtn",
+  "floorBtn",
   "setForwardBtn",
   "saveProjectBtn",
   "nadirBtn",
@@ -6666,7 +6709,7 @@ function updateStreetViewArrows() {
     document.getElementById("viewCrosshair").style.display = "none";
     [
       "prevPhotoBtn", "nextPhotoBtn", "toggleArrowsBtn", "toggleInspectorBtn",
-      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "tourBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn", "blurBtn", "levelBtn", "colourBtn", "labelBtn"
+      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "tourBtn", "floorBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn", "blurBtn", "levelBtn", "colourBtn", "labelBtn"
     ].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
     clearUndo();
     hideRestoreBanner();
@@ -6680,7 +6723,7 @@ function updateStreetViewArrows() {
     updateStreetViewArrows();
   }
 
-  map.on("zoomend", () => updateCameraAndOverlays());
+  map.on("zoomend", () => { updateCameraAndOverlays(); if (state.photos.some(p => p.tour && p.tour.length)) rebuildMapPins(); });
 
   // ---- Search for a place (OpenStreetMap Nominatim; runs only when you press Enter or the search button) ----
   const SearchControl = L.Control.extend({
@@ -6725,6 +6768,7 @@ function updateStreetViewArrows() {
     rebuildMapPins();
   }
   function tourShow(on) {
+    if (on && floorMode.on) floorShow(false);
     tour.on = on; tour.sel = -1;
     // The direction line and its handle are hidden while linking, so they can't be clicked instead of a photo
     if (on) map.removeLayer(coneLayer); else if (!map.hasLayer(coneLayer)) map.addLayer(coneLayer);
@@ -6753,6 +6797,49 @@ function updateStreetViewArrows() {
     document.getElementById("tourMsg").textContent = "All links removed.";
   });
   ["pointerdown", "mousedown", "touchstart", "wheel", "click", "dblclick"].forEach(ev => document.getElementById("tourBar").addEventListener(ev, e => e.stopPropagation()));
+  // ---- 🏢 Floors: photo.floor = { number, name }, sent to Google as the photo's level ----
+  new MapButtonControl({ position: "topleft", el: document.getElementById("floorBtn") }).addTo(map);
+  const floorName = n => n === 0 ? "G" : n > 0 ? String(n) : "B" + Math.abs(n);
+  function floorNow() {
+    const n = Math.round(Number(document.getElementById("floorNum").value) || 0);
+    return { number: n, name: (document.getElementById("floorName").value.trim() || floorName(n)).slice(0, 3) };
+  }
+  function floorClick(i) {
+    const p = state.photos[i], f = floorNow(), same = p.floor && p.floor.number === f.number && p.floor.name === f.name;
+    pushUndo(same ? "take a photo's floor off" : "set a photo's floor");
+    p.floor = same ? null : f; p.modified = true; scheduleAutosave(); rebuildMapPins();
+    document.getElementById("floorMsg").textContent = same ? `Took the floor off ${p.name}.` : `${p.name} is on floor ${f.name}. Click more photos for this floor, or change the floor first.`;
+  }
+  function floorShow(on) {
+    if (on && tour.on) tourShow(false);
+    floorMode.on = on;
+    if (on) map.removeLayer(coneLayer); else if (!map.hasLayer(coneLayer)) map.addLayer(coneLayer);
+    document.getElementById("floorBar").classList.toggle("show", on);
+    document.getElementById("floorBtn").classList.toggle("on", on);
+    if (on) {
+      const a = state.photos[state.activeIndex];
+      if (a && a.floor) { document.getElementById("floorNum").value = a.floor.number; document.getElementById("floorName").value = a.floor.name; }
+      document.getElementById("floorMsg").textContent = "Click photos on the map to put them on this floor. Click a photo again to take its floor off.";
+    }
+    rebuildMapPins();
+  }
+  document.getElementById("floorNum").addEventListener("input", () => { const n = Math.round(Number(document.getElementById("floorNum").value) || 0); document.getElementById("floorName").value = floorName(n); });
+  document.getElementById("floorBtn").addEventListener("click", () => floorShow(!floorMode.on));
+  document.getElementById("floorDone").addEventListener("click", () => floorShow(false));
+  document.getElementById("floorDoneBtn").addEventListener("click", () => floorShow(false));
+  document.getElementById("floorAll").addEventListener("click", () => {
+    if (!state.photos.length) return;
+    const f = floorNow(); pushUndo("put all photos on one floor");
+    state.photos.forEach(p => { p.floor = { ...f }; p.modified = true; }); scheduleAutosave(); rebuildMapPins();
+    document.getElementById("floorMsg").textContent = `All ${state.photos.length} photos are on floor ${f.name}. Now change the floor and click the photos on the others.`;
+  });
+  document.getElementById("floorClear").addEventListener("click", () => {
+    if (!state.photos.some(p => p.floor)) return;
+    pushUndo("remove all floors");
+    state.photos.forEach(p => { if (p.floor) { p.floor = null; p.modified = true; } }); scheduleAutosave(); rebuildMapPins();
+    document.getElementById("floorMsg").textContent = "All floors removed.";
+  });
+  ["pointerdown", "mousedown", "touchstart", "wheel", "click", "dblclick", "keydown"].forEach(ev => document.getElementById("floorBar").addEventListener(ev, e => e.stopPropagation()));
 
   let lastSearchPlace = null;
   const searchResults = document.getElementById("mapSearchResults");
@@ -11422,7 +11509,7 @@ ${pts}
             if (ex.nadirFailed) nadirFailed++;
             const photo = await (await vxApi(`/api/gsv/upload?lat=${p.lat}&lng=${p.lon}`, { method: "PUT", body: ex.blob })).json();
             p.gsvPhotoId = photo.photoId.id;
-            results[i] = { key: photoKey(p), name: p.name, photoId: p.gsvPhotoId, lat: p.lat, lon: p.lon, heading: Number(ex.heading.toFixed(2)), forward: Number(norm360(p.heading).toFixed(2)), pitch: Math.round(p.viewPitch || 0), resaved: !!ex.resaved };
+            results[i] = { key: photoKey(p), name: p.name, photoId: p.gsvPhotoId, lat: p.lat, lon: p.lon, heading: Number(ex.heading.toFixed(2)), forward: Number(norm360(p.heading).toFixed(2)), pitch: Math.round(p.viewPitch || 0), resaved: !!ex.resaved, ...(p.floor ? { floor: { ...p.floor } } : {}) };
             break;
           } catch (err) {
             if (gsvIsDailyLimit(err)) { failure = failure || gsvDailyLimitError(); return; }
@@ -11555,10 +11642,12 @@ ${pts}
     }
     const wantsLinks = run.chain || (run.links && run.links.length) || run.joinStart || run.joinEnd || run.continueFrom || run.continueTo;
     const headingOf = new Map(run.photos.filter(p => typeof p.heading === "number").map(p => [p.photoId, p.heading]));
+    const floorOf = new Map(run.photos.filter(p => p.floor).map(p => [p.photoId, p.floor]));
     let pending = [...plan].map(([id, set]) => {
       const photo = { photoId: { id } }, mask = [];
       if (wantsLinks) { photo.connections = [...set].map(t => ({ target: { id: t } })); mask.push("connections"); }
       if (headingOf.has(id)) { photo.pose = { heading: headingOf.get(id) }; mask.push("pose.heading"); }
+      if (floorOf.has(id)) { const f = floorOf.get(id); photo.pose = { ...(photo.pose || {}), level: { number: f.number, name: f.name } }; mask.push("pose.level"); }
       return mask.length ? { photo, updateMask: mask.join(",") } : null;
     }).filter(Boolean);
     const maxTries = 12;
