@@ -527,6 +527,20 @@
     #levelPanel { position: absolute; top: 10px; right: 10px; z-index: 1200; display: none; width: 300px; max-height: calc(100% - 80px); overflow-y: auto;
       background: rgba(23, 26, 33, 0.97); border: 1px solid #38bdf8; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 12px 14px; font-size: 12.5px; line-height: 1.45; color: var(--text); }
     #levelPanel.show { display: block; }
+    #labelPanel { position: absolute; top: 10px; right: 10px; z-index: 1200; display: none; width: 320px; max-height: calc(100% - 80px); overflow-y: auto;
+      background: rgba(23, 26, 33, 0.97); border: 1px solid #f97316; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 12px 14px; font-size: 12.5px; line-height: 1.45; color: var(--text); }
+    #labelPanel.show { display: block; }
+    #labelBtn.level-open { border-color: #f97316; color: #fdba74; }
+    #labelPanel h4 { margin: 0 0 8px; font-size: 13.5px; color: #fdba74; display: flex; justify-content: space-between; align-items: center; }
+    #labelPanel .modal-x { position: static; }
+    #labelPanel .nadir-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+    #labelPanel .nadir-row > span:first-child { min-width: 96px; }
+    #labelPanel input[type=range] { flex: 1; min-width: 100px; }
+    #labelPanel textarea { width: 100%; box-sizing: border-box; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font: inherit; resize: vertical; }
+    #labelPanel select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 5px; font-size: 12.5px; }
+    #labelPanel input[type=color] { width: 38px; height: 26px; padding: 0 2px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); }
+    #labelPanel .nadir-note { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; }
+    #labelPanel button { font-size: 12.5px; padding: 5px 9px; }
     #levelBtn.level-open { border-color: #38bdf8; color: #7dd3fc; }
     #levelPanel h4 { margin: 0 0 8px; font-size: 13.5px; color: #7dd3fc; display: flex; justify-content: space-between; align-items: center; }
     #levelPanel .modal-x { position: static; }
@@ -880,7 +894,7 @@
       #svPrevArrow { top: calc(50% + 108px); }
       .sv-arrow-btn svg { width: 44px; height: 25px; }
       #aimPrompt { width: calc(100% - 100px); font-size: 12.5px; }
-      #nadirPanel, #levelPanel { left: 8px; right: 8px; width: auto; top: 8px; max-height: calc(100% - 16px); }
+      #nadirPanel, #levelPanel, #labelPanel { left: 8px; right: 8px; width: auto; top: 8px; max-height: calc(100% - 16px); }
       #nadirPanel.moved { width: calc(100vw - 16px); max-height: 70vh; }
       #dirInfo { width: calc(100% - 20px); font-size: 12px; max-height: calc(100% - 70px); overflow-y: auto; }
       .empty-state { padding: 16px; font-size: 13px; }
@@ -1241,6 +1255,7 @@
       <button data-proxy="undoBtn"><span class="am-ic ic-edit"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>Undo <kbd>Ctrl+Z</kbd></button>
       <button data-proxy="aimAllBtn"><span class="am-ic" style="color:#cbd5e1">🎯</span>Aim all at next pin</button>
       <button data-proxy="levelBtn"><span class="am-ic">⊟</span>Level the horizon<kbd>L</kbd></button>
+      <button data-proxy="labelBtn"><span class="am-ic">🏷</span>Information panel<kbd>I</kbd></button>
       <button data-proxy="colourBtn"><span class="am-ic">🎨</span>Colour and sharpness<kbd>C</kbd></button>
       <button data-proxy="smoothBtn"><span class="am-ic">〰</span>Smooth the route (GPS wobble)</button>
       <button data-proxy="moveAllBtn"><span class="am-ic">🗺️</span>Move or resize all photos</button>
@@ -1343,6 +1358,7 @@
         <button id="blurBtn" class="tgl" role="switch" aria-checked="false" disabled title="Blur faces and number plates: turn on, then drag a box over each one in the photo. Click a box to remove it. The blur is added when you save or publish. Shortcut: B">Blur <span class="sw" aria-hidden="true"></span></button>
         <button id="levelBtn" disabled title="Level the horizon: straighten a photo that leans, with Lean and Tilt sliders and guide lines. Shortcut: L">⊟ Level</button>
         <button id="colourBtn" disabled title="Colour and sharpening: calm colours that came out too vivid (for example from a camera's vivid mode), with separate Sky and Sea settings, and sharpen fine detail, for this photo or all of them. Shortcut: C">🎨 Colour and sharpness</button>
+        <button id="labelBtn" disabled title="Information panel: a short caption painted into this photo, low in the view, telling people who look down what this place is. Shortcut: I">🏷 Panel</button>
         <button id="toggleInspectorBtn" disabled title="Metadata inspector: show this photo's location, direction, and other data saved in the file">🔍 Metadata</button>
         <span class="tgl-group"><button id="nadirBtn" class="tgl" role="switch" aria-checked="false" disabled title="Nadir patch: turn on or off adding your logo or a plain disc at the bottom of photos, covering the tripod or pole (off)">Nadir <span class="sw" aria-hidden="true"></span></button><button id="nadirSettingsBtn" class="tgl-gear" disabled title="Nadir patch settings: logo, colour, size, direction, and which photos" aria-label="Nadir patch settings">⚙</button></span>
       </div>
@@ -1355,6 +1371,22 @@
       <div class="nadir-note" style="margin:0;">Lean turns the picture around the forward view; tilt tips it forwards or backwards. Look to the side to check tilt.</div>
       <div class="nadir-row"><button id="levelReset">Reset</button><button id="levelAll" title="Give every photo the same correction, measured from each one's own forward view: useful when the camera was mounted at an angle for a whole walk">Use for all photos</button></div>
       <p class="nadir-note">Shown in the viewer now and added when you save or publish; your original files aren't changed. Level a photo before adding blurred areas to it.</p>
+    </div>
+    <div id="labelPanel" role="dialog" aria-labelledby="labelTitle">
+      <h4><span id="labelTitle">🏷 Information panel</span><button class="modal-x" id="labelClose" title="Close" aria-label="Close information panel">✕</button></h4>
+      <div style="margin:0 0 6px;">A short caption painted into this photo, like a sign set into the ground in front of you, so people who look down see what this place is.</div>
+      <textarea id="labelText" rows="3" maxlength="240" placeholder="For example: Forest School Classroom. Outdoor lessons for all ages." aria-label="Panel text"></textarea>
+      <div class="nadir-row"><span>Text size</span><select id="labelSize"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option><option value="xl">Extra large</option></select>
+        <input type="color" id="labelFg" value="#ffffff" aria-label="Text colour" title="Text colour" /></div>
+      <div class="nadir-row"><span>Background</span><input type="color" id="labelBg" value="#111827" aria-label="Background colour" title="Background colour" />
+        <select id="labelBgAlpha" aria-label="Background opacity"><option value="1">Solid</option><option value="0.9">90%</option><option value="0.75">75%</option><option value="0.55">55%</option></select></div>
+      <div class="nadir-row"><span>Border</span><input type="color" id="labelBorder" value="#f97316" aria-label="Border colour" title="Border colour" />
+        <select id="labelBorderW" aria-label="Border thickness"><option value="none">None</option><option value="thin">Thin</option><option value="medium">Medium</option><option value="thick">Thick</option></select></div>
+      <div class="nadir-row"><span>Direction</span><input type="range" id="labelDir" min="-180" max="180" step="1" value="0" aria-label="Direction of the panel" /><span id="labelDirLabel" style="min-width:58px;text-align:right;"></span></div>
+      <div class="nadir-row"><span>Below the horizon</span><input type="range" id="labelPitch" min="46" max="80" step="1" value="55" aria-label="How far below the horizon" /><span id="labelPitchLabel" style="min-width:34px;text-align:right;"></span></div>
+      <p class="nadir-note" id="labelPlaceNote" style="margin-top:0;"></p>
+      <div class="nadir-row"><button id="labelLook">👇 Look at it</button><button id="labelOpenDown" title="Sets this photo's forward view to tilt down to the panel, so its Open links start looking at it. Google Maps may still open level">Open looking at it</button><button id="labelRemove">Remove panel</button></div>
+      <p class="nadir-note">Shown in the viewer now and painted in when you save or publish; your original files aren't changed. Google allows added text only in the bottom (or top) quarter of a 360° photo, so the panel always stays at least 45° below the horizon. Keep it short and about the place.</p>
     </div>
     <div id="nadirPanel" role="dialog" aria-labelledby="nadirTitle">
       <h4 title="Drag to move"><span><span id="nadirTitle">⭕ Nadir patch</span><span class="drag-hint">⠿ drag to move</span></span><button class="modal-x" id="nadirClose" title="Close" aria-label="Close nadir patch">✕</button></h4>
@@ -1546,7 +1578,7 @@
         <p>The new video plays in real time, so the GPX lines up second for second without being stretched. The track is cleaned up: repeated times and impossible spikes are removed, it's resampled to one point a second on whole seconds, smoothed, and trimmed to the part both files cover. The video's recording time is set to the track's first point and it's tagged as 360°. These are the usual causes of “Inaccurate GPS” and “Jumpy GPS”. Everything is saved on your computer in a "&lt;video name&gt;_StreetView" folder inside the Forward360 folder, with a report of what changed. When it finishes, <strong>📂 Show the files in their folder</strong> opens that folder with the video selected, ready to add to your publishing tool; each file also has a <strong>⬇ Download</strong> link if you want a copy in your Downloads folder.</p>
         <p>If the video already has the frame rate you choose, plays at real speed, has GPS from start to end, and you haven't chosen colour changes, a nadir patch, a smaller picture size or parts, Forward360 copies it as it is instead of making it again. That's much quicker, and nothing is lost. The settings summary says when this happens.</p>
         <p>A time-lapse is made the way Google has accepted 11K time-lapses: slowed to real speed with the x265 encoder at quality 18 (preset medium), with FFmpeg's own keyframe spacing and no 360° tag added. Forward360 makes it at 1 fps or more, even when the camera took a frame only every 2 seconds: each frame is then shown twice.</p>
-        <p>Large videos keep their full size, including 8K and 11K. Above 8K the app uses the x265 software encoder (HEVC, H.265), which is slower, so allow extra time for long videos. For a video larger than 8K, <strong>Picture size</strong> (next to the frame rate) can make it 8K (7680×3840) instead: it's smaller and quicker to make, with less detail. If Google keeps turning down a full-size video, try 8K to see whether the size is the problem. The report and your upload records note the size used.</p>
+        <p>Large videos keep their full size, including 8K and 11K. Above 8K the app uses the x265 software encoder (HEVC, H.265), which is slower, so allow extra time for long videos. For a video larger than 4K, <strong>Picture size</strong> (next to the frame rate) can make it smaller instead: 8K (7680×3840), 5.7K (5760×2880) or 4K (3840×1920), whichever are smaller than the video. It's smaller and quicker to make, with less detail. If Google keeps turning down a full-size video, try a smaller size to see whether the size is the problem. The report and your upload records note the size used.</p>
         <p><strong>🌍 Publish it straight from Forward360.</strong> The finished screen has <strong>Publish this blue line to Street View</strong>. After you sign in to Google, the video is uploaded with its cleaned GPS track and start time. Google then processes it, which can take from minutes to days. The screen checks its progress while it's open, and <strong>📋 My Street View uploads › 🎞️ Blue line videos</strong> shows every blue line on your account. If Google's processing fails, you see what Google reports (often only a general code such as <em>FAILED_TO_REFINE_POSITIONS</em> or <em>GPS_DATA_GAP</em>) with some suggestions for what else to try. Big videos take a while: the upload shows how long is left at your connection's speed. Google's sign-in lasts about an hour, so for an upload longer than that you're asked to <strong>Continue with Google</strong> before the last step, and the video is never sent twice; if the last step still fails, <strong>Finish publishing</strong> retries it without uploading again. To remove a published blue line, use <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">Street View Studio</a>.</p>
         <p><strong>🗺️ Finding a blue line.</strong> In 📋 My Street View uploads, <strong>Find by area</strong> opens a map: move and zoom it to where the blue line runs, and only blue lines passing through that area are listed. You can also type a page number to jump straight to it.</p>
         <p><strong>⟂ A tipped or wavy horizon on a blue line.</strong> Google works out the tilt of a blue line's photos itself when it processes the video, and its photos can't be changed afterwards. To fix one, delete it and publish it again: at <strong>Original frame rate</strong> if it wasn't, as the camera's motion data helps Google judge which way is up. Or make it into photos instead (<strong>Photos from video</strong>): photos can be levelled before publishing, and fixed later.</p>
@@ -1599,6 +1631,8 @@
       <div class="hitem" data-k="replicate copy all photos same"><h4>🔁 Replicate view</h4><p>Gives every photo the same forward view as this one, for a camera fixed in place (helmet or pole). Each photo keeps its own direction on the map.</p></div>
       <div class="hitem" data-k="arrows street view links"><h4>Arrows</h4><p>Shows or hides the Street View-style arrows to the previous and next photo.</p></div>
       <div class="hitem" data-k="blur privacy face plate oval rectangle"><h4>Blur (faces and number plates)</h4><p>Google doesn't blur photos for you, and a published blur can't be removed, so check carefully. Turn on <strong>Blur</strong> (key <kbd>B</kbd>), choose a rectangle (plates, signs) or an oval (faces) in the bar at the top of the photo, and drag over each one. Click a blurred area to remove it; <strong>Done</strong> (or <kbd>Esc</kbd>) lets you look around again. The blur is added when you save or publish. A device that can't redraw a very large photo won't publish it without its blur.</p></div>
+      <div class="hitem" data-k="information panel label caption sign text tour hotspot describe place"><h4>🏷 Information panel</h4><p>Paints a short caption into a photo, like a sign set into the ground in front of you, so people who look down see what this place is (for example, the name of a room in a tour). Click <strong>🏷 Panel</strong> under the viewer (or press I), type the text, and choose the text size and colour, the background colour and how see-through it is, and the border colour and thickness. <strong>Direction</strong> turns it around you (ahead is the forward view), and <strong>Below the horizon</strong> sets how far down it sits.</p>
+        <p>Google allows added text or graphics only in the bottom (or top) quarter of a 360° photo, so the panel always stays at least 45° below the horizon: if a large panel would reach higher, it's moved down for you, and the note says so. <strong>👇 Look at it</strong> turns the viewer to it. <strong>Open looking at it</strong> tilts this photo's forward view down, so its Open links start looking at the panel, though Google Maps may still open it level. The panel is shown in the viewer straight away and painted in when you save or publish; your original files aren't changed. Each photo has its own panel; the style you choose is remembered for the next one.</p></div>
       <div class="hitem" data-k="level horizon lean tilt straighten roll"><h4>⊟ Level the horizon</h4><p>Straightens a photo that leans. Click <strong>⊟ Level</strong> (key <kbd>L</kbd>) and line the horizon or a building edge up with the dashed guides using <strong>Lean</strong>; look to the side and use <strong>Tilt</strong> if needed. <strong>Use for all photos</strong> applies the same correction to every photo. The photo is redrawn when you save or publish. Level before blurring.</p></div>
       <div class="hitem" data-k="colour color vivid sharpen sharpness"><h4>🎨 Colour and sharpness</h4><p>Corrects colours that came out too vivid and sharpens fine detail, for this photo or all of them (key <kbd>C</kbd>). See <a href="#help-colour" data-help-jump="help-colour">Colour and sharpness</a>.</p></div>
       <div class="hitem" data-k="metadata exif xmp gps info"><h4>🔍 Metadata</h4><p>Shows the position, direction, and other data saved in the photo file.</p></div>
@@ -1810,8 +1844,8 @@
           </select>
           <span class="vx-note vx-fps-advice" id="vxFpsAdvice" hidden></span>
           <label class="vx-inline" id="vxPrepBestWrap" style="cursor:pointer;flex-basis:100%;align-items:flex-start;flex-wrap:nowrap;gap:8px;display:none;" title="Slower: every frame is checked first"><input type="checkbox" id="vxPrepBest" checked style="margin-top:3px;flex:0 0 auto;" /><span style="flex:1;"><strong>Pick the sharpest frame near each moment</strong>, from the frames within a quarter of a second, so a jolt or a blurred step isn't the one kept. Making the video takes longer, because every frame is checked first.</span></label>
-          <label class="vx-inline" id="vxSizeWrap" style="flex-basis:100%;gap:8px;display:none;" title="Above 8K, the video is made with a slower software encoder">Picture size
-            <select id="vxSize"><option value="orig">As recorded</option><option value="8k">8K (7680×3840)</option></select>
+          <label class="vx-inline" id="vxSizeWrap" style="flex-basis:100%;gap:8px;display:none;" title="For testing whether Google accepts a route at a smaller picture size. Only sizes smaller than the video are offered">Picture size
+            <select id="vxSize"><option value="orig">As recorded</option><option value="8k">8K (7680×3840)</option><option value="5.7k">5.7K (5760×2880)</option><option value="4k">4K (3840×1920)</option></select>
             <span class="vx-note" id="vxSizeNote" style="margin:0;"></span></label>
         </div>
         <label class="po" for="vxInterval">Image interval</label>
@@ -2367,7 +2401,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "5.11", F360_VERSION_DATE = "29 December 2026";
+const F360_VERSION = "5.12", F360_VERSION_DATE = "29 December 2026";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -4255,7 +4289,7 @@ function initForwardViews(photos, trustSaved) {
 const undoStack = [];
 function pushUndo(label) {
   if (!state.photos.length) return;
-  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified, blurs: (p.blurs || []).slice(), skip: !!p.skip, level: p.level ? { ...p.level } : null, colour: p.colour || null })) });
+  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified, blurs: (p.blurs || []).slice(), skip: !!p.skip, level: p.level ? { ...p.level } : null, colour: p.colour || null, label: p.label ? { ...p.label } : null })) });
   if (undoStack.length > 100) undoStack.shift();
   updateUndoBtn();
 }
@@ -4282,7 +4316,7 @@ function undoLast() {
   if (!u) return;
   u.items.forEach(it => {
     if (!state.photos.includes(it.p)) return;
-    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified, blurs: it.blurs, skip: it.skip, level: it.level, colour: it.colour });
+    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified, blurs: it.blurs, skip: it.skip, level: it.level, colour: it.colour, label: it.label });
   });
   refreshAfterBulkChange();
   updateUndoBtn();
@@ -4316,7 +4350,7 @@ const round6 = v => (v === null || v === undefined || !isFinite(v)) ? null : Mat
 function photoRecord(p) {
   return { name: p.name, size: p.file && p.file.size ? p.file.size : null, lat: round6(p.lat), lon: round6(p.lon),
            heading: round6(p.heading), yawOffset: round6(p.yawOffset || 0), viewPitch: Math.round(p.viewPitch || 0),
-           ...(p.blurs && p.blurs.length ? { blurs: p.blurs } : {}), ...(p.skip ? { skip: true } : {}), ...(levelActive(p) ? { level: p.level } : {}), ...(lookActive(p.colour) ? { colour: p.colour } : {}) };
+           ...(p.blurs && p.blurs.length ? { blurs: p.blurs } : {}), ...(p.skip ? { skip: true } : {}), ...(levelActive(p) ? { level: p.level } : {}), ...(lookActive(p.colour) ? { colour: p.colour } : {}), ...(labelActive(p) ? { label: p.label } : {}) };
 }
 function readAutosave() {
   try { const d = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || "null"); return d && d.entries ? d : { entries: {} }; }
@@ -4341,7 +4375,8 @@ const recordDiffers = (p, e) =>
   Math.abs(norm180((p.heading || 0) - (e.heading || 0))) > 0.05 || Math.abs(norm180((p.yawOffset || 0) - (e.yawOffset || 0))) > 0.05 ||
   Math.round(p.viewPitch || 0) !== Math.round(e.viewPitch || 0) ||
   JSON.stringify(p.blurs || []) !== JSON.stringify(e.blurs || []) || !!p.skip !== !!e.skip || JSON.stringify(levelActive(p) ? p.level : null) !== JSON.stringify(e.level || null) ||
-  JSON.stringify(lookActive(p.colour) ? p.colour : null) !== JSON.stringify(e.colour || null);
+  JSON.stringify(lookActive(p.colour) ? p.colour : null) !== JSON.stringify(e.colour || null) ||
+  JSON.stringify(labelActive(p) ? p.label : null) !== JSON.stringify(e.label || null);
 function applyRecord(p, e) {
   if (e.lat !== null && e.lon !== null && e.lat !== undefined) { p.lat = e.lat; p.lon = e.lon; }
   if (e.heading !== null && e.heading !== undefined) p.heading = norm360(e.heading);
@@ -4351,6 +4386,7 @@ function applyRecord(p, e) {
   p.skip = !!e.skip;
   p.level = e.level ? { ...e.level } : null;
   p.colour = e.colour ? Grade.sanitise(e.colour) : null;
+  p.label = e.label && e.label.text ? { ...e.label } : null;
   p.modified = true;
 }
 let restoreOffer = null;
@@ -4553,6 +4589,7 @@ document.addEventListener("keydown", e => {
     case "f": case "F": click("setForwardBtn"); break;
     case "b": case "B": click("blurBtn"); break;
     case "l": case "L": click("levelBtn"); break;
+    case "i": case "I": click("labelBtn"); break;
     case "c": case "C": click("colourBtn"); break;
     case "x": case "X": if (state.activeIndex >= 0) { toggleSkip(state.activeIndex); e.preventDefault(); } break;
     case "?": click("helpBtn"); break;
@@ -4583,11 +4620,11 @@ function showAlignToast(msg, note) {
 
   // Downloads. With a nadir patch the picture is redrawn; if this device can't, say so rather than quietly leaving it out.
   const hasBlurs = p => !!(p && p.blurs && p.blurs.length);
-  const needsRedraw = p => nadirFor(p) || hasBlurs(p) || levelActive(p) || lookActive(p && p.colour);
+  const needsRedraw = p => nadirFor(p) || hasBlurs(p) || levelActive(p) || lookActive(p && p.colour) || labelActive(p);
   async function exportUpdatedJpeg(photo) {
     if (!needsRedraw(photo)) return exportTaggedOnly(photo);
     const r = await renderEditedJpeg(photo, false);
-    if (r.failed) throw new Error(`${photo.name}: this device couldn't redraw a photo this large (${photo.width || "?"} × ${photo.height || "?"} pixels), so its ${hasBlurs(photo) ? "blurred areas" : levelActive(photo) && !nadirFor(photo) ? "levelling" : lookActive(photo.colour) && !nadirFor(photo) ? "colour correction or sharpening" : "nadir patch"} couldn't be added. Try Forward360 on a computer.`);
+    if (r.failed) throw new Error(`${photo.name}: this device couldn't redraw a photo this large (${photo.width || "?"} × ${photo.height || "?"} pixels), so its ${hasBlurs(photo) ? "blurred areas" : levelActive(photo) && !nadirFor(photo) ? "levelling" : lookActive(photo.colour) && !nadirFor(photo) ? "colour correction or sharpening" : labelActive(photo) && !nadirFor(photo) ? "information panel" : "nadir patch"} couldn't be added. Try Forward360 on a computer.`);
     return r.blob;
   }
 
@@ -4599,7 +4636,7 @@ function showAlignToast(msg, note) {
     const r = await renderEditedJpeg(photo, centre);
     // Never publish a photo without the blurring it's meant to have
     if (r.failed && hasBlurs(photo)) throw new Error(`this device couldn't redraw this photo, so its blurred areas couldn't be applied. It wasn't published, to keep those areas private. Publish it from a computer.`);
-    if (r.failed) return { blob: await exportTaggedOnly(photo), heading: exportHeading(photo), resaveFailed: Math.abs(offset) >= 0.05, nadirFailed: nadirFor(photo) || levelActive(photo) || lookActive(photo.colour) };
+    if (r.failed) return { blob: await exportTaggedOnly(photo), heading: exportHeading(photo), resaveFailed: Math.abs(offset) >= 0.05, nadirFailed: nadirFor(photo) || levelActive(photo) || lookActive(photo.colour) || labelActive(photo) };
     return r;
   }
   async function exportForwardCentred(photo) { return exportForUpload(photo, true); }
@@ -4653,6 +4690,10 @@ function showAlignToast(msg, note) {
     }
     if (nadirFor(photo)) {
       try { applyNadir(ctx, w, h, exportHeading(out), nadirTopBearing(photo)); }
+      catch (err) { canvas.width = canvas.height = 0; return { failed: true }; }
+    }
+    if (labelActive(photo)) {
+      try { applyLabel(ctx, w, h, photo, shift); }
       catch (err) { canvas.width = canvas.height = 0; return { failed: true }; }
     }
     let jpeg;
@@ -4886,6 +4927,107 @@ function showAlignToast(msg, note) {
         const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
         const a00 = P[i00 + 3] * w00, a10 = P[i10 + 3] * w10, a01 = P[i01 + 3] * w01, a11 = P[i11 + 3] * w11;
         const A = a00 + a10 + a01 + a11;            // 0..255
+        if (A < 0.5) continue;
+        const inv = 1 / A, k = A / 255, ik = 1 - k;
+        d[o]     = d[o] * ik     + (P[i00] * a00 + P[i10] * a10 + P[i01] * a01 + P[i11] * a11) * inv * k;
+        d[o + 1] = d[o + 1] * ik + (P[i00 + 1] * a00 + P[i10 + 1] * a10 + P[i01 + 1] * a01 + P[i11 + 1] * a11) * inv * k;
+        d[o + 2] = d[o + 2] * ik + (P[i00 + 2] * a00 + P[i10 + 2] * a10 + P[i01 + 2] * a01 + P[i11 + 2] * a11) * inv * k;
+      }
+    }
+    ctx.putImageData(img, 0, y0);
+  }
+
+  // =========================================================================
+  // INFORMATION PANEL: a short caption painted into a photo, as a flat sign seen from the camera, low in the
+  // view. Google allows added text or graphics only in the top or bottom quarter of a 360° photo (45° or more
+  // from the horizon), and the nadir patch uses the bottom, so the panel is always kept below 45° down.
+  // photo.label = { text, size, fg, bg, bgAlpha, border, borderW, dir (° right of the forward view), pitch (° below the horizon, negative) }
+  // =========================================================================
+  const LABEL_KEY = "forward360.labelStyle";
+  const LABEL_SIZE_DEG = { s: 1.6, m: 2.2, l: 3.0, xl: 4.0 };   // text height, in degrees of the view
+  const LABEL_BORDER = { none: 0, thin: 0.08, medium: 0.16, thick: 0.28 }; // in text heights
+  const LABEL_LIMIT = -45.5;                                       // the panel's top edge stays below this
+  const labelActive = p => !!(p && p.label && p.label.text && p.label.text.trim());
+  function labelDefaults() {
+    let st = {};
+    try { st = JSON.parse(localStorage.getItem(LABEL_KEY) || "{}") || {}; } catch (_) {}
+    return { size: "m", fg: "#ffffff", bg: "#111827", bgAlpha: 0.9, border: "#f97316", borderW: "medium", dir: 0, pitch: -55, ...st };
+  }
+  // The panel as a flat picture. R = picture pixels per unit on the flat plane (width of the 360° picture / 2π).
+  function labelCanvas(lb, R) {
+    const f = Math.max(8, (LABEL_SIZE_DEG[lb.size] || 2.2) * Math.PI / 180 * R);
+    const font = `600 ${f}px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`;
+    const c = document.createElement("canvas"), x = c.getContext("2d");
+    x.font = font;
+    const maxW = 16 * f, lines = [];
+    String(lb.text || "").trim().split(/\r?\n/).forEach(par => {
+      const words = par.trim().split(/\s+/).filter(Boolean);
+      if (!words.length) { lines.push(""); return; }
+      let line = "";
+      words.forEach(wd => {
+        const t = line ? line + " " + wd : wd;
+        if (line && x.measureText(t).width > maxW) { lines.push(line); line = wd; } else line = t;
+      });
+      lines.push(line);
+    });
+    const bw = (LABEL_BORDER[lb.borderW] || 0) * f, pad = 0.6 * f, lineH = 1.3 * f;
+    const textW = Math.max(f, ...lines.map(l => x.measureText(l).width));
+    const W = Math.ceil(textW + 2 * pad + 2 * bw), H = Math.ceil(lines.length * lineH + 2 * pad + 2 * bw - 0.3 * f);
+    c.width = W; c.height = H;
+    const rad = Math.min(0.45 * f, W / 2, H / 2), hb = bw / 2;
+    const round = (a, b, w, h, r) => { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
+    x.globalAlpha = Math.max(0, Math.min(1, lb.bgAlpha === undefined ? 0.9 : lb.bgAlpha));
+    x.fillStyle = lb.bg || "#111827"; round(hb, hb, W - bw, H - bw, rad); x.fill();
+    x.globalAlpha = 1;
+    if (bw > 0) { x.lineWidth = bw; x.strokeStyle = lb.border || "#f97316"; round(hb, hb, W - bw, H - bw, rad); x.stroke(); }
+    x.font = font; x.fillStyle = lb.fg || "#ffffff"; x.textAlign = "center"; x.textBaseline = "middle";
+    lines.forEach((l, i) => x.fillText(l, W / 2, bw + pad + (i + 0.5) * lineH - 0.15 * f));
+    return { canvas: c, W, H };
+  }
+  // Where the panel sits: its centre's angle below the horizon, pushed down if needed so all of it stays below 45°.
+  // Looking down at a flat panel, its top corners are the highest points (nearer the horizon than the top middle).
+  function labelPlace(lb, W, H, R) {
+    const hw = W / 2 / R, hh = H / 2 / R, deg = Math.PI / 180, len = Math.sqrt(1 + hw * hw + hh * hh);
+    const topEl = P => Math.asin(Math.max(-1, Math.min(1, (Math.sin(P * deg) + hh * Math.cos(P * deg)) / len))) / deg; // the top corners
+    const botEl = P => Math.asin(Math.max(-1, Math.min(1, (Math.sin(P * deg) - hh * Math.cos(P * deg)) / Math.sqrt(1 + hh * hh)))) / deg; // the bottom middle
+    const want = isFinite(lb.pitch) ? lb.pitch : -55;
+    let pitch = want;
+    while (topEl(pitch) > LABEL_LIMIT && pitch > -89) pitch -= 0.25;
+    return { pitch, top: topEl(pitch), fits: topEl(pitch) <= LABEL_LIMIT && botEl(pitch) > -89.5, moved: pitch < want - 0.05 };
+  }
+  // The panel's direction, in degrees right of the original picture's centre
+  const labelYaw = p => -norm180(p.yawOffset || 0) + ((p.label && p.label.dir) || 0);
+  // Paint the panel into an equirectangular picture (w × h). shiftPx: how far the picture was moved right (re-save).
+  function applyLabel(ctx, w, h, photo, shiftPx) {
+    const lb = photo.label, R = w / (2 * Math.PI), deg = Math.PI / 180;
+    const { canvas, W, H } = labelCanvas(lb, R);
+    const pl = labelPlace(lb, W, H, R);
+    const P = canvas.getContext("2d").getImageData(0, 0, W, H).data;
+    const yaw = (labelYaw(photo) + (shiftPx / w) * 360) * deg, pit = pl.pitch * deg;
+    const cx = Math.cos(pit) * Math.sin(yaw), cy = Math.sin(pit), cz = Math.cos(pit) * Math.cos(yaw); // centre
+    const rx = Math.cos(yaw), rz = -Math.sin(yaw);                                                    // right
+    const ux = cy * rz, uy = cz * rx - cx * rz, uz = -cy * rx;                                        // up = centre × right
+    const halfDiag = Math.atan(Math.hypot(W, H) / 2 / R) / deg;
+    const latTop = Math.min(90, pl.pitch + halfDiag), latBot = Math.max(-90, pl.pitch - halfDiag);
+    const y0 = Math.max(0, Math.floor((90 - latTop) / 180 * h)), y1 = Math.min(h, Math.ceil((90 - latBot) / 180 * h));
+    if (y1 <= y0) return;
+    const img = ctx.getImageData(0, y0, w, y1 - y0), d = img.data;
+    const sinL = new Float32Array(w), cosL = new Float32Array(w);
+    for (let xx = 0; xx < w; xx++) { const lon = ((xx + 0.5) / w - 0.5) * 2 * Math.PI; sinL[xx] = Math.sin(lon); cosL[xx] = Math.cos(lon); }
+    for (let yy = y0; yy < y1; yy++) {
+      const lat = (90 - (yy + 0.5) / h * 180) * deg, cl = Math.cos(lat), sl = Math.sin(lat);
+      let o = (yy - y0) * w * 4;
+      for (let xx = 0; xx < w; xx++, o += 4) {
+        const vx = cl * sinL[xx], vy = sl, vz = cl * cosL[xx];
+        const t = vx * cx + vy * cy + vz * cz;
+        if (t <= 0.2) continue;
+        const px = W / 2 + (vx * rx + vz * rz) / t * R, py = H / 2 - (vx * ux + vy * uy + vz * uz) / t * R;
+        if (px < 0 || py < 0 || px >= W - 1 || py >= H - 1) continue;
+        const x0 = px | 0, yb = py | 0, fx = px - x0, fy = py - yb;
+        const i00 = (yb * W + x0) * 4, i10 = i00 + 4, i01 = i00 + W * 4, i11 = i01 + 4;
+        const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
+        const a00 = P[i00 + 3] * w00, a10 = P[i10 + 3] * w10, a01 = P[i01 + 3] * w01, a11 = P[i11 + 3] * w11;
+        const A = a00 + a10 + a01 + a11;
         if (A < 0.5) continue;
         const inv = 1 / A, k = A / 255, ik = 1 - k;
         d[o]     = d[o] * ik     + (P[i00] * a00 + P[i10] * a10 + P[i01] * a01 + P[i11] * a11) * inv * k;
@@ -5289,6 +5431,7 @@ function showAlignToast(msg, note) {
 
     updateTravelArrow();
     if (nadirPreview) updateNadirPreview();
+    if (typeof updateLabelPreview === "function") updateLabelPreview();
     updateMapCone(active, currentLookBearing);
     updateStreetViewArrows();
   }
@@ -5576,6 +5719,7 @@ function updateStreetViewArrows() {
             ${p.gsvPhotoId ? '<span class="badge gsv" title="Published to Google Street View">🌍</span>' : ""}
             ${lookActive(p.colour) ? `<span class="badge" title="Colour and sharpness: ${colourSummary(p.colour)}, added when you save or publish">🎨</span>` : ""}
             ${levelActive(p) ? `<span class="badge" title="Levelled: lean ${p.level.roll.toFixed(1)}°, tilt ${p.level.pitch.toFixed(1)}°, added when you save or publish">⊟</span>` : ""}
+            ${labelActive(p) ? `<span class="badge blur" title="Information panel: ${escapeHtml(p.label.text.trim().slice(0, 60))}">🏷</span>` : ""}
             ${p.blurs && p.blurs.length ? `<span class="badge blur" title="${p.blurs.length} blurred area${p.blurs.length > 1 ? "s" : ""}, added when you save or publish">🫥 ${p.blurs.length}</span>` : ""}
             ${badgeHtml}
             <button class="skip-btn${p.skip ? " on" : ""}" title="${p.skip ? "Include this photo again" : "Leave this photo out of publishing, downloads, and Aim all (it stays in the list) (X)"}" aria-label="${p.skip ? "Include this photo again" : "Leave this photo out"}">⊘</button>
@@ -5648,6 +5792,91 @@ function updateStreetViewArrows() {
     });
     $l("levelClose").addEventListener("click", () => show(false));
     $l("levelBtn").addEventListener("click", () => { if (state.activeIndex >= 0) show(!panel.classList.contains("show")); });
+    // ---- Information panel ----
+    (() => {
+      const lp = document.getElementById("labelPanel"), $b = id => document.getElementById(id);
+      let editing = false;
+      const R = 4096 / (2 * Math.PI);
+      function sync() {
+        const p = state.photos[state.activeIndex];
+        const lb = (p && p.label) || labelDefaults();
+        if (document.activeElement !== $b("labelText")) $b("labelText").value = (p && p.label && p.label.text) || "";
+        $b("labelSize").value = lb.size; $b("labelFg").value = lb.fg; $b("labelBg").value = lb.bg;
+        $b("labelBgAlpha").value = String(lb.bgAlpha); $b("labelBorder").value = lb.border; $b("labelBorderW").value = lb.borderW;
+        $b("labelBorder").disabled = lb.borderW === "none";
+        $b("labelDir").value = lb.dir || 0;
+        $b("labelDirLabel").textContent = !lb.dir ? "ahead" : `${Math.abs(lb.dir)}° ${lb.dir > 0 ? "right" : "left"}`;
+        $b("labelPitch").value = -(isFinite(lb.pitch) ? lb.pitch : -55);
+        $b("labelPitchLabel").textContent = `${-(isFinite(lb.pitch) ? lb.pitch : -55)}°`;
+        let note = "";
+        if (p && labelActive(p)) {
+          const { W, H } = labelCanvas(p.label, R), pl = labelPlace(p.label, W, H, R);
+          note = !pl.fits ? "⚠ There's too much text to fit below 45°: shorten it or choose a smaller text size."
+            : pl.moved ? `Moved down to ${Math.round(-pl.pitch)}° below the horizon, so all of it stays at least 45° down, as Google requires.`
+            : `Its highest corner is ${Math.round(-pl.top)}° below the horizon (Google's limit is 45°).`;
+        } else if (p) note = "Type the text above to add a panel to this photo.";
+        $b("labelPlaceNote").textContent = note;
+        $b("labelRemove").disabled = $b("labelOpenDown").disabled = $b("labelLook").disabled = !labelActive(p);
+      }
+      window.f360LabelSync = () => { if (lp.classList.contains("show")) sync(); };
+      function show(on) {
+        lp.classList.toggle("show", on);
+        $b("labelBtn").classList.toggle("level-open", on);
+        if (on) sync();
+      }
+      function set(changes) {
+        const p = state.photos[state.activeIndex];
+        if (!p) return;
+        if (!editing) { pushUndo(p.label ? "change the information panel" : "add an information panel"); editing = true; }
+        const base = p.label || labelDefaults();
+        p.label = { ...base, ...changes };
+        const { text, ...style } = p.label;
+        try { localStorage.setItem(LABEL_KEY, JSON.stringify({ ...style, dir: 0 })); } catch (_) {} // the style for the next panel
+        if (!labelActive(p)) p.label = null;
+        p.modified = true;
+        updateLabelPreview(); sync();
+        renderFileList(); document.getElementById("downloadAllBtn").disabled = !canDownloadAll(); scheduleAutosave();
+      }
+      const done = () => { editing = false; };
+      $b("labelText").addEventListener("input", e => set({ text: e.target.value }));
+      $b("labelText").addEventListener("change", done);
+      [["labelSize", "size"], ["labelFg", "fg"], ["labelBg", "bg"], ["labelBorder", "border"], ["labelBorderW", "borderW"]].forEach(([id, k]) =>
+        $b(id).addEventListener("input", e => { if (labelActive(state.photos[state.activeIndex])) set({ [k]: e.target.value }); else sync(); }));
+      $b("labelBgAlpha").addEventListener("input", e => { if (labelActive(state.photos[state.activeIndex])) set({ bgAlpha: +e.target.value }); });
+      $b("labelDir").addEventListener("input", e => { if (labelActive(state.photos[state.activeIndex])) set({ dir: +e.target.value }); });
+      $b("labelPitch").addEventListener("input", e => { if (labelActive(state.photos[state.activeIndex])) set({ pitch: -e.target.value }); });
+      ["labelSize", "labelFg", "labelBg", "labelBorder", "labelBorderW", "labelBgAlpha", "labelDir", "labelPitch"].forEach(id => $b(id).addEventListener("change", done));
+      const lookAt = () => {
+        const p = state.photos[state.activeIndex]; if (!labelActive(p)) return;
+        const { W, H } = labelCanvas(p.label, R);
+        state.cameraYawDeg = norm180(p.label.dir || 0);
+        state.cameraPitchDeg = Math.max(-85, labelPlace(p.label, W, H, R).pitch);
+        updateCameraAndOverlays();
+      };
+      $b("labelLook").addEventListener("click", () => { lookAt(); if (window.matchMedia("(max-width: 760px)").matches) show(false); });
+      $b("labelOpenDown").addEventListener("click", () => {
+        const p = state.photos[state.activeIndex]; if (!labelActive(p)) return;
+        const { W, H } = labelCanvas(p.label, R);
+        pushUndo("open looking at the panel");
+        p.viewPitch = Math.round(Math.max(-85, labelPlace(p.label, W, H, R).pitch));
+        p.modified = true;
+        refreshAfterBulkChange();
+        showAlignToast(`✓ This photo's links now open looking ${-p.viewPitch}° down, at the panel`, "Google Maps may still open it level. Press Ctrl+Z to undo.");
+      });
+      $b("labelRemove").addEventListener("click", () => {
+        const p = state.photos[state.activeIndex]; if (!p || !p.label) return;
+        pushUndo("remove the information panel"); p.label = null; p.modified = true;
+        updateLabelPreview(); sync(); renderFileList(); scheduleAutosave();
+      });
+      $b("labelClose").addEventListener("click", () => show(false));
+      $b("labelBtn").addEventListener("click", () => {
+        if (state.activeIndex < 0) return;
+        const on = !lp.classList.contains("show");
+        show(on);
+        if (on && labelActive(state.photos[state.activeIndex])) lookAt();
+        if (on && !labelActive(state.photos[state.activeIndex])) setTimeout(() => $b("labelText").focus(), 0);
+      });
+    })();
     // Colour: one look for this photo, or the same for every photo
     document.getElementById("colourBtn").addEventListener("click", () => {
       const photo = state.photos[state.activeIndex];
@@ -5797,7 +6026,8 @@ function updateStreetViewArrows() {
   "nadirSettingsBtn",
   "blurBtn",
   "levelBtn",
-  "colourBtn"
+  "colourBtn",
+  "labelBtn"
 ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = false;
@@ -6334,7 +6564,7 @@ function updateStreetViewArrows() {
     document.getElementById("viewCrosshair").style.display = "none";
     [
       "prevPhotoBtn", "nextPhotoBtn", "toggleArrowsBtn", "toggleInspectorBtn",
-      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn", "blurBtn", "levelBtn", "colourBtn"
+      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn", "blurBtn", "levelBtn", "colourBtn", "labelBtn"
     ].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
     clearUndo();
     hideRestoreBanner();
@@ -6652,6 +6882,45 @@ function updateStreetViewArrows() {
   // The preview is a flat disc just below the camera, attached to the photo sphere so it turns with the
   // picture. A flat disc seen from the centre covers exactly the same area as the patch painted on export.
   var nadirPreview = { mesh: null, tex: null };
+  // The information panel in the 360° viewer: a flat picture at the same place the saved photo will have it
+  var labelPreview = { mesh: null, tex: null, key: "" };
+  function updateLabelPreview() {
+    const photo = state.photos[state.activeIndex];
+    const key = photo ? `${state.activeIndex}|${photo.yawOffset || 0}|${JSON.stringify(photo.label || null)}` : "";
+    if (key === labelPreview.key) return; // nothing changed (the view only turned)
+    labelPreview.key = key;
+    if (window.f360LabelSync) window.f360LabelSync();
+    if (!labelActive(photo)) { if (labelPreview.mesh) labelPreview.mesh.visible = false; return; }
+    const R = 4096 / (2 * Math.PI);
+    const { canvas, W, H } = labelCanvas(photo.label, R), pl = labelPlace(photo.label, W, H, R);
+    if (!labelPreview.mesh) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(12), 3));
+      g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array([0, 1, 1, 1, 1, 0, 0, 0]), 2));
+      g.setIndex([0, 2, 1, 0, 3, 2]);
+      const m = new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, side: THREE.DoubleSide });
+      labelPreview.mesh = new THREE.Mesh(g, m);
+      labelPreview.mesh.renderOrder = 6;
+      sphereMesh.add(labelPreview.mesh);
+    }
+    if (labelPreview.tex) labelPreview.tex.dispose();
+    labelPreview.tex = new THREE.CanvasTexture(canvas);
+    labelPreview.tex.minFilter = THREE.LinearFilter;
+    labelPreview.mesh.material.map = labelPreview.tex; labelPreview.mesh.material.needsUpdate = true;
+    // In the sphere's own frame, picture column u faces (cos 2πu, sin 2πu) in x/z, as for the nadir patch
+    const psi = 2 * Math.PI * (labelYaw(photo) / 360 + 0.5), P = pl.pitch * Math.PI / 180, D = 150;
+    const c = [Math.cos(P) * Math.cos(psi), Math.sin(P), Math.cos(P) * Math.sin(psi)];
+    const r = [-Math.sin(psi), 0, Math.cos(psi)];
+    const u = [-Math.sin(P) * Math.cos(psi), Math.cos(P), -Math.sin(P) * Math.sin(psi)];
+    const hw = W / 2 / R, hh = H / 2 / R, pos = labelPreview.mesh.geometry.attributes.position.array;
+    [[-1, 1], [1, 1], [1, -1], [-1, -1]].forEach(([lx, ly], i) => {
+      for (let k = 0; k < 3; k++) pos[i * 3 + k] = D * (c[k] + lx * hw * r[k] + ly * hh * u[k]);
+    });
+    labelPreview.mesh.geometry.attributes.position.needsUpdate = true;
+    labelPreview.mesh.geometry.computeBoundingSphere();
+    labelPreview.mesh.visible = true;
+  }
+
   function updateNadirPreview() {
     const photo = state.photos[state.activeIndex];
     if (!nadirFor(photo)) { if (nadirPreview.mesh) nadirPreview.mesh.visible = false; return; }
@@ -7458,15 +7727,25 @@ function updateStreetViewArrows() {
   }
   $("vxPrepFps").addEventListener("change", () => vxFpsAdvice(true));
   // Picture size, for videos larger than 8K: as recorded, or reduced to 8K (7680 wide), to test whether size is the problem
-  const vxSize8k = () => !!(vx.video && vx.video.width > 7680 && $("vxPrepFps").value !== "orig" && $("vxSize").value === "8k");
+  // Picture size (for testing): as recorded, or smaller (8K, 5.7K, 4K), only sizes smaller than the video
+  const VX_SIZES = { "8k": 7680, "5.7k": 5760, "4k": 3840 };
+  const vxSizeW = () => { const tw = VX_SIZES[$("vxSize").value]; return vx.video && tw && vx.video.width > tw && $("vxPrepFps").value !== "orig" ? tw : 0; };
+  const vxSize8k = () => vxSizeW() > 0; // any smaller size chosen
   function vxSizeUi() {
-    const v = vx.video, big = !!(v && v.width > 7680), orig = $("vxPrepFps").value === "orig";
+    const v = vx.video, big = !!(v && v.width > 3840), orig = $("vxPrepFps").value === "orig";
     $("vxSizeWrap").style.display = big && !orig ? "" : "none";
     if (!big) return;
-    $("vxSize").options[0].textContent = `As recorded (${v.width}×${v.height})`;
-    $("vxSize").options[1].textContent = `8K (7680×${Math.max(2, Math.round(7680 * v.height / v.width / 2) * 2)})`;
-    $("vxSizeNote").textContent = $("vxSize").value === "8k" ? "Smaller and quicker to make, with less detail." : "";
+    const sel = $("vxSize");
+    sel.options[0].textContent = `As recorded (${v.width}×${v.height})`;
+    Array.from(sel.options).slice(1).forEach(o => {
+      const tw = VX_SIZES[o.value];
+      o.textContent = `${o.value.toUpperCase()} (${tw}×${Math.max(2, Math.round(tw * v.height / v.width / 2) * 2)})`;
+      o.hidden = o.disabled = !(v.width > tw);
+    });
+    if (sel.selectedOptions[0] && sel.selectedOptions[0].disabled) sel.value = "orig";
+    $("vxSizeNote").textContent = sel.value !== "orig" ? "Smaller and quicker to make, with less detail." : "";
   }
+
   $("vxSize").addEventListener("change", () => { vxSizeUi(); try { vxUploadCheckShow(); } catch (_) {} });
   // The sharpest frame near each moment: for a normal video made at a lower frame rate (at least two source frames each)
   function vxPrepBestOn(offered) {
@@ -7987,7 +8266,7 @@ function updateStreetViewArrows() {
       joined: clips > 1 || /join/i.test(v.name || ""), traced: !!vx.hand.on,
       maxGap: Math.round(maxGap), spikes: st.spikes || 0, jumps: st.jumps || 0, points: st.rawPoints || 0,
       stoppedPct: Math.round(stopped * 100), avgKmh: +(st.avg * 3.6).toFixed(1), topKmh: +(st.cleanMax * 3.6).toFixed(1), distance: Math.round(st.dist),
-      width: vxSize8k() ? 7680 : (v.width || null), encoder: vx.lastEncoder || null, untagged: plan.orig && !plan.same && v.spherical === false
+      width: vxSizeW() || (v.width || null), encoder: vx.lastEncoder || null, untagged: plan.orig && !plan.same && v.spherical === false
     };
   }
   // Google's own guide: the fastest speed for each frame rate (km/h)
@@ -8364,7 +8643,7 @@ ${pts}
           const body = JSON.stringify({ id: vx.video.id, encoder: enc, copy: plan.orig, fps: q.fps, k: q.K, ss: q.ss, t: q.tSrc, ...(plainTl ? { plain: true } : {}),
             ...(q.K !== 1 && tlSecs > 0 ? { tl: tlSecs } : {}),
             ...(vxPrepBestOn() ? { best: true } : {}),
-            ...(vxSize8k() ? { size: "8k" } : {}),
+            ...(vxSizeW() ? { size: $("vxSize").value } : {}),
             width: vx.video.width, height: vx.video.height, created: new Date(q.a * 1000).toISOString().replace(/\.\d{3}Z$/, "Z"), out: files.video,
             ...(!plan.orig && colourActive(vx.colour) ? { colour: colourForVideo(vx.colour) } : {}),
             ...(!plan.orig && sharpAmount(vx.colour) ? { sharpen: sharpAmount(vx.colour) } : {}),
@@ -8379,7 +8658,7 @@ ${pts}
             const frac = Math.min(1, (doneSecs + (info.total ? Math.min(1, info.done / info.total) : 0) * q.tSrc) / totalSecs);
             const el = (performance.now() - t0) / 1000, eta = frac > 0.02 ? Math.ceil(el / frac * (1 - frac)) : null;
             $("vxRunBar").style.width = `${frac * 100}%`;
-            $("vxRunMsg").textContent = info.phase === "choosing" ? `Choosing the sharpest frames: ${Math.floor(frac * 100)}%` : `${plan.orig ? "Copying" : "Making"} the video${n > 1 ? "s" : ""}: ${Math.floor(frac * 100)}%`;
+            $("vxRunMsg").textContent = info.phase === "choosing" ? `Choosing the sharpest frames… ${Math.floor(frac * 100)}%` : `${plan.orig ? "Copying" : "Making"} the video${n > 1 ? "s" : ""}… ${Math.floor(frac * 100)}%`;
             $("vxRunDetail").textContent = partTxt + `${plan.orig ? "unchanged copy" : enc}${info.scaled ? ` (reduced to ${info.width ? info.width + "×" + info.height : "4096×2048"})` : ""}` + (eta !== null ? ` · about ${eta < 90 ? eta + " s" : Math.round(eta / 60) + " min"} left` : "");
           }
           if (info.state === "done") { partUsed = used = enc; vx.lastEncoder = enc; files.scaled = info.scaled; files.scaledTo = info.width ? `${info.width}x${info.height}` : null; files.tagged = info.tagged; files.plain = !!info.plain; files.size = info.size;
@@ -10213,7 +10492,7 @@ ${pts}
           const elapsed = (performance.now() - t0) / 1000;
           const eta = Math.ceil((elapsed / done) * (n - done));
           $("vxRunBar").style.width = `${(done / n) * 100}%`;
-          $("vxRunMsg").textContent = `Extracted ${done} of ${n} frames (${Math.floor((done / n) * 100)}%)`;
+          $("vxRunMsg").textContent = `Extracting frames… ${done} of ${n} (${Math.floor((done / n) * 100)}%)`;
           $("vxRunDetail").textContent = `frame_${pad6(i)}.jpg · ${s.dist.toFixed(1)} m · heading ${s.heading.toFixed(1)}°` +
             (done < n ? ` · about ${eta < 90 ? eta + " s" : Math.round(eta / 60) + " min"} left` : "");
         }
@@ -10646,6 +10925,7 @@ ${pts}
       ["Ready to publish", `${ok.length} of ${state.photos.length} loaded photo${state.photos.length === 1 ? "" : "s"}`],
       ["Blurred areas", (() => { const n = ok.filter(p => p.blurs && p.blurs.length).length; return n ? `${n} photo${n === 1 ? "" : "s"} (${ok.reduce((t, p) => t + ((p.blurs || []).length), 0)} areas)` : "none"; })()],
       ["Nadir patch", (() => { const n = ok.filter(nadirFor).length; return n ? `added to ${n === ok.length ? (n === 1 ? "this photo" : `all ${n} of these photos`) : `${n} of these photos`}` : "none"; })()],
+      ["Information panels", (() => { const n = ok.filter(labelActive).length; return n ? `on ${n} photo${n === 1 ? "" : "s"}` : "none"; })()],
       // With the built-in sign-in everyone shares one allowance: show what this browser has used today
       ...(WEB_SIGNIN && HOSTED_GOOGLE_CLIENT_ID
         ? [["Google's daily limit", `this needs about ${calls} requests; ${webGoogle.usedToday()} used from this browser today. Google allows Forward360 ${gsvDaily().toLocaleString("en-GB")} a day, shared by everyone using it, and resets at midnight Pacific time (8 or 9 am UK time)`]]
@@ -10771,7 +11051,7 @@ ${pts}
         done++;
         const elapsed = (performance.now() - t0) / 1000, eta = Math.ceil((elapsed / done) * (ok.length - done));
         $("gsvRunBar").style.width = `${(done / ok.length) * 100}%`;
-        $("gsvRunMsg").textContent = `Uploaded ${done} of ${ok.length} photos`;
+        $("gsvRunMsg").textContent = `Uploading photos to Google… ${done} of ${ok.length} done`;
         $("gsvRunDetail").textContent = done < ok.length ? `${p.name} · about ${eta < 90 ? eta + " s" : Math.round(eta / 60) + " min"} left` : "";
       }
     };
