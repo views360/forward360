@@ -434,6 +434,7 @@
       transition: opacity 0.25s;
     }
     #alignToast.show { opacity: 1; }
+    #alignToast.busy { background: rgba(17, 24, 39, 0.96); border-color: #f97316; }
     #alignToast .toast-note { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; color: #d1fae5; white-space: normal; width: max-content; max-width: min(380px, 80vw); text-align: center; }
 
     /* Street View Navigation Arrows Overlay (chevrons that follow the travel arrow) */
@@ -647,8 +648,18 @@
     /* Search and Aim all side by side along the top; the search box narrows to make room */
     #map .leaflet-top.leaflet-left { display: flex; align-items: flex-start; right: 10px; }
     #map .leaflet-top.leaflet-left .map-search { flex: 0 1 290px; min-width: 140px; }
-    #map .leaflet-top.leaflet-left #aimAllBtn, #map .leaflet-top.leaflet-left #tourBtn, #map .leaflet-top.leaflet-left #floorBtn { flex: none; }
-    #tourBtn.on, #floorBtn.on { border-color: #f97316; color: #fdba74; }
+    #map .leaflet-top.leaflet-left { flex-wrap: wrap; }
+    #map .leaflet-top.leaflet-left .map-search { min-width: 180px; }
+    #map .leaflet-top.leaflet-left #aimAllBtn, #map .leaflet-top.leaflet-left #tourBtn, #map .leaflet-top.leaflet-left #floorBtn, #map .leaflet-top.leaflet-left #groupBtn { flex: none; }
+    #groupBar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 1100; display: none; width: min(460px, calc(100% - 24px));
+      background: rgba(23, 26, 33, 0.97); border: 1px solid #f97316; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text); }
+    #groupBar.show { display: block; }
+    #groupBar .tour-head { display: flex; justify-content: space-between; align-items: center; color: #fdba74; margin-bottom: 4px; }
+    #groupBar .modal-x { position: static; }
+    #groupBar .tour-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    #groupBar button { font-size: 12.5px; padding: 5px 9px; }
+    #groupBar .tour-note { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; }
+    #tourBtn.on, #floorBtn.on, #groupBtn.on { border-color: #f97316; color: #fdba74; }
     #floorBar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 1100; display: none; width: min(460px, calc(100% - 24px));
       background: rgba(23, 26, 33, 0.97); border: 1px solid #f97316; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text); }
     #floorBar.show { display: block; }
@@ -1328,6 +1339,7 @@
           <option value="time">Sort: time taken</option>
           <option value="time-rev">Time taken, reversed</option>
         </select>
+        <button type="button" class="file-btn add-btn" id="removeAllBtn" disabled title="Remove every photo from the list, to start again with another set. Your files aren't touched.">🗑 All</button>
         <label class="file-btn add-btn" title="Add more 360° JPGs to the current sequence">
           ➕ Add
           <input type="file" id="addFileInput" accept=".jpg,.jpeg,image/jpeg,.insp" multiple />
@@ -1468,6 +1480,13 @@
     <button id="aimAllBtn" class="map-ctl-btn" disabled title="Aim all at next pin: point every photo's direction of travel (its green line) towards the next photo's pin on the map, as a starting point for a sequence. You can still fine-tune each photo afterwards." aria-label="Aim all at next pin"><span class="aim-ic" aria-hidden="true">🎯</span><span>Aim all</span></button>
     <button id="tourBtn" class="map-ctl-btn" disabled title="Link photos for a virtual tour: click two photos on the map to link them, or a link to remove it, so a junction or a room with several doors links the way it really does" aria-label="Link photos for a tour"><span class="aim-ic">🔗</span>Link photos</button>
     <button id="floorBtn" class="map-ctl-btn" disabled title="Floors: give photos inside a building a floor, so Google Maps shows a floor picker and people can move between floors" aria-label="Set floors"><span class="aim-ic">🏢</span>Floors</button>
+    <button id="groupBtn" class="map-ctl-btn" disabled title="Move all: drag the photos together as one group, bring them to the middle of the map, or place photos that have no position" aria-label="Move all photos"><span class="aim-ic">✥</span>Move all</button>
+    <div id="groupBar" role="dialog" aria-labelledby="groupBarTitle">
+      <div class="tour-head"><strong id="groupBarTitle">✥ Move all photos</strong><button class="modal-x" id="groupDone" title="Finish moving" aria-label="Finish moving">✕</button></div>
+      <div id="groupMsg">Drag any photo to move them all together, keeping their places relative to each other.</div>
+      <div class="tour-row"><button id="groupCentre" title="Move the whole group so its middle is at the middle of the map. Search for a place first to go straight there.">⊕ Bring all to the map's middle</button><button id="groupPlace" title="Put the photos that have no position in a row at the middle of the map, 5 m apart, ready to drag into place">📍 Place photos with no position</button><button class="primary" id="groupDoneBtn">Done</button></div>
+      <p class="tour-note">ⓘ Tip: search for the place first (top left), then bring all the photos there. Afterwards, drag single photos into their exact spots as usual. Ctrl+Z undoes a move.</p>
+    </div>
     <div id="floorBar" role="dialog" aria-labelledby="floorBarTitle">
       <div class="tour-head"><strong id="floorBarTitle">🏢 Floors</strong><button class="modal-x" id="floorDone" title="Finish setting floors" aria-label="Finish setting floors">✕</button></div>
       <div class="tour-row"><label>Floor number <input type="number" id="floorNum" value="0" min="-20" max="200" step="1" title="0 is the ground floor, 1 the floor above, -1 the floor below" /></label><label>Shown as <input type="text" id="floorName" value="G" maxlength="3" title="Up to 3 characters, shown in Google Maps' floor picker" /></label></div>
@@ -1740,6 +1759,7 @@
       <div class="hitem" data-k="summary daily limit quota requests 2000"><h4>The summary</h4><p>How many photos are ready, how many have blurred areas or a nadir patch, and <strong>Google's daily limit</strong>: roughly how many requests this needs and how many this browser has used today. Google allows Forward360 4,000 a day, shared by everyone using it; it resets at midnight Pacific time (8 or 9 am UK time). If a batch runs out, publish the rest the next day: Forward360 carries on where it stopped.</p></div>
       <div class="hitem" data-k="check gaps duplicates stray"><h4>Check before publishing</h4><p>Points out photos with no position, photos on top of each other, big gaps, and stray photos, with a button to go to each.</p></div>
       <div class="hitem" data-k="tour virtual tour link photos branch junction connect connections rooms doors"><h4>🔗 Link photos for a tour</h4><p>For a tour where one photo leads to several others (a junction, or a room with several doors), not just a single chain. Click <strong>🔗 Link photos</strong> at the top of the map, then click a photo and another to link them; click the same pair again, or click a link, to remove it. After each link, the last photo you clicked stays chosen, so you can carry on from it. <strong>⛓ Start from the chain</strong> links each photo to the next in the list as a starting point; <strong>✕ Clear all links</strong> removes them. Links show as orange lines, are kept with your work and in project files, and can be undone with Ctrl+Z. Each link shows the distance between its two photos on the map, once you zoom in far enough for it to fit, with links over 30 m marked ⚠, and the linking window shows the number of links and the longest.</p></div>
+      <div class="hitem" data-k="move all group drag together no gps position wrong place tour relocate"><h4>✥ Move all</h4><p>For a set of photos with no position, or with wrong GPS (common indoors). Click <strong>✥ Move all</strong> at the top of the map. <strong>📍 Place photos with no position</strong> puts those photos in a row at the middle of the map, 5 m apart. Drag any photo to move every photo together, keeping their places relative to each other, or search for the place first and press <strong>⊕ Bring all to the map's middle</strong>. Then press Done and drag single photos into their exact spots as usual. Ctrl+Z undoes each move.</p></div>
       <div class="hitem" data-k="floor floors level levels storey storeys building indoor picker basement ground"><h4>🏢 Floors</h4><p>For photos inside a building with more than one floor. Click <strong>🏢 Floors</strong> at the top of the map, set the floor number (0 is the ground floor, 1 the floor above, -1 the floor below) and how it's shown (up to 3 characters, such as G, 1 or B1), then click the photos on that floor. Click a photo again to take its floor off. Each photo shows its floor under its pin. When you publish, the floors are sent with the photos, so Google Maps can show a floor picker. Give every photo in the building a floor, and leave outdoor photos without one. Floors are kept with your work and in project files, and can be undone with Ctrl+Z.</p>
         <p>When you publish, <strong>Connect them as linked on the map</strong> sends your links instead of the chain (you can tick both). Google asks for links only between nearby spots, so a link longer than about 30 m is flagged. ⓘ Google may add its own links between photos that are close together, and may leave out or change the ones you make: Google has the last say. If it links photos that shouldn't be, delete them in My Street View uploads, move them further apart, and publish them again.</p></div>
       <div class="hitem" data-k="connect chain join resave centre publish"><h4>Options and Publish</h4><p>Choose whether to connect the photos in a chain and optionally join the start or end to a photo published before. Leave <strong>Re-save each photo so its centre is the forward view</strong> on: Google Maps opens photos facing the centre of the picture. Your changes are included even if you haven't downloaded them.</p></div>
@@ -2488,7 +2508,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "5.18", F360_VERSION_DATE = "29 December 2026";
+const F360_VERSION = "5.20", F360_VERSION_DATE = "29 December 2026";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -4684,14 +4704,18 @@ document.addEventListener("keydown", e => {
     case "c": case "C": click("colourBtn"); break;
     case "x": case "X": if (state.activeIndex >= 0) { toggleSkip(state.activeIndex); e.preventDefault(); } break;
     case "?": click("helpBtn"); break;
-    case "Escape": if (document.getElementById("blurBtn").classList.contains("on")) click("blurBtn"); else if (document.getElementById("tourBar").classList.contains("show")) click("tourDone"); else if (document.getElementById("floorBar").classList.contains("show")) click("floorDone"); break;
+    case "Escape": if (document.getElementById("blurBtn").classList.contains("on")) click("blurBtn"); else if (document.getElementById("tourBar").classList.contains("show")) click("tourDone"); else if (document.getElementById("floorBar").classList.contains("show")) click("floorDone"); else if (document.getElementById("groupBar").classList.contains("show")) click("groupDone"); break;
   }
 });
 
 let alignToastTimer = null;
-function showAlignToast(msg, note) {
+function showAlignToast(msg, note, busy) {
   const el = document.getElementById("alignToast");
-  el.textContent = msg;
+  el.textContent = "";
+  el.classList.toggle("busy", !!busy);
+  // A step under way: orange with the turning circle, like the app's other waiting messages
+  if (busy) { const b = document.createElement("span"); b.className = "gsv-busy"; b.textContent = msg; el.appendChild(b); }
+  else el.textContent = msg;
   if (note) {
     const n = document.createElement("span");
     n.className = "toast-note";
@@ -4700,7 +4724,7 @@ function showAlignToast(msg, note) {
   }
   el.classList.add("show");
   clearTimeout(alignToastTimer);
-  alignToastTimer = setTimeout(() => el.classList.remove("show"), note ? 6000 : 2200);
+  alignToastTimer = setTimeout(() => el.classList.remove("show"), busy ? 60000 : note ? 6000 : 2200);
 }
 
   // Plain export: new location/direction data only, picture untouched (no quality loss).
@@ -5672,9 +5696,10 @@ function updateStreetViewArrows() {
   let markersLayer = L.layerGroup().addTo(map);
   let coneLayer = L.layerGroup().addTo(map);
 
-  var tour = { on: false, sel: -1 }, floorMode = { on: false };
+  var tour = { on: false, sel: -1 }, floorMode = { on: false }, groupMode = { on: false }, groupMarkers = [];
   function rebuildMapPins() {
     markersLayer.clearLayers();
+    groupMarkers = [];
     const coords = [];
     // Tour links: solid orange lines between linked photos (clickable to remove while linking)
     const idx = new Map(state.photos.map((p, i) => [photoKey(p), i]));
@@ -5721,11 +5746,22 @@ function updateStreetViewArrows() {
 
       const marker = L.marker([p.lat, p.lon], {
         icon,
-        draggable: isActive,
+        draggable: isActive || groupMode.on,
         zIndexOffset: isActive ? 1000 : 0
       }).addTo(markersLayer);
 
-      marker.on("click", () => { if (tour.on) tourClick(idx); else if (floorMode.on) floorClick(idx); else selectPhoto(idx); });
+      marker.on("click", () => { if (tour.on) tourClick(idx); else if (floorMode.on) floorClick(idx); else if (groupMode.on) return; else selectPhoto(idx); });
+      groupMarkers[idx] = marker;
+      if (groupMode.on) {
+        // drag one, and every photo moves by the same amount
+        marker.on("dragstart", () => { pushUndo("move all photos"); groupMode.from = marker.getLatLng(); groupMode.start = state.photos.map(q => q.lat === null ? null : [q.lat, q.lon]); });
+        marker.on("drag", () => {
+          const ll = marker.getLatLng(), dLat = ll.lat - groupMode.from.lat, dLon = ll.lng - groupMode.from.lng;
+          state.photos.forEach((q, j) => { const s0 = groupMode.start[j]; if (!s0) return; q.lat = s0[0] + dLat; q.lon = s0[1] + dLon; if (j !== idx && groupMarkers[j]) groupMarkers[j].setLatLng([q.lat, q.lon]); });
+        });
+        marker.on("dragend", () => { state.photos.forEach(q => { if (q.lat !== null) q.modified = true; }); markModified(null); rebuildMapPins(); updateCameraAndOverlays(); updateInspector(); document.getElementById("groupMsg").textContent = "Moved them all. Drag again to adjust, or press Done."; });
+        return;
+      }
       if (tour.on && idx === tour.sel) L.circleMarker([p.lat, p.lon], { radius: 17, color: "#f97316", weight: 3, fill: false, interactive: false }).addTo(markersLayer);
       if (isActive) {
         marker.on("dragstart", () => pushUndo("move photo"));
@@ -6165,6 +6201,8 @@ function updateStreetViewArrows() {
   "aimAllBtn",
   "tourBtn",
   "floorBtn",
+  "groupBtn",
+  "removeAllBtn",
   "setForwardBtn",
   "saveProjectBtn",
   "nadirBtn",
@@ -6423,14 +6461,16 @@ function updateStreetViewArrows() {
     if (isInspName(file.name)) {
       const label = file.name;
       try {
-        showAlignToast(`Stitching ${label}…`, INSP_TIP);
-        file = await stitchInsp(file, f => showAlignToast(`Stitching ${label}: ${Math.round(f * 100)}%`, INSP_TIP));
+        showAlignToast(`Stitching ${label}…`, INSP_TIP, true);
+        file = await stitchInsp(file, f => showAlignToast(`Stitching ${label}: ${Math.round(f * 100)}%…`, INSP_TIP, true));
+        showAlignToast(`✓ Stitched ${label}`);
         inspStitched++;
         const i = file.inspInfo;
         if (!i.camera) inspNotes.push(`${label}: Forward360 hasn't been checked with the ${i.model || "camera that took it"} yet, so check where the two halves meet (at the sides of the picture). If it isn't right, export a JPG from Insta360 Studio or the Insta360 app instead.`);
         if (!i.levelled) inspNotes.push(`${label}: it has no motion-sensor reading, so it may lean: use ⊟ Level to straighten it.`);
         if (!i.fullSize) inspNotes.push(`${label}: made ${i.width} pixels wide, smaller than the camera's picture, because this device doesn't have the memory for the full size. A computer can make it full size.`);
       } catch (e) {
+        document.getElementById("alignToast").classList.remove("show");
         alert(`"${label}" couldn't be turned into a 360° photo: ${e.message}.\n\nYou can export it as a JPG from Insta360 Studio or the Insta360 app instead.`);
         return null;
       }
@@ -6697,6 +6737,21 @@ function updateStreetViewArrows() {
     document.getElementById("downloadAllBtn").disabled = !canDownloadAll();
   }
 
+  // 🗑 All: clear the whole list at once, to start again with another set
+  document.getElementById("removeAllBtn").addEventListener("click", () => {
+    const n = state.photos.length;
+    if (!n) return;
+    const changed = state.photos.some(p => p.modified);
+    if (!confirm(`Remove all ${n} photo${n === 1 ? "" : "s"} from the list?\n\nYour files aren't touched.` +
+      (changed ? " Changes you made are kept in this browser, and offered back if you add the same photos again." : ""))) return;
+    if (tour.on) tourShow(false);
+    if (floorMode.on) floorShow(false);
+    state.photos.forEach(p => { try { URL.revokeObjectURL(p.url); if (p.thumbUrl) URL.revokeObjectURL(p.thumbUrl); } catch (_) {} });
+    state.photos = [];
+    resetToEmpty();
+    showAlignToast(`Removed all ${n} photo${n === 1 ? "" : "s"}`);
+  });
+
   function resetToEmpty() {
     state.activeIndex = -1;
     if (viewerTex.blurred) { viewerTex.blurred.dispose(); viewerTex.blurred = null; }
@@ -6709,7 +6764,7 @@ function updateStreetViewArrows() {
     document.getElementById("viewCrosshair").style.display = "none";
     [
       "prevPhotoBtn", "nextPhotoBtn", "toggleArrowsBtn", "toggleInspectorBtn",
-      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "tourBtn", "floorBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn", "blurBtn", "levelBtn", "colourBtn", "labelBtn"
+      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "tourBtn", "floorBtn", "groupBtn", "removeAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn", "blurBtn", "levelBtn", "colourBtn", "labelBtn"
     ].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
     clearUndo();
     hideRestoreBanner();
@@ -6769,6 +6824,7 @@ function updateStreetViewArrows() {
   }
   function tourShow(on) {
     if (on && floorMode.on) floorShow(false);
+    if (on && groupMode.on) groupShow(false);
     tour.on = on; tour.sel = -1;
     // The direction line and its handle are hidden while linking, so they can't be clicked instead of a photo
     if (on) map.removeLayer(coneLayer); else if (!map.hasLayer(coneLayer)) map.addLayer(coneLayer);
@@ -6812,6 +6868,7 @@ function updateStreetViewArrows() {
   }
   function floorShow(on) {
     if (on && tour.on) tourShow(false);
+    if (on && groupMode.on) groupShow(false);
     floorMode.on = on;
     if (on) map.removeLayer(coneLayer); else if (!map.hasLayer(coneLayer)) map.addLayer(coneLayer);
     document.getElementById("floorBar").classList.toggle("show", on);
@@ -6840,6 +6897,51 @@ function updateStreetViewArrows() {
     document.getElementById("floorMsg").textContent = "All floors removed.";
   });
   ["pointerdown", "mousedown", "touchstart", "wheel", "click", "dblclick", "keydown"].forEach(ev => document.getElementById("floorBar").addEventListener(ev, e => e.stopPropagation()));
+  // ---- ✥ Move all: the whole set of photos as one group, for a tour whose GPS is missing or wrong ----
+  new MapButtonControl({ position: "topleft", el: document.getElementById("groupBtn") }).addTo(map);
+  const unplacedCount = () => state.photos.filter(p => p.lat === null || p.lon === null).length;
+  function groupHint() {
+    const n = unplacedCount();
+    document.getElementById("groupPlace").style.display = n ? "" : "none";
+    document.getElementById("groupMsg").textContent = (state.photos.length - n ? "Drag any photo to move them all together, keeping their places relative to each other." : "None of the photos has a position yet.") +
+      (n ? ` ${n} photo${n === 1 ? " has" : "s have"} no position: 📍 places ${n === 1 ? "it" : "them"} at the middle of the map.` : "");
+  }
+  function groupShow(on) {
+    if (on && tour.on) tourShow(false);
+    if (on && floorMode.on) floorShow(false);
+    groupMode.on = on;
+    if (on) map.removeLayer(coneLayer); else if (!map.hasLayer(coneLayer)) map.addLayer(coneLayer);
+    document.getElementById("groupBar").classList.toggle("show", on);
+    document.getElementById("groupBtn").classList.toggle("on", on);
+    if (on) groupHint();
+    rebuildMapPins();
+  }
+  document.getElementById("groupBtn").addEventListener("click", () => groupShow(!groupMode.on));
+  document.getElementById("groupDone").addEventListener("click", () => groupShow(false));
+  document.getElementById("groupDoneBtn").addEventListener("click", () => groupShow(false));
+  document.getElementById("groupCentre").addEventListener("click", () => {
+    const placed = state.photos.filter(p => p.lat !== null && p.lon !== null);
+    if (!placed.length) { groupHint(); return; }
+    const c = map.getCenter(), mLat = placed.reduce((a, p) => a + p.lat, 0) / placed.length, mLon = placed.reduce((a, p) => a + p.lon, 0) / placed.length;
+    pushUndo("bring all photos to the map's middle");
+    placed.forEach(p => { p.lat += c.lat - mLat; p.lon += c.lng - mLon; p.modified = true; });
+    markModified(null); rebuildMapPins(); updateCameraAndOverlays(); updateInspector();
+    document.getElementById("groupMsg").textContent = `Brought ${placed.length} photo${placed.length === 1 ? "" : "s"} to the middle of the map. Drag any of them to move them all.`;
+  });
+  document.getElementById("groupPlace").addEventListener("click", () => {
+    const todo = state.photos.filter(p => p.lat === null || p.lon === null);
+    if (!todo.length) return;
+    const c = map.getCenter(), per = Math.min(10, todo.length), dLat = 5 / 111320, dLon = 5 / (111320 * Math.cos(c.lat * Math.PI / 180));
+    pushUndo("place photos with no position");
+    todo.forEach((p, i) => {
+      const col = i % per, row = Math.floor(i / per);
+      p.lat = c.lat - row * dLat; p.lon = c.lng + (col - (per - 1) / 2) * dLon; p.modified = true;
+    });
+    markModified(null); rebuildMapPins(); updateCameraAndOverlays(); updateInspector();
+    groupHint();
+    document.getElementById("groupMsg").textContent = `Placed ${todo.length} photo${todo.length === 1 ? "" : "s"} in a row at the middle of the map, 5 m apart. Drag any photo to move them all, or press Done and drag each one to its spot.`;
+  });
+  ["pointerdown", "mousedown", "touchstart", "wheel", "click", "dblclick"].forEach(ev => document.getElementById("groupBar").addEventListener(ev, e => e.stopPropagation()));
 
   let lastSearchPlace = null;
   const searchResults = document.getElementById("mapSearchResults");
@@ -10967,8 +11069,16 @@ ${pts}
   const vbFire = (el, ev = "change") => el.dispatchEvent(new Event(ev, { bubbles: true }));
   // Signed in with enough time left for an upload? If not, wait for a click (Google's window needs one)
   async function vbSignedIn() {
-    if (webGoogle.isSignedIn() && webGoogle.minutesLeft() >= 15) return;
-    vbBar("Google's sign-in has run out: click 🔑 Sign in to carry on.");
+    if (webGoogle.isSignedIn() && webGoogle.minutesLeft() >= 20) return;
+    // First try renewing it without a click. Browsers allow this only where pop-ups are allowed for Forward360;
+    // otherwise Google's window is blocked, and the person clicks Sign in once.
+    vbBar("Renewing the Google sign-in…");
+    try {
+      await webGoogle.prepare();
+      await Promise.race([webGoogle.signIn(), new Promise((_, rej) => setTimeout(() => rej(new Error("timed out")), 25000))]);
+      if (webGoogle.isSignedIn()) { vb.autoRenewed = (vb.autoRenewed || 0) + 1; return; }
+    } catch (_) {}
+    vbBar("Google's sign-in has run out: click 🔑 Sign in to carry on. Tip: allow pop-ups for this site in your browser, and Forward360 can renew it by itself next time.");
     $("vxBatchSignin").style.display = "";
     await new Promise((res, rej) => {
       $("vxBatchSignin").onclick = async () => { try { await webGoogle.signIn(); $("vxBatchSignin").style.display = "none"; res(); } catch (e) { vbBar(`⚠ ${e.message} Click 🔑 Sign in to try again.`); } };
