@@ -536,6 +536,11 @@
       background: rgba(23, 26, 33, 0.97); border: 1px solid #f97316; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.55); padding: 12px 14px; font-size: 12.5px; line-height: 1.45; color: var(--text); }
     #labelPanel.show { display: block; }
     #labelBtn.level-open { border-color: #f97316; color: #fdba74; }
+    #placeBtn.has-place { border-color: #f472b6; color: #f9a8d4; }
+    #placeModal .modal { width: min(520px, calc(100vw - 32px)); }
+    #placeModal input[type=text] { width: 100%; box-sizing: border-box; padding: 7px 9px; font-size: 13px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; }
+    #placeModal ol { margin: 6px 0 10px; padding-left: 20px; } #placeModal li { margin: 3px 0; }
+    #placeMsg { min-height: 18px; font-size: 12.5px; margin-top: 6px; }
     #labelPanel h4 { margin: 0 0 8px; font-size: 13.5px; color: #fdba74; display: flex; justify-content: space-between; align-items: center; }
     #labelPanel .modal-x { position: static; }
     #labelPanel .nadir-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
@@ -856,6 +861,8 @@
     body.hosted .desktop-only, body:not(.hosted) .hosted-only { display: none !important; }
     .app-links { margin: 12px 0 0; font-size: 11.5px; color: var(--muted); text-align: center; }
     .app-links a { color: #93c5fd; text-decoration: none; }
+    #helpModal a, #helpModal a:visited, #splashModal a, #splashModal a:visited, #placeModal a, #placeModal a:visited { color: #93c5fd; }
+    #helpModal a:hover, #splashModal a:hover, #placeModal a:hover { color: #bfdbfe; }
     .app-links a:hover { text-decoration: underline; }
     /* Signing in again partway through: a panel over the whole screen, so it can't be missed */
     .reauth-box { display: none; }
@@ -1303,6 +1310,7 @@
       <button data-proxy="aimAllBtn"><span class="am-ic" style="color:#cbd5e1">🎯</span>Aim all at next pin</button>
       <button data-proxy="levelBtn"><span class="am-ic">⊟</span>Level the horizon<kbd>L</kbd></button>
       <button data-proxy="labelBtn"><span class="am-ic">🏷</span>Information panel<kbd>I</kbd></button>
+      <button data-proxy="placeBtn"><span class="am-ic">📍</span>Google place<kbd>P</kbd></button>
       <button data-proxy="colourBtn"><span class="am-ic">🎨</span>Colour and sharpness<kbd>C</kbd></button>
       <button data-proxy="smoothBtn"><span class="am-ic">〰</span>Smooth the route (GPS wobble)</button>
       <button data-proxy="moveAllBtn"><span class="am-ic">🗺️</span>Move or resize all photos</button>
@@ -1407,6 +1415,7 @@
         <button id="levelBtn" disabled title="Level the horizon: straighten a photo that leans, with Lean and Tilt sliders and guide lines. Shortcut: L">⊟ Level</button>
         <button id="colourBtn" disabled title="Colour and sharpening: calm colours that came out too vivid (for example from a camera's vivid mode), with separate Sky and Sea settings, and sharpen fine detail, for this photo or all of them. Shortcut: C">🎨 Colour and sharpness</button>
         <button id="labelBtn" disabled title="Information panel: a short caption painted into this photo, low in the view, telling people who look down what this place is. Shortcut: I">🏷 Panel</button>
+        <button id="placeBtn" disabled title="Google place: link this photo to a place on Google Maps (a shop, park, building…), while keeping its exact position on the map. Shortcut: P">📍 Place</button>
         <button id="toggleInspectorBtn" disabled title="Metadata inspector: show this photo's location, direction, and other data saved in the file">🔍 Metadata</button>
         <span class="tgl-group"><button id="nadirBtn" class="tgl" role="switch" aria-checked="false" disabled title="Nadir patch: turn on or off adding your logo or a plain disc at the bottom of photos, covering the tripod or pole (off)">Nadir <span class="sw" aria-hidden="true"></span></button><button id="nadirSettingsBtn" class="tgl-gear" disabled title="Nadir patch settings: logo, colour, size, direction, and which photos" aria-label="Nadir patch settings">⚙</button></span>
       </div>
@@ -1612,7 +1621,7 @@
         <li>Click <strong>🎯 Aim all</strong> on the map, then check each photo's <strong>forward view</strong> in the viewer.</li>
         <li>Optionally blur faces, level leaning photos, correct the colour or sharpen, and add a nadir patch.</li>
         <li><strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</strong>.</li></ol><p>For a blue line, see <a href="#help-video" data-help-jump="help-video">Video + GPX</a>.</p></div>
-      <div class="hitem" data-k="menu icons resize panels search"><h4>Finding your way</h4><p>Tools are the coloured icons along the top: point at one to see its name. <strong>☰ Menu</strong> lists every option by name. Type in the search box above to find anything in this guide. Drag the line between two panels to make one wider; double-click it to reset.</p></div>
+      <div class="hitem" data-k="menu icons resize panels search"><h4>Finding your way</h4><p>The welcome screen explains the two modes. The three ways to start (Load photos, Video + GPX, and Make or edit a GPX file) pulse gently in orange at the top until you've loaded something. Tools are the coloured icons along the top: point at one to see its name. <strong>☰ Menu</strong> lists every option by name. Type in the search box above to find anything in this guide. Drag the line between two panels to make one wider; double-click it to reset.</p></div>
       <div class="hitem" data-k="autosave project restore backup"><h4>Saving your work</h4><p>Changes are kept in this browser as you go: load the same photos again and Forward360 offers to restore them. To keep a copy or carry on elsewhere, use <strong>💾 Save project</strong> under the photo list, then later load the photos and <strong>📂 Open project</strong>. Your original files are never changed.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
     </section>
@@ -1623,7 +1632,7 @@
       <div class="hitem" data-k="open import jpg files add insp insta360"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg></span> Load</h4><p>Opens 360° JPGs: a whole sequence at once, or a single photo. Photos must be 2:1 equirectangular. It also opens Insta360 <strong>.insp</strong> photos and stitches them into 360° JPGs (see Tips › Insta360 .insp photos). You can also open a saved project (.json) here. To add more photos to what's loaded, use <strong>➕ Add</strong> at the top of the photo list.</p></div>
       <div class="hitem" data-k="video mp4 gpx desktop"><h4><span class="inl ic-file"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="16" rx="1.5"/><path d="M5.5 4v16M12.5 4v16"/><path d="M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8" stroke-width="1.4"/><path d="M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8"/></svg></span> Video + GPX</h4><p>Works with a 360° video and its GPX track (desktop version): extract geotagged JPGs, or prepare a blue line. See <a href="#help-video" data-help-jump="help-video">Video + GPX</a>.</p></div>
       <div class="hitem" data-k="navigate arrows"><h4><span class="inl ic-nav"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span><span class="inl ic-nav"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span> Previous and Next</h4><p>Step through the photos in list order. Keys: <kbd>←</kbd> <kbd>→</kbd>.</p></div>
-      <div class="hitem" data-k="undo mistake revert"><h4><span class="inl ic-edit"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span> Undo</h4><p>Undoes moves, forward-view changes, blurs, levelling, leaving out, and more, one step at a time. Keys: <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd> on a Mac).</p></div>
+      <div class="hitem" data-k="undo mistake revert"><h4><span class="inl ic-edit"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span> Undo</h4><p>Undoes moves, forward-view changes, blurs, levelling, leaving out, tour links, floors, ✥ Move all, Google places, information panels and more, one step at a time. Keys: <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd> on a Mac).</p></div>
       <div class="hitem" data-k="download single jpg save"><h4><span class="inl ic-save"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="14" height="11" rx="1.5"/><circle cx="7" cy="7.5" r="1.3"/><path d="M3 13l4-4 3 3 2-2 4 4"/><path d="M19 10.5v9M15.8 16.5l3.2 3.2 3.2-3.2"/></svg></span> Save current JPG</h4><p>Downloads the photo on screen with its new position, direction, and any blur, levelling, or nadir patch.</p></div>
       <div class="hitem" data-k="zip download all"><h4><span class="inl ic-save"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 2.5v1.5M11 4v1.5M9.5 5.5V7M11 7v1.5M9.5 8.5V10" stroke-width="1.5"/><rect x="8.6" y="10.5" width="3.3" height="3.5" rx="0.6"/><path d="M15 13.5v5.5M12.8 17l2.2 2.2 2.2-2.2" stroke-width="1.6"/></svg></span> Download all modified (.zip)</h4><p>Downloads every changed photo in one zip file. Photos you've left out aren't included.</p></div>
       <div class="hitem" data-k="publish upload google"><h4><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</h4><p>Opens the publishing window: see <a href="#help-publish" data-help-jump="help-publish">Publishing to Street View</a>.</p></div>
@@ -1650,12 +1659,12 @@
         <li>Check the report, the speed chart (grey: as recorded; green: cleaned), the picture of the line from above, and the elevation chart (grey: as recorded; blue: the smoothed heights that go into the new GPX, if kept). <strong>Elevation</strong> is kept unless the track was moved, resized, turned, edited, or drawn, when its heights can't be trusted; Street View doesn't need it, so leave it out if the chart shows it's wrong, such as a boat well above sea level or a sudden jump. <strong>Split into parts</strong> makes the route into two to six separate videos, each with its own GPX, to publish separately: if Google keeps rejecting a long route, the good parts can still get through. With a lower frame rate, <strong>Pick the sharpest frame near each moment</strong> (on by default) checks every frame and keeps the sharpest within a quarter of a second of each moment, so a jolt or a blurred step isn't the one kept; at 2 fps or less, each frame is also encoded more carefully. <strong>Which to try:</strong> a lower frame rate first, because it uploads and processes faster. If Google won't publish it, try <strong>Original frame rate</strong>, which keeps information such as the camera's motion data and gives the whole route its best chance, though it's slower and can't be split. If that fails too, go back to a lower frame rate and split the route into parts, so most of it can still be published. Each setting sits above the chart it changes. Two of them tidy up the GPS. <strong>Smooth the timing</strong> fixes <em>when you were where</em>: it evens out your pace along the route; make it stronger if the green speed line is still jumpy, or lighter if the line cuts corners or your stops get blurred. <strong>Straighten the line</strong> fixes <em>the shape of the line</em>: it takes the side-to-side zigzag out of the blue line by moving it sideways only, so your pace and stops don't change: Standard suits most GPS tracks; choose Strong for a badly wandering track, or Off for a route you traced exactly. Stronger straightening cuts more off corners, so check the line on the map; the report says how far the line was moved. Then click <strong>Make the video and GPX</strong>.</li></ol>
         <p>The new video plays in real time, so the GPX lines up second for second without being stretched. The track is cleaned up: repeated times and impossible spikes are removed, it's resampled to one point a second on whole seconds, smoothed, and trimmed to the part both files cover. The video's recording time is set to the track's first point and it's tagged as 360°. These are the usual causes of “Inaccurate GPS” and “Jumpy GPS”. Everything is saved on your computer in a "&lt;video name&gt;_StreetView" folder inside the Forward360 folder, with a report of what changed. When it finishes, <strong>📂 Show the files in their folder</strong> opens that folder with the video selected, ready to add to your publishing tool; each file also has a <strong>⬇ Download</strong> link if you want a copy in your Downloads folder.</p>
         <p>If the video already has the frame rate you choose, plays at real speed, has GPS from start to end, and you haven't chosen colour changes, a nadir patch, a smaller picture size or parts, Forward360 copies it as it is instead of making it again. That's much quicker, and nothing is lost. The settings summary says when this happens.</p>
-        <p>A time-lapse is made the way Google has accepted 11K time-lapses: slowed to real speed with the x265 encoder at quality 18 (preset medium), with FFmpeg's own keyframe spacing and no 360° tag added. Forward360 makes it at 1 fps or more, even when the camera took a frame only every 2 seconds: each frame is then shown twice.</p>
+        <p>A time-lapse is made the way Google has accepted 11K time-lapses: slowed to real speed with the x265 encoder at quality 18 (preset medium), with FFmpeg's own keyframe spacing and no 360° tag added. Forward360 makes it at 1 fps or more, even when the camera took a frame only every 2 seconds: each frame is then shown twice. When nothing needs changing (the video already has the chosen frame rate, plays at real speed, isn't trimmed, split, recoloured or patched, and stays its own size), it's copied as it is instead of being made again, which takes seconds.</p>
         <p>Large videos keep their full size, including 8K and 11K. Above 8K the app uses the x265 software encoder (HEVC, H.265), which is slower, so allow extra time for long videos. For a video larger than 4K, <strong>Picture size</strong> (next to the frame rate) can make it smaller instead: 8K (7680×3840), 5.7K (5760×2880) or 4K (3840×1920), whichever are smaller than the video. It's smaller and quicker to make, with less detail. If Google keeps turning down a full-size video, try a smaller size to see whether the size is the problem. The report and your upload records note the size used.</p>
         <p><strong>🌍 Publish it straight from Forward360.</strong> The finished screen has <strong>Publish this blue line to Street View</strong>. After you sign in to Google, the video is uploaded with its cleaned GPS track and start time. Google then processes it, which can take from minutes to days. The screen checks its progress while it's open, and <strong><span class="up-ic" aria-hidden="true"></span>My Street View uploads › 🎞️ Blue line videos</strong> shows every blue line on your account. If Google's processing fails, you see what Google reports (often only a general code such as <em>FAILED_TO_REFINE_POSITIONS</em> or <em>GPS_DATA_GAP</em>) with some suggestions for what else to try. Big videos take a while: the upload shows how long is left at your connection's speed. Google's sign-in lasts about an hour, so for an upload longer than that you're asked to <strong>Continue with Google</strong> before the last step, and the video is never sent twice; if the last step still fails, <strong>Finish publishing</strong> retries it without uploading again. To remove a published blue line, use <a class="gsv-link" href="https://streetviewstudio.maps.google.com/" target="_blank" rel="noopener">Street View Studio</a>.</p>
         <p><strong>🗺️ Finding a blue line.</strong> In <span class="up-ic" aria-hidden="true"></span>My Street View uploads, <strong>Find by area</strong> opens a map: move and zoom it to where the blue line runs, and only blue lines passing through that area are listed. You can also type a page number to jump straight to it.</p>
         <p><strong>⟂ A tipped or wavy horizon on a blue line.</strong> Google works out the tilt of a blue line's photos itself when it processes the video, and its photos can't be changed afterwards. To fix one, delete it and publish it again: at <strong>Original frame rate</strong> if it wasn't, as the camera's motion data helps Google judge which way is up. Or make it into photos instead (<strong>Photos from video</strong>): photos can be levelled before publishing, and fixed later.</p>
-        <p><strong>↻ Trying again.</strong> Each blue line prep is saved in this browser as you work: the GPX, any track moves and fixes, synced moments, and settings (the video itself isn't kept). Choose the same video again and Forward360 offers to carry on where you left off. If Google rejects a blue line, its row in <span class="up-ic" aria-hidden="true"></span>My Street View uploads has <strong>↻ Try again at Original</strong> (or <strong>↻ Reopen its prep</strong>): choose the video when asked, and it opens on the last step, ready to make again. If a route keeps failing, <strong>📷 Make photos instead</strong> reopens it set up for linked photos, with its fixed track and synced moments: Google publishes photos it won't take as a blue line, and photos can be levelled and fixed later.</p></div>
+        <p><strong>↻ Trying again.</strong> Each blue line prep is saved in this browser as you work: the GPX, any track moves and fixes, synced moments, and settings (the video itself isn't kept). Choose the same video again and Forward360 offers to carry on where you left off, or <strong>🗑 Forget this saved prep</strong> to start afresh. <strong>✕ Clear</strong> empties the chosen files, and the window starts clean each time it opens. If Google rejects a blue line, its row in <span class="up-ic" aria-hidden="true"></span>My Street View uploads has <strong>↻ Try again at Original</strong> (or <strong>↻ Reopen its prep</strong>): choose the video when asked, and it opens on the last step, ready to make again. If a route keeps failing, <strong>📷 Make photos instead</strong> reopens it set up for linked photos, with its fixed track and synced moments: Google publishes photos it won't take as a blue line, and photos can be levelled and fixed later.</p></div>
       <div class="hitem" data-k="move track wrong place offset shift gps faulty misplaced drag gpx map relocate spikes jumpy smooth resize scale size too big overshoot degrees minutes rotate turn angle"><h4>🗺️ Move, resize, or turn a misplaced track, and remove spikes</h4><p>Some GPS receivers record a track in the wrong place, and sometimes the wrong size too. Click <strong>🗺️ Check or move the track</strong>: search for where you really were, click <strong>Move the start here</strong>, then drag the orange line until it sits on the path in the satellite view. If the track overshoots, falls short, or points slightly the wrong way, drag the <strong>red end dot</strong> to where you finished: the track resizes and turns around the green start so both ends land where you put them. <strong>Size</strong> and <strong>Turn</strong> fine-tune it (positive turns are clockwise). The times don't change, and the report records what was done.</p>
         <p><strong>🧮 Fix a GPS that got degrees and minutes mixed up</strong> undoes a common GPS fault exactly: the track comes out about 1⅔ times too big (so 60% is the right size) and tens of kilometres away. First search for where you really were and click <strong>📍 Move the start here</strong> to get it into the right area, then click the fix. If that doesn't put it right, line it up by hand.</p>
         <p>Do this before extracting or making the video and GPX. For JPGs you can also do it afterwards: <strong>☰ Menu › Move or resize all photos</strong> does the same for every photo in the app (Ctrl+Z undoes it).</p>
@@ -1743,7 +1752,7 @@
     <section class="hsec" id="help-map">
       <h3 class="help-h">Map</h3>
       <p class="hsec-intro">The map on the right.</p>
-      <div class="hitem" data-k="pin move position drag gps route"><h4>Pins and the route</h4><p>Blue numbered pins are the photos; the dotted line is the route in list order. Drag a pin to move a photo. A photo with no position is placed by clicking the map. Switch to Satellite with the layers button for precise placing.</p></div>
+      <div class="hitem" data-k="pin move position drag gps route"><h4>Pins and the route</h4><p>Blue numbered pins are the photos; the dotted line is the route in list order. Drag a pin to move a photo. A photo with no position is placed by clicking the map (or several at once with ✥ Move all). A purple tag under a pin shows its floor (🏢 Floors); orange lines between pins are tour links (🔗 Link photos), with their distances shown once you zoom in. Switch to Satellite with the layers button for precise placing.</p></div>
       <div class="hitem" data-k="green dot line direction travel heading"><h4>The green dot: direction of travel</h4><p>The green line tells Google which compass direction your forward view faces, so the photo lines up with the map. It should follow the road or path ahead, roughly along the dotted route. Drag its dot to adjust one photo. If it's wrong, the Street View arrow to the next photo points off to the side. For a single photo, point it at the spot under the crosshair in the viewer.</p></div>
       <div class="hitem" data-k="orange cone view"><h4>The orange cone</h4><p>Shows where you're looking in the viewer. It should point at the same things on the map that you see in the middle of the photo; if it doesn't, the forward view needs setting.</p></div>
       <div class="hitem" data-k="aim all next pin heading"><h4>🎯 Aim all</h4><p>Points every photo's green line at the next pin, as a starting point for a sequence. Run it again after changing the order or smoothing the route.</p></div>
@@ -1757,12 +1766,14 @@
       <h3 class="help-h">Publishing to Street View</h3>
       <p class="hsec-intro"><strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span> Publish to Street View</strong>, Publish tab.</p>
       <div class="hitem" data-k="sign in google account login"><h4>Signing in</h4><p>Sign in with the Google account to publish under; Google asks you to allow Forward360 to manage your Street View photos. Nothing to set up, on the website or the desktop version. A sign-in lasts about an hour; Forward360 asks again when it runs low (a batch of blue lines can renew it by itself: see 📦 Batch).</p></div>
-      <div class="hitem" data-k="summary daily limit quota requests 2000"><h4>The summary</h4><p>How many photos are ready, how many have blurred areas or a nadir patch, and <strong>Google's daily limit</strong>: roughly how many requests this needs and how many this browser has used today. Google allows Forward360 4,000 a day, shared by everyone using it; it resets at midnight Pacific time (8 or 9 am UK time). If a batch runs out, publish the rest the next day: Forward360 carries on where it stopped.</p></div>
+      <div class="hitem" data-k="summary daily limit quota requests 2000"><h4>The summary</h4><p>How many photos are ready, how many have blurred areas or a nadir patch, and <strong>Google's daily limit</strong>: roughly how many requests this needs and how many this browser has used today. Google allows Forward360 4,000 a day, shared by everyone using it; it resets at midnight Pacific time (8 or 9 am UK time). If a batch runs out, publish the rest the next day: Forward360 carries on where it stopped. When Google says it's too busy for a moment, Forward360 waits and carries on by itself.</p></div>
       <div class="hitem" data-k="check gaps duplicates stray"><h4>Check before publishing</h4><p>Points out photos with no position, photos on top of each other, big gaps, and stray photos, with a button to go to each.</p></div>
-      <div class="hitem" data-k="tour virtual tour link photos branch junction connect connections rooms doors"><h4>🔗 Link photos for a tour</h4><p>For a tour where one photo leads to several others (a junction, or a room with several doors), not just a single chain. Click <strong>🔗 Link photos</strong> at the top of the map, then click a photo and another to link them; click the same pair again, or click a link, to remove it. After each link, the last photo you clicked stays chosen, so you can carry on from it. <strong>⛓ Start from the chain</strong> links each photo to the next in the list as a starting point; <strong>✕ Clear all links</strong> removes them. Links show as orange lines, are kept with your work and in project files, and can be undone with Ctrl+Z. Each link shows the distance between its two photos on the map, once you zoom in far enough for it to fit, with links over 30 m marked ⚠, and the linking window shows the number of links and the longest.</p></div>
+      <div class="hitem" data-k="tour virtual tour link photos branch junction connect connections rooms doors"><h4>🔗 Link photos for a tour</h4><p>For a tour where one photo leads to several others (a junction, or a room with several doors), not just a single chain. Click <strong>🔗 Link photos</strong> at the top of the map, then click a photo and another to link them; click the same pair again, or click a link, to remove it. After each link, the last photo you clicked stays chosen, so you can carry on from it. <strong>⛓ Start from the chain</strong> links each photo to the next in the list as a starting point; <strong>✕ Clear all links</strong> removes them. Links show as orange lines, are kept with your work and in project files, and can be undone with Ctrl+Z. Each link shows the distance between its two photos on the map, once you zoom in far enough for it to fit, with links over 30 m marked ⚠, and the linking window shows the number of links, the shortest, the longest and the average.</p>
+        <p>When you publish, <strong>Connect them as linked on the map</strong> sends your links instead of the chain (you can tick both). Google asks for links only between nearby spots, so a link longer than about 30 m is flagged. ⓘ Google may add its own links between photos that are close together, and may leave out or change the ones you make: Google has the last say. If it links photos that shouldn't be, delete them in My Street View uploads, move them further apart, and publish them again.</p>
+        <p>Only one of 🔗 Link photos, 🏢 Floors and ✥ Move all is open at a time; Esc or Done closes it. For a tour, the usual order is: put the photos in place (✥ Move all, then drag single pins), set each forward view, link them, give them floors if the building has several, optionally add 📍 Google place and 🏷 Information panels, then publish.</p></div>
+      <div class="hitem" data-k="place google maps business shop park building place id link associate"><h4>📍 Google place</h4><p>Links a photo to a place on Google Maps (a shop, park, building…), so it shows among that place's photos, while it keeps the exact position you set on the map. Click <strong>📍 Place</strong> under the photo (or press P), open Google's <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Place ID finder</a>, type the place's name, copy its <strong>Place ID</strong> and paste it in. <strong>Use for this photo</strong>, or <strong>Use for all photos</strong> for a tour of one building. The button turns pink when a photo has a place; open it again to change the place, or <strong>Remove place</strong> to take it off. You can also paste a Google Maps link that contains the Place ID. The place is sent when you publish, and again with Re-send headings &amp; links. Pick a place the photo is at or right beside: Google may not keep a link to one far away.</p></div>
       <div class="hitem" data-k="move all group drag together no gps position wrong place tour relocate"><h4>✥ Move all</h4><p>For a set of photos with no position, or with wrong GPS (common indoors). Click <strong>✥ Move all</strong> at the top of the map. <strong>📍 Place photos with no position</strong> puts those photos in a row at the middle of the map, 5 m apart. Drag any photo to move every photo together, keeping their places relative to each other, or search for the place first and press <strong>⊕ Bring all to the map's middle</strong>. Then press Done and drag single photos into their exact spots as usual. Ctrl+Z undoes each move.</p></div>
-      <div class="hitem" data-k="floor floors level levels storey storeys building indoor picker basement ground"><h4>🏢 Floors</h4><p>For photos inside a building with more than one floor. Assign pins to a floor by setting the floor number (and name) and then clicking all pins for that floor. In detail: click <strong>🏢 Floors</strong> at the top of the map, set the floor number (0 is the ground floor, 1 the floor above, -1 the floor below) and how it's shown (up to 3 characters, such as G, 1 or B1), then click the photos on that floor. Click a photo again to take its floor off. Each photo shows its floor under its pin. When you publish, the floors are sent with the photos, so Google Maps can show a floor picker. Give every photo in the building a floor, and leave outdoor photos without one. Floors are kept with your work and in project files, and can be undone with Ctrl+Z.</p>
-        <p>When you publish, <strong>Connect them as linked on the map</strong> sends your links instead of the chain (you can tick both). Google asks for links only between nearby spots, so a link longer than about 30 m is flagged. ⓘ Google may add its own links between photos that are close together, and may leave out or change the ones you make: Google has the last say. If it links photos that shouldn't be, delete them in My Street View uploads, move them further apart, and publish them again.</p></div>
+      <div class="hitem" data-k="floor floors level levels storey storeys building indoor picker basement ground"><h4>🏢 Floors</h4><p>For photos inside a building with more than one floor. Assign pins to a floor by setting the floor number (and name) and then clicking all pins for that floor. In detail: click <strong>🏢 Floors</strong> at the top of the map, set the floor number (0 is the ground floor, 1 the floor above, -1 the floor below) and how it's shown (up to 3 characters, such as G, 1 or B1), then click the photos on that floor. Click a photo again to take its floor off. Each photo shows its floor under its pin. When you publish, the floors are sent with the photos, so Google Maps can show a floor picker. Give every photo in the building a floor, and leave outdoor photos without one. <strong>Put all on this floor</strong> gives every photo the floor shown, which is quickest for a building with one main floor: then change the number and click the photos on the others. <strong>✕ Remove all floors</strong> takes them all off. Typing a floor number fills in how it's shown (G for 0, 1 for 1, B1 for -1), which you can change, for example to M for a mezzanine. On the tour's links, a ↕ after a distance marks a link between two floors (stairs or a lift). Floors are kept with your work and in project files, and can be undone with Ctrl+Z. They're sent again with Re-send headings &amp; links.</p></div>
       <div class="hitem" data-k="connect chain join resave centre publish"><h4>Options and Publish</h4><p>Choose whether to connect the photos in a chain and optionally join the start or end to a photo published before. Leave <strong>Re-save each photo so its centre is the forward view</strong> on: Google Maps opens photos facing the centre of the picture. Your changes are included even if you haven't downloaded them.</p></div>
       <div class="hitem" data-k="review processing links days"><h4>After publishing</h4><p>Google reviews each photo before it goes live, and links can take up to 4 days to appear.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
@@ -1770,7 +1781,7 @@
     <section class="hsec" id="help-mysv">
       <h3 class="help-h">My Street View uploads</h3>
       <p class="hsec-intro"><strong><span class="inl ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></span> My Street View uploads</strong>. It has two lists: <strong>📷 Photos</strong> and <strong>🎞️ Blue line videos</strong>.</p>
-      <div class="hitem" data-k="list status open link resend"><h4>📷 Photos</h4><p>Your published photos with their status, heading, and Open links (which open facing your forward view and tilt), 100 to a page. Ticked photos stay ticked when you change page. <strong>Re-send headings &amp; links</strong> repairs a sequence, for example after deleting photos from it. <strong>🔗 Join…</strong> links a published sequence’s first or last photo to a nearby photo, such as the end of the sequence before it, without uploading anything again. Sequences published in the last two days are included even before Google lists them. To link any two published photos, tick both and click <strong>🔗 Link 2 selected</strong>.</p></div>
+      <div class="hitem" data-k="list status open link resend"><h4>📷 Photos</h4><p>Your published photos with their status, heading, and Open links (which open facing your forward view and tilt), 100 to a page. Ticked photos stay ticked when you change page. <strong>Show › Rejected</strong> lists only the photos Google turned down, so you can tick and delete them. Re-send headings &amp; links also sends tour links, floors and Google places again. <strong>Re-send headings &amp; links</strong> repairs a sequence, for example after deleting photos from it. <strong>🔗 Join…</strong> links a published sequence’s first or last photo to a nearby photo, such as the end of the sequence before it, without uploading anything again. Sequences published in the last two days are included even before Google lists them. To link any two published photos, tick both and click <strong>🔗 Link 2 selected</strong>.</p></div>
       <div class="hitem" data-k="blue line videos sequences list status failed reason track thumbnail delete find search"><h4>🎞️ Blue line videos</h4><p>Your blue line videos, newest first, 10 to a page, with when each was recorded, a small picture of its track, its length, views, and status. Google doesn't keep the file name of a video uploaded through its publishing interface, so the file name shows only for videos published from Forward360 in the same browser on the same device (the desktop version and the website each keep their own list). A failed video shows Google's reason and what it usually means. <strong>Not published</strong> means Google finished processing a video and then turned it down; Street View Studio shows the reason, such as “Inaccurate GPS”, which usually means the GPS track doesn't match the movement in the video. The <strong>Failed</strong> filter shows both kinds. Before trying a failed video again, open <strong>✏️ Check or trace the route on a map</strong> and make sure the route, the blue dot, and any pinned moments match what the video shows; and if the source was a normal video (not a time-lapse), try <strong>Frame rate › Original</strong>, which gives Google every frame and any motion data the camera stored. <strong>Open</strong> shows a published video in Google Maps, and <strong>Map</strong> shows where one that isn't published was recorded. Find videos by file name, or show only published, failed, or processing ones. Google sends each video's details separately, so a page can take a moment the first time; after that, finished videos are remembered in this browser. A video's track appears once Google has processed it, or straight away for videos published from this browser.</p></div>
       <div class="hitem" data-k="fix heading position rotate published edit"><h4>✏️ Fix direction / position</h4><p>Tick a photo and drag the picture sideways (or use the buttons) until the compass under it and the green line on the map are right, or drag its pin. Tick several to turn them all by the same amount. <strong>Save to Google</strong> updates Google's record without uploading again, and links are kept. Changes take a while to show.</p></div>
       <div class="hitem" data-k="360 flat view look around published direction"><h4>Flat and 360° views of a published photo</h4><p>When one published photo is ticked, <strong>✏️ Fix direction / position</strong> can show it <strong>Flat</strong> (the whole photo laid out) or <strong>360°</strong> (look around inside it by dragging, as in Street View), which helps when checking which way it faces. The 360° view uses your original photo if it’s loaded in Forward360, otherwise Google’s copy; on the website, Google sometimes doesn’t allow its copy to be used, and the desktop version can always fetch it. Google doesn’t use lean and tilt changes on published photos, so to straighten a photo, level it with <strong>⊟ Level</strong> and publish it again.</p></div>
@@ -1779,7 +1790,7 @@
     </section>
     <section class="hsec" id="help-keys">
       <h3 class="help-h">Keyboard shortcuts</h3>
-      <div class="hitem" data-k="keyboard shortcuts keys"><h4>Keys</h4><ul><li><kbd>←</kbd> / <kbd>→</kbd> (or Page Up / Down): previous / next photo</li><li><kbd>F</kbd>: set the forward view</li><li><kbd>B</kbd>: blur on / off; <kbd>Esc</kbd> leaves blur</li><li><kbd>L</kbd>: level the horizon</li><li><kbd>C</kbd>: colour and sharpness</li><li><kbd>X</kbd>: leave the photo out / include it</li><li><kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd>): undo</li><li><kbd>?</kbd>: this guide</li></ul><p>Shortcuts don't work while typing in a box or with a window open.</p></div>
+      <div class="hitem" data-k="keyboard shortcuts keys"><h4>Keys</h4><ul><li><kbd>←</kbd> / <kbd>→</kbd> (or Page Up / Down): previous / next photo</li><li><kbd>F</kbd>: set the forward view</li><li><kbd>B</kbd>: blur on / off; <kbd>Esc</kbd> leaves blur</li><li><kbd>L</kbd>: level the horizon</li><li><kbd>C</kbd>: colour and sharpness</li><li><kbd>X</kbd>: leave the photo out / include it</li><li><kbd>I</kbd>: information panel</li><li><kbd>P</kbd>: Google place</li><li><kbd>Esc</kbd>: close the Link photos, Floors or Move all window</li><li><kbd>Delete</kbd>: remove the selected points in 🔍 Check the points</li><li><kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd>): undo</li><li><kbd>?</kbd>: this guide</li></ul><p>Shortcuts don't work while typing in a box or with a window open.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
     </section>
     <section class="hsec" id="help-tips">
@@ -1787,7 +1798,7 @@
       <div class="hitem" data-k="single photo one image"><h4>A single 360° photo</h4><p>Load it, place it on the map (click, drag, or search), set the forward view on a recognisable feature in the viewer, then point the green dot at that same feature on the map (or click it on the map). Check by turning the view: the orange cone should follow.</p></div>
       <div class="hitem" data-k="insp insta360 one x x5 stitch fisheye raw camera"><h4>Insta360 .insp photos</h4><p>An .insp is the camera's raw photo: the two fisheye pictures side by side, plus the camera's lens and motion-sensor data. Load it like a JPG and Forward360 stitches it into a 360° JPG, levelled using the camera's motion sensor, and keeps its date and GPS position. It takes a few seconds per photo (about 20 for an X5 photo) and needs plenty of memory, so a computer is best; your .insp file isn't changed. The lens settings have been checked against Insta360's own stitching for the <strong>ONE X</strong> and <strong>X5</strong>. Photos from other Insta360 cameras are stitched with the nearest settings and Forward360 tells you to check where the two halves meet (at the sides of the picture). If a stitch isn't right, export a JPG from Insta360 Studio or the Insta360 app instead, or turn on in-camera stitching so the camera saves JPGs.</p></div>
       <div class="hitem" data-k="window bigger maximise full screen close x resize"><h4>Bigger windows</h4><p>The bigger windows (My Street View uploads, Colour and sharpness, the 360° video window, and Check or move the track) have two buttons at the top right: <strong>⤢</strong> makes the window fill the screen (<strong>⤡</strong> puts it back), and <strong>✕</strong> closes it, the same as Cancel or Close. Most of them can also be resized by dragging their bottom-right corner.</p></div>
-      <div class="hitem" data-k="phone tablet mobile large"><h4>Phones and tablets</h4><p>Everything works, but very large photos may be too big for a phone to redraw for blur, levelling, or a nadir patch. Forward360 says when that happens; a computer is more reliable.</p></div>
+      <div class="hitem" data-k="phone tablet mobile large"><h4>Phones and tablets</h4><p>Everything works, but very large photos may be too big for a phone to redraw for blur, levelling, or a nadir patch. Forward360 says when that happens; a computer is more reliable. On the website, your browser can install Forward360 as an app (its install icon in the address bar, or Add to Home Screen on a phone), so it opens in its own window.</p></div>
       <div class="hitem" data-k="desktop localhost port 8360"><h4>Desktop version and Google sign-in</h4><p>The desktop version runs at http://localhost:8360 (or 8361/8362). If all three are busy, Forward360 is probably already running: look for its browser tab.</p></div>
       <div class="hitem" data-k="privacy data"><h4>Privacy</h4><p>Your photos stay on your device until you publish them. See the <a class="gsv-link" href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">privacy page</a>.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
@@ -1803,6 +1814,29 @@
 </div>
 
 <!-- Saved forward view modal -->
+<div class="modal-backdrop" id="placeModal" role="dialog" aria-modal="true" aria-labelledby="placeTitle">
+  <div class="modal">
+    <h2 id="placeTitle">📍 Google place</h2>
+    <p>Links <strong id="placePhotoName">this photo</strong> to a place on Google Maps, so it shows among that place's photos. The photo keeps the exact position you've set on the map.</p>
+    <ol>
+      <li>Open Google's <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Place ID finder</a> and type the place's name.</li>
+      <li>Copy the <strong>Place ID</strong> it shows (it starts with letters such as ChIJ) and paste it here.</li>
+    </ol>
+    <label for="placeIdInput" style="font-size:12.5px;color:var(--muted);">Place ID</label>
+    <input type="text" id="placeIdInput" placeholder="e.g. ChIJ…" autocomplete="off" spellcheck="false" />
+    <div id="placeMsg"></div>
+    <p class="nadir-note" style="font-size:11.5px;color:var(--muted);">ⓘ The place is sent to Google when you publish (and with Re-send headings &amp; links). Pick a place the photo is at or right beside: Google may not keep a link to a place far away. Finding the ID costs nothing, as Forward360 doesn't look places up itself.</p>
+    <div class="modal-footer">
+      <button id="placeClear" title="Remove the place from this photo">Remove place</button>
+      <span style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="placeCancel">Cancel</button>
+        <button id="placeAll" title="Link every photo to this place, for example all the rooms of one building">Use for all photos</button>
+        <button class="primary" id="placeSave">Use for this photo</button>
+      </span>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="savedViewModal" role="dialog" aria-modal="true" aria-labelledby="savedViewTitle">
   <div class="modal">
     <h2 id="savedViewTitle"><span class="inl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span> Saved forward view found</h2>
@@ -2509,7 +2543,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "5.21", F360_VERSION_DATE = "29 December 2026";
+const F360_VERSION = "5.22", F360_VERSION_DATE = "30 December 2026";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -4397,7 +4431,7 @@ function initForwardViews(photos, trustSaved) {
 const undoStack = [];
 function pushUndo(label) {
   if (!state.photos.length) return;
-  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified, blurs: (p.blurs || []).slice(), skip: !!p.skip, level: p.level ? { ...p.level } : null, colour: p.colour || null, labels: labelsOf(p).map(l => ({ ...l })), tour: (p.tour || []).slice(), floor: p.floor ? { ...p.floor } : null })) });
+  undoStack.push({ label, items: state.photos.map(p => ({ p, lat: p.lat, lon: p.lon, heading: p.heading, yawOffset: p.yawOffset, viewPitch: p.viewPitch, modified: p.modified, blurs: (p.blurs || []).slice(), skip: !!p.skip, level: p.level ? { ...p.level } : null, colour: p.colour || null, labels: labelsOf(p).map(l => ({ ...l })), tour: (p.tour || []).slice(), floor: p.floor ? { ...p.floor } : null, placeId: p.placeId || null })) });
   if (undoStack.length > 100) undoStack.shift();
   updateUndoBtn();
 }
@@ -4424,7 +4458,7 @@ function undoLast() {
   if (!u) return;
   u.items.forEach(it => {
     if (!state.photos.includes(it.p)) return;
-    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified, blurs: it.blurs, skip: it.skip, level: it.level, colour: it.colour, labels: it.labels, tour: it.tour, floor: it.floor });
+    Object.assign(it.p, { lat: it.lat, lon: it.lon, heading: it.heading, yawOffset: it.yawOffset, viewPitch: it.viewPitch, modified: it.modified, blurs: it.blurs, skip: it.skip, level: it.level, colour: it.colour, labels: it.labels, tour: it.tour, floor: it.floor, placeId: it.placeId });
   });
   refreshAfterBulkChange();
   updateUndoBtn();
@@ -4458,7 +4492,7 @@ const round6 = v => (v === null || v === undefined || !isFinite(v)) ? null : Mat
 function photoRecord(p) {
   return { name: p.name, size: p.file && p.file.size ? p.file.size : null, lat: round6(p.lat), lon: round6(p.lon),
            heading: round6(p.heading), yawOffset: round6(p.yawOffset || 0), viewPitch: Math.round(p.viewPitch || 0),
-           ...(p.blurs && p.blurs.length ? { blurs: p.blurs } : {}), ...(p.skip ? { skip: true } : {}), ...(levelActive(p) ? { level: p.level } : {}), ...(lookActive(p.colour) ? { colour: p.colour } : {}), ...(labelActive(p) ? { labels: labelsOf(p).filter(labelShown) } : {}), ...(p.tour && p.tour.length ? { tour: p.tour } : {}), ...(p.floor ? { floor: p.floor } : {}) };
+           ...(p.blurs && p.blurs.length ? { blurs: p.blurs } : {}), ...(p.skip ? { skip: true } : {}), ...(levelActive(p) ? { level: p.level } : {}), ...(lookActive(p.colour) ? { colour: p.colour } : {}), ...(labelActive(p) ? { labels: labelsOf(p).filter(labelShown) } : {}), ...(p.tour && p.tour.length ? { tour: p.tour } : {}), ...(p.floor ? { floor: p.floor } : {}), ...(p.placeId ? { placeId: p.placeId } : {}) };
 }
 function readAutosave() {
   try { const d = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || "null"); return d && d.entries ? d : { entries: {} }; }
@@ -4486,7 +4520,8 @@ const recordDiffers = (p, e) =>
   JSON.stringify(lookActive(p.colour) ? p.colour : null) !== JSON.stringify(e.colour || null) ||
   JSON.stringify(labelActive(p) ? labelsOf(p).filter(labelShown) : null) !== JSON.stringify(e.labels || (e.label ? [e.label] : null)) ||
   JSON.stringify(p.tour && p.tour.length ? p.tour : null) !== JSON.stringify(e.tour || null) ||
-  JSON.stringify(p.floor || null) !== JSON.stringify(e.floor || null);
+  JSON.stringify(p.floor || null) !== JSON.stringify(e.floor || null) ||
+  (p.placeId || null) !== (e.placeId || null);
 function applyRecord(p, e) {
   if (e.lat !== null && e.lon !== null && e.lat !== undefined) { p.lat = e.lat; p.lon = e.lon; }
   if (e.heading !== null && e.heading !== undefined) p.heading = norm360(e.heading);
@@ -4499,6 +4534,7 @@ function applyRecord(p, e) {
   p.labels = (e.labels || (e.label ? [e.label] : [])).filter(labelShown).map(l => ({ ...l })); delete p.label;
   p.tour = Array.isArray(e.tour) ? e.tour.slice() : [];
   p.floor = e.floor && isFinite(e.floor.number) ? { number: Math.round(e.floor.number), name: String(e.floor.name || "").slice(0, 3) } : null;
+  p.placeId = typeof e.placeId === "string" && /^[A-Za-z0-9_-]{10,}$/.test(e.placeId) ? e.placeId : null;
   p.modified = true;
 }
 let restoreOffer = null;
@@ -4702,6 +4738,7 @@ document.addEventListener("keydown", e => {
     case "b": case "B": click("blurBtn"); break;
     case "l": case "L": click("levelBtn"); break;
     case "i": case "I": click("labelBtn"); break;
+    case "p": case "P": click("placeBtn"); break;
     case "c": case "C": click("colourBtn"); break;
     case "x": case "X": if (state.activeIndex >= 0) { toggleSkip(state.activeIndex); e.preventDefault(); } break;
     case "?": click("helpBtn"); break;
@@ -6211,7 +6248,8 @@ function updateStreetViewArrows() {
   "blurBtn",
   "levelBtn",
   "colourBtn",
-  "labelBtn"
+  "labelBtn",
+  "placeBtn"
 ].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = false;
@@ -6269,6 +6307,7 @@ function updateStreetViewArrows() {
 
 
   function updateInspector() {
+    try { placeBtnState(); } catch (_) {}
     const p = state.photos[state.activeIndex];
     if (!p) return;
 
@@ -6567,6 +6606,48 @@ function updateStreetViewArrows() {
   }
 
   // ---- "Use saved forward view?" modal -----------------------------------
+  // ---- 📍 Google place: a Place ID pasted by the person, sent with the photo; no place look-ups of our own ----
+  const placeModal = document.getElementById("placeModal");
+  const placeIdFrom = txt => {
+    const t = String(txt || "").trim();
+    const m = t.match(/(?:place_id[:=]|query_place_id=)([A-Za-z0-9_-]{10,})/);
+    if (m) return m[1];
+    return /^[A-Za-z0-9_-]{10,}$/.test(t) ? t : null;
+  };
+  function placeBtnState() {
+    const p = state.photos[state.activeIndex], b = document.getElementById("placeBtn");
+    b.classList.toggle("has-place", !!(p && p.placeId));
+    b.title = p && p.placeId ? `Google place: this photo is linked to place ${p.placeId}. Click to change or remove it. Shortcut: P` : "Google place: link this photo to a place on Google Maps (a shop, park, building…), while keeping its exact position on the map. Shortcut: P";
+  }
+  document.getElementById("placeBtn").addEventListener("click", () => {
+    const p = state.photos[state.activeIndex]; if (!p) return;
+    document.getElementById("placePhotoName").textContent = p.name;
+    document.getElementById("placeIdInput").value = p.placeId || "";
+    document.getElementById("placeMsg").textContent = "";
+    document.getElementById("placeClear").disabled = !p.placeId;
+    placeModal.classList.add("open");
+    setTimeout(() => document.getElementById("placeIdInput").focus(), 30);
+  });
+  const placeClose = () => placeModal.classList.remove("open");
+  document.getElementById("placeCancel").addEventListener("click", placeClose);
+  placeModal.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); placeClose(); } if (e.key === "Enter" && e.target.id === "placeIdInput") document.getElementById("placeSave").click(); });
+  function placeSet(all) {
+    const id = placeIdFrom(document.getElementById("placeIdInput").value), msg = document.getElementById("placeMsg");
+    if (!id) { msg.style.color = "#fbbf24"; msg.textContent = "⚠ That doesn't look like a Place ID. Copy the code shown as Place ID in Google's finder (letters, numbers, - and _)."; return; }
+    const list = all ? state.photos : [state.photos[state.activeIndex]];
+    pushUndo(all ? "link all photos to a place" : "link a photo to a place");
+    list.forEach(p => { p.placeId = id; p.modified = true; });
+    markModified(null); placeBtnState(); placeClose();
+    showAlignToast(all ? `📍 All ${list.length} photos linked to the place` : `📍 ${list[0].name} linked to the place`);
+  }
+  document.getElementById("placeSave").addEventListener("click", () => placeSet(false));
+  document.getElementById("placeAll").addEventListener("click", () => placeSet(true));
+  document.getElementById("placeClear").addEventListener("click", () => {
+    const p = state.photos[state.activeIndex]; if (!p || !p.placeId) return;
+    pushUndo("remove a photo's place"); p.placeId = null; p.modified = true; markModified(null); placeBtnState(); placeClose();
+    showAlignToast(`Removed the place from ${p.name}`);
+  });
+
   const savedModal = document.getElementById("savedViewModal");
   let savedResolve = null;
   function askUseSavedViews(count) {
@@ -6765,7 +6846,7 @@ function updateStreetViewArrows() {
     document.getElementById("viewCrosshair").style.display = "none";
     [
       "prevPhotoBtn", "nextPhotoBtn", "toggleArrowsBtn", "toggleInspectorBtn",
-      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "tourBtn", "floorBtn", "groupBtn", "removeAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn", "blurBtn", "levelBtn", "colourBtn", "labelBtn"
+      "downloadOneBtn", "downloadAllBtn", "aimAllBtn", "tourBtn", "floorBtn", "groupBtn", "removeAllBtn", "setForwardBtn", "applyForwardAllBtn", "saveProjectBtn", "nadirBtn", "nadirSettingsBtn", "blurBtn", "levelBtn", "colourBtn", "labelBtn", "placeBtn"
     ].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
     clearUndo();
     hideRestoreBanner();
@@ -11620,7 +11701,7 @@ ${pts}
             if (ex.nadirFailed) nadirFailed++;
             const photo = await (await vxApi(`/api/gsv/upload?lat=${p.lat}&lng=${p.lon}`, { method: "PUT", body: ex.blob })).json();
             p.gsvPhotoId = photo.photoId.id;
-            results[i] = { key: photoKey(p), name: p.name, photoId: p.gsvPhotoId, lat: p.lat, lon: p.lon, heading: Number(ex.heading.toFixed(2)), forward: Number(norm360(p.heading).toFixed(2)), pitch: Math.round(p.viewPitch || 0), resaved: !!ex.resaved, ...(p.floor ? { floor: { ...p.floor } } : {}) };
+            results[i] = { key: photoKey(p), name: p.name, photoId: p.gsvPhotoId, lat: p.lat, lon: p.lon, heading: Number(ex.heading.toFixed(2)), forward: Number(norm360(p.heading).toFixed(2)), pitch: Math.round(p.viewPitch || 0), resaved: !!ex.resaved, ...(p.floor ? { floor: { ...p.floor } } : {}), ...(p.placeId ? { placeId: p.placeId } : {}) };
             break;
           } catch (err) {
             if (gsvIsDailyLimit(err)) { failure = failure || gsvDailyLimitError(); return; }
@@ -11754,11 +11835,13 @@ ${pts}
     const wantsLinks = run.chain || (run.links && run.links.length) || run.joinStart || run.joinEnd || run.continueFrom || run.continueTo;
     const headingOf = new Map(run.photos.filter(p => typeof p.heading === "number").map(p => [p.photoId, p.heading]));
     const floorOf = new Map(run.photos.filter(p => p.floor).map(p => [p.photoId, p.floor]));
+    const placeOf = new Map(run.photos.filter(p => p.placeId).map(p => [p.photoId, p.placeId]));
     let pending = [...plan].map(([id, set]) => {
       const photo = { photoId: { id } }, mask = [];
       if (wantsLinks) { photo.connections = [...set].map(t => ({ target: { id: t } })); mask.push("connections"); }
       if (headingOf.has(id)) { photo.pose = { heading: headingOf.get(id) }; mask.push("pose.heading"); }
       if (floorOf.has(id)) { const f = floorOf.get(id); photo.pose = { ...(photo.pose || {}), level: { number: f.number, name: f.name } }; mask.push("pose.level"); }
+      if (placeOf.has(id)) { photo.places = [{ placeId: placeOf.get(id) }]; mask.push("places"); }
       return mask.length ? { photo, updateMask: mask.join(",") } : null;
     }).filter(Boolean);
     const maxTries = 12;
