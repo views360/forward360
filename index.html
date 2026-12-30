@@ -1161,6 +1161,16 @@
     #vxTrackMap .leaflet-interactive.vx-track-end { cursor: nwse-resize; }
     #vxTrackMap { height: 380px; border-radius: 8px; border: 1px solid var(--border); }
     #rmMap { height: 420px; border-radius: 8px; border: 1px solid var(--border); }
+    #rmRoutes { margin-top: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 12.5px; max-height: 210px; overflow-y: auto; }
+    #rmRoutes .rm-rhead { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
+    #rmRoutes .rm-rhead span { flex: 1 1 220px; color: var(--muted); }
+    #rmRoutes .rm-route { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 3px 0; }
+    #rmRoutes .rm-rname { font-weight: 600; padding-bottom: 1px; cursor: pointer; }
+    #rmRoutes .rm-route.editing .rm-rname::after { content: " (editing)"; font-weight: 400; color: #f97316; }
+    #rmRoutes .rm-rfacts { color: var(--muted); flex: 1 1 200px; }
+    #rmRoutes button { padding: 1px 7px; font-size: 12px; }
+    #rmRoutes .rm-gap { padding: 0 0 0 14px; color: var(--muted); font-size: 12px; }
+    #rmRoutes .rm-gap.warn { color: #fbbf24; }
     #rmMap .leaflet-interactive.rm-path { cursor: copy; }
     #routeMakerModal .vx-resizable { position: relative; resize: both; min-width: min(640px, calc(100vw - 32px)); min-height: 320px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); }
     #routeMakerModal .vx-resizable.vx-big { width: calc(100vw - 24px) !important; height: calc(100vh - 24px) !important; }
@@ -1264,7 +1274,60 @@
     .f360-update p { margin: 0 0 9px; }
     .f360-update .vx-buttons { display: flex; gap: 8px; justify-content: flex-end; }
     .f360-logo{display:inline-block;width:1.6em;height:1.6em;vertical-align:-0.45em;margin-right:0.4em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23111827'/%3E%3Cg transform='translate%280 -4%29' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='40'%3E%3Cpath d='M256 404 L256 322' stroke='%2360a5fa'%3E%3C/path%3E%3Cpath d='M256 330 C256 250 386 270 386 180' stroke='%23f97316'%3E%3C/path%3E%3Cpath d='M84 166 L126 124 L168 166' stroke='%2322c55e'%3E%3C/path%3E%3Cpath d='M344 166 L386 124 L428 166' stroke='%23f97316'%3E%3C/path%3E%3Ccircle cx='242.4' cy='291.3' r='22' fill='%2322c55e' stroke='none'/%3E%3Ccircle cx='198.6' cy='265.8' r='22' fill='%2322c55e' stroke='none'/%3E%3Ccircle cx='151.9' cy='245.1' r='22' fill='%2322c55e' stroke='none'/%3E%3Ccircle cx='126.0' cy='204.0' r='22' fill='%2322c55e' stroke='none'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;flex:none}
-  </style>
+      /* Share as a post */
+    .post-modal { width: min(1060px, calc(100vw - 32px)); }
+    #postModal .vx-resizable { position: relative; resize: both; min-width: min(640px, calc(100vw - 32px)); min-height: 320px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); }
+    #postModal .vx-resizable.vx-big { width: calc(100vw - 24px) !important; height: calc(100vh - 24px) !important; }
+    #postModal h2 { padding-right: 90px; }
+    #postModal .vx-big .post-preview canvas, #postModal .vx-resizable[style*="width"] .post-preview canvas { max-width: 100%; width: auto; max-height: calc(100vh - 270px); }
+    .post-wrap { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+    .post-form { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .post-form > label, .post-two label { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+    .post-form input[type=text], .post-form select, .post-form textarea { width: 100%; box-sizing: border-box; }
+    .post-form textarea { resize: vertical; font: inherit; }
+    .post-two { display: flex; gap: 10px; flex-wrap: wrap; }
+    .post-two > div { flex: 1 1 160px; display: flex; flex-direction: column; gap: 4px; }
+    .post-sizes button.on { background: var(--accent, #3b82f6); color: #fff; border-color: transparent; }
+    .post-slots { display: flex; gap: 8px; }
+    .post-slot { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .post-slot canvas { width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--panel-alt, #1f2937); cursor: pointer; display: block; touch-action: none; }
+    .post-slot canvas.turn { cursor: ew-resize; }
+    .post-slot .ps-bar { display: flex; gap: 3px; justify-content: center; }
+    .post-slot .ps-bar button { padding: 1px 7px; font-size: 12px; min-width: 0; }
+    .post-pic-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .post-checks { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 13px; }
+    .post-checks label { display: inline-flex; align-items: center; gap: 5px; }
+    .post-preview { position: sticky; top: 0; flex: 1 1 380px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: var(--panel-alt, #111827); border-radius: 10px; padding: 14px; box-sizing: border-box; }
+    .post-preview canvas { width: 100%; max-width: 420px; height: auto; border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+    .post-preview .vx-note { text-align: center; margin: 0; }
+    #postMapMsg:empty { display: none; }
+    .post-srcrow { display: flex; gap: 6px; }
+    .post-adj { margin-top: 8px; padding: 6px 10px; border: 1px solid var(--border, #334155); border-radius: 8px; }
+    .post-adj summary { cursor: pointer; font-size: 13px; }
+    .post-adj-grid { display: grid; grid-template-columns: auto 1fr 3.2em; gap: 4px 10px; align-items: center; margin: 8px 0 4px; font-size: 12.5px; }
+    .post-adj-grid output { text-align: right; color: var(--muted); }
+    .post-opts { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .post-opts > div { display: flex; flex-direction: column; gap: 4px; }
+    .post-opts label { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+    .post-srcrow select { flex: 1 1 auto; min-width: 0; }
+    .post-pills { display: flex; flex-wrap: wrap; gap: 0; }
+    .post-pills button { border-radius: 0; margin-left: -1px; padding: 5px 10px; }
+    .post-pills button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+    .post-pills button:last-child { border-radius: 0 6px 6px 0; }
+    .post-pills button.on { background: var(--accent, #3b82f6); color: #fff; border-color: transparent; }
+    .post-slot canvas { outline: 2px solid transparent; outline-offset: 2px; }
+    .post-slot.sel canvas { outline-color: #f59e0b; }
+    .post-tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+    .post-tools button { min-width: 32px; padding: 3px 9px; }
+    .post-tools .vx-note { flex: 1 1 200px; margin: 0; }
+    .post-vid { margin-top: 8px; padding: 8px 10px; border: 1px solid var(--border, #334155); border-radius: 8px; }
+    .post-vidhead { display: flex; gap: 6px; align-items: center; font-size: 12.5px; }
+    .post-vidhead span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .post-vidhead button { padding: 1px 7px; }
+    #postScrub { width: 100%; margin: 6px 0 2px; }
+    .post-vidtime { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12.5px; }
+    .post-vidtime button { padding: 2px 8px; font-size: 12px; }
+</style>
 </head>
 <body>
 
@@ -1327,6 +1390,7 @@
       <button data-proxy="downloadAllBtn"><span class="am-ic ic-save"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z"/><path d="M14 2.5V7h4.5"/><path d="M9.5 2.5v1.5M11 4v1.5M9.5 5.5V7M11 7v1.5M9.5 8.5V10" stroke-width="1.5"/><rect x="8.6" y="10.5" width="3.3" height="3.5" rx="0.6"/><path d="M15 13.5v5.5M12.8 17l2.2 2.2 2.2-2.2" stroke-width="1.6"/></svg></span>Download all modified (.zip)</button>
       <button data-proxy="publishGsvBtn"><span class="am-ic ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span>Publish to Street View</button>
       <button data-proxy="myGsvBtn"><span class="am-ic ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21s-4.8-4.6-4.8-8.2a4.8 4.8 0 0 1 9.6 0C12.8 16.4 8 21 8 21z"/><circle cx="8" cy="12.7" r="1.6"/><path d="M15 6h6.5M15 11h6.5M16.5 16h5"/></svg></span> My Street View uploads</button>
+      <button data-proxy="postBtn"><span class="am-ic">🖼</span>Share as a post</button>
       <div class="am-h">Help</div>
       <button data-proxy="helpBtn"><span class="am-ic ic-help"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 1 1 5.1 3.1c-1 .5-1.7 1.2-1.7 2.4v.6"/><circle cx="12" cy="18.6" r="0.9" fill="currentColor" stroke="none"/></svg></span>How to use</button>
       <a href="https://buymeacoffee.com/kelvinahill" target="_blank" rel="noopener"><span class="am-ic">🧃</span>Buy me some juice</a>
@@ -1606,6 +1670,7 @@
         <li><a href="#help-map" data-help-jump="help-map">Map</a></li>
         <li><a href="#help-publish" data-help-jump="help-publish">Publishing to Street View</a></li>
         <li><a href="#help-mysv" data-help-jump="help-mysv">My Street View uploads</a></li>
+        <li><a href="#help-post" data-help-jump="help-post">Share as a post</a></li>
         <li><a href="#help-keys" data-help-jump="help-keys">Keyboard shortcuts</a></li>
         <li><a href="#help-tips" data-help-jump="help-tips">Tips and troubleshooting</a></li>
       </ul>
@@ -1688,12 +1753,12 @@
       <div class="hitem" data-k="start time length duration hh:mm:ss started timelapse interval route window typed"><h4>⏱ Started and Duration in the route window</h4><p>When the track is timed from the video, the route window shows <strong>Started</strong> and <strong>Duration</strong> under <strong>Recorded as</strong>. <strong>Started</strong> is the same as <strong>Recording started</strong> in the settings, in your computer's time zone: type the right time if the camera's clock was wrong. <strong>Duration</strong> shows how long the track lasts, as hh:mm:ss: the video's length, or for a time-lapse, its frames times the interval set in <strong>Recorded as</strong>. It follows the video and can't be typed here. <strong>💾 Save the route as GPX</strong> saves the track with these times. To make a GPX of any length, use <strong>🧭 Make or edit a GPX file</strong>.</p></div>
       <div class="hitem" data-k="batch several many videos pairs upload publish blue lines all at once queue"><h4>📦 Batch: publish several blue lines as they are <span class="inl">(desktop)</span></h4><p>For videos you expect Google to accept. In 🎞️ <strong>360° video + GPX</strong>, click <strong>Batch: publish several as they are…</strong>, choose all the videos and all their GPX files, and each video is matched to a GPX by file name or by when it was recorded (change any match that's wrong, or choose “no GPX: skip”). Each pair gets a quick check: that the GPX covers the time the video was recorded, that their lengths fit (or that it looks like a time-lapse), and that the route lasts at least 2 minutes. Warnings show in amber; they don't stop anything.</p><p><strong>Frame rate:</strong> <strong>Original</strong>, the default, uploads each video exactly as it is, with no slow “Making the video” step. Choosing a frame rate makes each video again at that rate, which takes much longer, and a time-lapse is always made again at real speed.</p><p><strong>Staying signed in:</strong> Google's sign-in lasts about an hour, so just before each upload Forward360 renews it if it's running low. It can do that by itself only where your browser allows pop-ups for Forward360: click the blocked pop-up icon at the right of the address bar and choose “Always allow”, or add the address under Settings › Privacy and security › Site settings › Pop-ups and redirects. Otherwise the batch pauses with 🔑 <strong>Sign in</strong> for one click, then carries on.</p>
         <p>Choose one <strong>Frame rate for all</strong> (or the suggestion for each, from its speed), then <strong>▶ Start</strong>. Forward360 makes and uploads each one in turn, with no route checks, colour, nadir patch, smaller picture size or parts; the GPS clean-up and the time-lapse check still happen, as for one video. You can watch each step, and <strong>Stop after this one</strong> finishes the current video and stops. If Google's sign-in runs out, it waits for you to click <strong>🔑 Sign in to carry on</strong>. At the end, the table shows what happened to each; follow them in <span class="up-ic" aria-hidden="true"></span>My Street View uploads, and open any that fail on their own to use every tool.</p></div>
-      <div class="hitem" data-k="make gpx route maker draw route gpx.studio no video create gpx file start time length hh:mm:ss speed save gpx fix faulty gpx"><h4>🧭 Make or edit a GPX file (no video needed)</h4><p><strong>☰ Menu › Make or edit a GPX file</strong> draws a route, or changes a GPX you have, and saves it as a GPX file, as gpx.studio does. <strong>📂 Open a GPX to edit</strong> turns a GPX into points you can drag, with the original as a dashed line underneath and its start and moving time filled in; saving makes a new file, at a steady pace over the moving time. It works on the website and the desktop version.</p>
+      <div class="hitem" data-k="make gpx route maker draw route gpx.studio no video create gpx file start time length hh:mm:ss speed save gpx fix faulty gpx several multiple files sequential parts colours gap compare"><h4>🧭 Make or edit a GPX file (no video needed)</h4><p><strong>☰ Menu › Make or edit a GPX file</strong> draws a route, or changes a GPX you have, and saves it as a GPX file, as gpx.studio does. <strong>📂 Open a GPX to edit</strong> turns a GPX into points you can drag, with the original as a dashed line underneath and its start and moving time filled in; saving makes a new file, at a steady pace over the moving time. It works on the website and the desktop version.</p>
         <ol><li>Search for the place, then click the map where the route starts and along the way. Each click adds a point to the end. Drag the orange line to bend it there (or click it to add a point without moving it), drag a point to move it, and double-click a point (or select it and click <strong>🗑 Remove point</strong>) to delete it. <strong>↶ Undo</strong> (Ctrl+Z), <strong>〰 Smooth the route (GPS wobble)</strong>, <strong>⇄ Reverse</strong> and <strong>✕ Clear route</strong> are underneath. The start point has a green ring and the end a red one.</li>
         <li>To fix a faulty GPX, click <strong>〰 Show a GPX underneath</strong>: it's shown as a dashed line to follow, and its start time and length are filled in. <strong>✏️ Use it as the route</strong> turns it into points you can edit, with fewer points along straight stretches.</li>
         <li>Set <strong>Started</strong> (your computer's time zone) and <strong>Moving time (hh:mm:ss)</strong>: type only the digits, and the colons are added for you, filling from the right (1530 becomes 00:15:30), and the <strong>average speed</strong> is worked out, in km/h or mph. Or type an <strong>average speed</strong> instead and the moving time is worked out from the distance.</li>
         <li><strong>💾 Save as GPX</strong> saves the file with one point a second, at a steady pace from start to end. Times are stored as UTC, as GPX files use.</li></ol>
-        <p>The route is kept in this browser, so it's still there next time you open the window.</p></div>
+        <p>The route is kept in this browser, so it's still there next time you open the window.</p><p><strong>Several GPX files at once.</strong> In <strong>📂 Open GPX file(s) to edit</strong>, choose several, for example a route recorded in parts, to check that they follow on from each other. Each is drawn in its own colour, with a filled dot at its start and a hollow dot at its end; the dots stay the same size however far you zoom out, so a short route can still be found. The map zooms to show them all. Below the map, each file is listed in time order, its name underlined in its colour, with its distance and times, and between each pair the gap: how much later the next one starts and how far apart they are (⚠ marks an overlap, a gap over 2 minutes, or ends more than 200 m apart). The earliest opens to edit as the orange line; <strong>✏️ Edit</strong> edits another instead. Click a name to zoom to it, <strong>🔍 Show all</strong> to see them all again, <strong>＋ Add GPX files</strong> to add more, ✕ to take one off, and <strong>✕ Clear</strong> to take them all off.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
     </section>
     <section class="hsec" id="help-list">
@@ -1771,7 +1836,7 @@
       <div class="hitem" data-k="tour virtual tour link photos branch junction connect connections rooms doors"><h4>🔗 Link photos for a tour</h4><p>For a tour where one photo leads to several others (a junction, or a room with several doors), not just a single chain. Click <strong>🔗 Link photos</strong> at the top of the map, then click a photo and another to link them; click the same pair again, or click a link, to remove it. After each link, the last photo you clicked stays chosen, so you can carry on from it. <strong>⛓ Start from the chain</strong> links each photo to the next in the list as a starting point; <strong>✕ Clear all links</strong> removes them. Links show as orange lines, are kept with your work and in project files, and can be undone with Ctrl+Z. Each link shows the distance between its two photos on the map, once you zoom in far enough for it to fit, with links over 30 m marked ⚠, and the linking window shows the number of links, the shortest, the longest and the average.</p>
         <p>When you publish, <strong>Connect them as linked on the map</strong> sends your links instead of the chain (you can tick both). Google asks for links only between nearby spots, so a link longer than about 30 m is flagged. ⓘ Google may add its own links between photos that are close together, and may leave out or change the ones you make: Google has the last say. If it links photos that shouldn't be, delete them in My Street View uploads, move them further apart, and publish them again.</p>
         <p>Only one of 🔗 Link photos, 🏢 Floors and ✥ Move all is open at a time; Esc or Done closes it. For a tour, the usual order is: put the photos in place (✥ Move all, then drag single pins), set each forward view, link them, give them floors if the building has several, optionally add 📍 Google place and 🏷 Information panels, then publish.</p></div>
-      <div class="hitem" data-k="place google maps business shop park building place id link associate"><h4>📍 Google place</h4><p>Links a photo to a place on Google Maps (a shop, park, building…), so it shows among that place's photos, while it keeps the exact position you set on the map. Click <strong>📍 Place</strong> under the photo (or press P), open Google's <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Place ID finder</a>, type the place's name, copy its <strong>Place ID</strong> and paste it in. <strong>Use for this photo</strong>, or <strong>Use for all photos</strong> for a tour of one building. The button turns pink when a photo has a place; open it again to change the place, or <strong>Remove place</strong> to take it off. You can also paste a Google Maps link that contains the Place ID. The place is sent when you publish, and again with Re-send headings &amp; links. Pick a place the photo is at or right beside: Google may not keep a link to one far away.</p></div>
+      <div class="hitem" data-k="place google maps business shop park building place id link associate"><h4>📍 Google place</h4><p>Links a photo to a place on Google Maps (a shop, park, building…), so it shows among that place's photos, while it keeps the exact position you set on the map. Click <strong>📍 Place</strong> under the photo (or press P), open Google's <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Place ID finder</a> page (it may look confusing the first time: scroll down to the map), type the place name into the map's search field, copy the <strong>Place ID</strong> it shows and paste it in. <strong>Use for this photo</strong>, or <strong>Use for all photos</strong> for a tour of one building. The button turns pink when a photo has a place; open it again to change the place, or <strong>Remove place</strong> to take it off. You can also paste a Google Maps link that contains the Place ID. The place is sent when you publish, and again with Re-send headings &amp; links. Pick a place the photo is at or right beside: Google may not keep a link to one far away.</p></div>
       <div class="hitem" data-k="move all group drag together no gps position wrong place tour relocate"><h4>✥ Move all</h4><p>For a set of photos with no position, or with wrong GPS (common indoors). Click <strong>✥ Move all</strong> at the top of the map. <strong>📍 Place photos with no position</strong> puts those photos in a row at the middle of the map, 5 m apart. Drag any photo to move every photo together, keeping their places relative to each other, or search for the place first and press <strong>⊕ Bring all to the map's middle</strong>. Then press Done and drag single photos into their exact spots as usual. Ctrl+Z undoes each move.</p></div>
       <div class="hitem" data-k="floor floors level levels storey storeys building indoor picker basement ground"><h4>🏢 Floors</h4><p>For photos inside a building with more than one floor. Assign pins to a floor by setting the floor number (and name) and then clicking all pins for that floor. In detail: click <strong>🏢 Floors</strong> at the top of the map, set the floor number (0 is the ground floor, 1 the floor above, -1 the floor below) and how it's shown (up to 3 characters, such as G, 1 or B1), then click the photos on that floor. Click a photo again to take its floor off. Each photo shows its floor under its pin. When you publish, the floors are sent with the photos, so Google Maps can show a floor picker. Give every photo in the building a floor, and leave outdoor photos without one. <strong>Put all on this floor</strong> gives every photo the floor shown, which is quickest for a building with one main floor: then change the number and click the photos on the others. <strong>✕ Remove all floors</strong> takes them all off. Typing a floor number fills in how it's shown (G for 0, 1 for 1, B1 for -1), which you can change, for example to M for a mezzanine. On the tour's links, a ↕ after a distance marks a link between two floors (stairs or a lift). Floors are kept with your work and in project files, and can be undone with Ctrl+Z. They're sent again with Re-send headings &amp; links.</p></div>
       <div class="hitem" data-k="connect chain join resave centre publish"><h4>Options and Publish</h4><p>Choose whether to connect the photos in a chain and optionally join the start or end to a photo published before. Leave <strong>Re-save each photo so its centre is the forward view</strong> on: Google Maps opens photos facing the centre of the picture. Your changes are included even if you haven't downloaded them.</p></div>
@@ -1785,7 +1850,13 @@
       <div class="hitem" data-k="blue line videos sequences list status failed reason track thumbnail delete find search"><h4>🎞️ Blue line videos</h4><p>Your blue line videos, newest first, 10 to a page, with when each was recorded, a small picture of its track, its length, views, and status. Google doesn't keep the file name of a video uploaded through its publishing interface, so the file name shows only for videos published from Forward360 in the same browser on the same device (the desktop version and the website each keep their own list). A failed video shows Google's reason and what it usually means. <strong>Not published</strong> means Google finished processing a video and then turned it down; Street View Studio shows the reason, such as “Inaccurate GPS”, which usually means the GPS track doesn't match the movement in the video. The <strong>Failed</strong> filter shows both kinds. Before trying a failed video again, open <strong>✏️ Check or trace the route on a map</strong> and make sure the route, the blue dot, and any pinned moments match what the video shows; and if the source was a normal video (not a time-lapse), try <strong>Frame rate › Original</strong>, which gives Google every frame and any motion data the camera stored. <strong>Open</strong> shows a published video in Google Maps, and <strong>Map</strong> shows where one that isn't published was recorded. Find videos by file name, or show only published, failed, or processing ones. Google sends each video's details separately, so a page can take a moment the first time; after that, finished videos are remembered in this browser. A video's track appears once Google has processed it, or straight away for videos published from this browser.</p></div>
       <div class="hitem" data-k="fix heading position rotate published edit"><h4>✏️ Fix direction / position</h4><p>Tick a photo and drag the picture sideways (or use the buttons) until the compass under it and the green line on the map are right, or drag its pin. Tick several to turn them all by the same amount. <strong>Save to Google</strong> updates Google's record without uploading again, and links are kept. Changes take a while to show.</p></div>
       <div class="hitem" data-k="360 flat view look around published direction"><h4>Flat and 360° views of a published photo</h4><p>When one published photo is ticked, <strong>✏️ Fix direction / position</strong> can show it <strong>Flat</strong> (the whole photo laid out) or <strong>360°</strong> (look around inside it by dragging, as in Street View), which helps when checking which way it faces. The 360° view uses your original photo if it’s loaded in Forward360, otherwise Google’s copy; on the website, Google sometimes doesn’t allow its copy to be used, and the desktop version can always fetch it. Google doesn’t use lean and tilt changes on published photos, so to straighten a photo, level it with <strong>⊟ Level</strong> and publish it again.</p></div>
+      
       <div class="hitem" data-k="delete remove published"><h4>🗑️ Delete</h4><p>Deletes the ticked photos or videos from Street View. Deleting a blue line video removes all of its imagery. Deleted photos may show as black images in Google Maps for a while.</p></div>
+      <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
+    </section>
+    <section class="hsec" id="help-post">
+      <h3 class="help-h">Share as a post</h3>
+      <div class="hitem" data-k="share post facebook picture image poster social route map satellite caption png gpx video frames scrub zoom tilt brightness contrast saturation hue sharpness colour adjust"><h4>🖼 Share as a post</h4><p>Makes a picture to share on Facebook or elsewhere: the route on a map, up to three pictures, the distance and other facts, and your caption. Open it from <strong>☰ Menu › Share as a post</strong> (near the bottom, under Save and publish), or with <strong>🖼 Post</strong> beside a blue line in <span class="up-ic" aria-hidden="true"></span>My Street View uploads › Blue line videos.</p><ul><li><strong>What to share:</strong> the photos on the map (shown as a route, or as a virtual tour if they're linked), one of your blue lines, or <strong>📂 GPX files…</strong>: choose one GPX file, or several for a route recorded in parts, and they're joined in time order. The distance and duration add up the parts.</li><li><strong>Title and Place:</strong> the place appears under the title and at the foot, so people know what to search for in Google Maps.</li><li><strong>Size:</strong> Portrait 4:5 shows biggest in the Facebook feed; Square suits Facebook and Instagram; Wide is the shape of a shared link.</li><li><strong>Map:</strong> Map (OpenStreetMap), Satellite (Esri), or Plain. The map's credit is shown in its corner, as its makers ask.</li><li><strong>Pictures:</strong> for photos, the first, middle and last, facing their forward view (‹ › picks others). For a route, <strong>🎞 Choose video(s)…</strong>: choose its 360° video, or all its videos if it was recorded in parts, and they're played end to end. Click a picture (it's outlined in orange), then slide along the video to the moment you want; <strong>◀ 1 s</strong> and <strong>1 s ▶</strong> (or the ← → keys) step a second at a time. Some browsers can't read H.265/HEVC video: choose pictures (such as screenshots) instead. You can also use <strong>🖼 Choose pictures…</strong> or <strong>Change</strong> for your own.</li><li><strong>Framing:</strong> drag a picture to turn it and tilt it up or down, and scroll on it (or use <strong>−</strong> and <strong>+</strong>) to zoom. <strong>Reset view</strong> puts it back; ✕ leaves it out. Sliding to a new moment keeps the framing.</li><li><strong>🎨 Adjust the chosen picture:</strong> Brightness, Contrast, Saturation, Hue and Sharpness sliders for the outlined picture. <strong>Use on all pictures</strong> gives all three the same settings, <strong>Reset</strong> puts the colours back, and double-clicking a slider sets it to 0. Only the post is changed, never your files.</li><li><strong>Caption:</strong> a suggestion is filled in; change it as you like. <strong>Copy caption to clipboard</strong> copies its words, so you can paste them into the text of your social media post, above the picture. Words typed into the post can be searched, translated and read aloud, and you can add the Google Maps link after them, where people can click it.</li></ul><p><strong>⤢</strong> at the top right makes the window fill the screen, with a bigger preview (<strong>⤡</strong> puts it back), or drag its bottom-right corner to resize it; <strong>✕</strong> or Esc closes it. <strong>⬇ Download image (PNG)</strong> saves the picture. It's made on your device and nothing is sent anywhere. The picture doesn't include a web link: add the Google Maps link to your post if you like. Your choice of size and map is remembered.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
     </section>
     <section class="hsec" id="help-keys">
@@ -1797,7 +1868,7 @@
       <h3 class="help-h">Tips and troubleshooting</h3>
       <div class="hitem" data-k="single photo one image"><h4>A single 360° photo</h4><p>Load it, place it on the map (click, drag, or search), set the forward view on a recognisable feature in the viewer, then point the green dot at that same feature on the map (or click it on the map). Check by turning the view: the orange cone should follow.</p></div>
       <div class="hitem" data-k="insp insta360 one x x5 stitch fisheye raw camera"><h4>Insta360 .insp photos</h4><p>An .insp is the camera's raw photo: the two fisheye pictures side by side, plus the camera's lens and motion-sensor data. Load it like a JPG and Forward360 stitches it into a 360° JPG, levelled using the camera's motion sensor, and keeps its date and GPS position. It takes a few seconds per photo (about 20 for an X5 photo) and needs plenty of memory, so a computer is best; your .insp file isn't changed. The lens settings have been checked against Insta360's own stitching for the <strong>ONE X</strong> and <strong>X5</strong>. Photos from other Insta360 cameras are stitched with the nearest settings and Forward360 tells you to check where the two halves meet (at the sides of the picture). If a stitch isn't right, export a JPG from Insta360 Studio or the Insta360 app instead, or turn on in-camera stitching so the camera saves JPGs.</p></div>
-      <div class="hitem" data-k="window bigger maximise full screen close x resize"><h4>Bigger windows</h4><p>The bigger windows (My Street View uploads, Colour and sharpness, the 360° video window, and Check or move the track) have two buttons at the top right: <strong>⤢</strong> makes the window fill the screen (<strong>⤡</strong> puts it back), and <strong>✕</strong> closes it, the same as Cancel or Close. Most of them can also be resized by dragging their bottom-right corner.</p></div>
+      <div class="hitem" data-k="window bigger maximise full screen close x resize"><h4>Bigger windows</h4><p>The bigger windows (My Street View uploads, Colour and sharpness, the 360° video window, Check or move the track, and Share as a post) have two buttons at the top right: <strong>⤢</strong> makes the window fill the screen (<strong>⤡</strong> puts it back), and <strong>✕</strong> closes it, the same as Cancel or Close. Most of them can also be resized by dragging their bottom-right corner.</p></div>
       <div class="hitem" data-k="phone tablet mobile large"><h4>Phones and tablets</h4><p>Everything works, but very large photos may be too big for a phone to redraw for blur, levelling, or a nadir patch. Forward360 says when that happens; a computer is more reliable. On the website, your browser can install Forward360 as an app (its install icon in the address bar, or Add to Home Screen on a phone), so it opens in its own window.</p></div>
       <div class="hitem" data-k="desktop localhost port 8360"><h4>Desktop version and Google sign-in</h4><p>The desktop version runs at http://localhost:8360 (or 8361/8362). If all three are busy, Forward360 is probably already running: look for its browser tab.</p></div>
       <div class="hitem" data-k="privacy data"><h4>Privacy</h4><p>Your photos stay on your device until you publish them. See the <a class="gsv-link" href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">privacy page</a>.</p></div>
@@ -1819,8 +1890,10 @@
     <h2 id="placeTitle">📍 Google place</h2>
     <p>Links <strong id="placePhotoName">this photo</strong> to a place on Google Maps, so it shows among that place's photos. The photo keeps the exact position you've set on the map.</p>
     <ol>
-      <li>Open Google's <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Place ID finder</a> and type the place's name.</li>
-      <li>Copy the <strong>Place ID</strong> it shows (it starts with letters such as ChIJ) and paste it here.</li>
+      <li>Open Google's <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Place ID finder</a> page, which may look confusing the first time you view it.</li>
+      <li>Scroll down to the map.</li>
+      <li>Type the place name into the map's search field.</li>
+      <li>Copy the <strong>Place ID</strong> it shows (it starts with letters such as ChIJ), and paste it below.</li>
     </ol>
     <label for="placeIdInput" style="font-size:12.5px;color:var(--muted);">Place ID</label>
     <input type="text" id="placeIdInput" placeholder="e.g. ChIJ…" autocomplete="off" spellcheck="false" />
@@ -2496,16 +2569,18 @@
     <button type="button" id="rmMaxBtn" class="vx-max-btn" title="Make this window fill the screen (or drag its bottom-right corner to resize it)" aria-label="Make this window bigger">⤢</button>
     <button type="button" id="rmXBtn" class="win-x" title="Close" aria-label="Close">✕</button>
     <h2 id="rmTitle">🧭 Make or edit a GPX file</h2>
-    <p class="vx-note" style="margin-top:0;">To change a GPX you have, click <strong>📂 Open a GPX to edit</strong>. To make a new one, click the map where the route starts, then along the way: each click adds a point to the end. Drag the line to bend it (or click it to add a point), drag a point to move it, and double-click a point to remove it. Give the route a start time and a moving time, then save it as a GPX file. No video is needed.</p>
+    <p class="vx-note" style="margin-top:0;">To change a GPX you have, click <strong>📂 Open GPX file(s) to edit</strong>; choose several to check routes recorded one after another, each in its own colour. To make a new one, click the map where the route starts, then along the way: each click adds a point to the end. Drag the line to bend it (or click it to add a point), drag a point to move it, and double-click a point to remove it. Give the route a start time and a moving time, then save it as a GPX file. No video is needed.</p>
     <form class="vx-inline" id="rmSearch" style="margin-bottom:6px;flex-wrap:wrap;">
       <input type="search" id="rmQuery" placeholder="Search for a place" style="flex:1;min-width:180px;" aria-label="Search for a place" />
       <button type="submit">🔍 Search</button>
-      <input type="file" id="rmOpenFile" accept=".gpx,application/gpx+xml" style="display:none;" /><button type="button" id="rmOpenBtn" title="Open a GPX file to change it: its route becomes points you can drag, with the original shown as a dashed line underneath, and its start and moving time filled in">📂 Open a GPX to edit</button>
+      <input type="file" id="rmOpenFile" accept=".gpx,application/gpx+xml" multiple style="display:none;" /><button type="button" id="rmOpenBtn" title="Open a GPX file to change it: its route becomes points you can drag, with the original shown as a dashed line underneath, and its start and moving time filled in. Choose several to see them all on the map, each in its own colour, in time order, with the gaps between them: the earliest opens to edit">📂 Open GPX file(s) to edit</button>
       <input type="file" id="rmGuideFile" accept=".gpx,application/gpx+xml" style="display:none;" /><button type="button" id="rmGuideBtn" title="Show a GPX file on the map as a faint dashed line, to follow or to use as the route">〰 Show a GPX underneath</button>
       <button type="button" id="rmGuideUse" style="display:none;" title="Copies the dashed route into points you can edit, with fewer points along straight stretches">✏️ Use it as the route</button>
     </form>
     <p class="vx-error" id="rmError" style="margin:0 0 6px;"></p>
     <div id="rmMap"></div>
+    <div id="rmRoutes" hidden></div>
+    <input type="file" id="rmAddFiles" accept=".gpx,application/gpx+xml" multiple style="display:none;" />
     <div class="vx-inline" style="margin-top:6px;flex-wrap:wrap;">
       <button type="button" id="rmRemove" disabled title="Remove the selected point (or double-click a point)">🗑 Remove point</button>
       <button type="button" id="rmUndo" disabled title="Undo the last change (Ctrl+Z)">↶ Undo</button>
@@ -2527,6 +2602,77 @@
 </div>
 
 <!-- Libraries: Three.js, Leaflet, JSZip -->
+<button id="postBtn" hidden aria-hidden="true"></button>
+<!-- Share as a post: a ready-to-share picture of a route or a set of photos -->
+<div class="modal-backdrop" id="postModal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+  <div class="modal wide post-modal vx-resizable">
+    <button type="button" id="postMaxBtn" class="vx-max-btn" title="Make this window fill the screen (or drag its bottom-right corner to resize it)" aria-label="Make this window bigger">⤢</button>
+    <button type="button" id="postXBtn" class="win-x" title="Close" aria-label="Close">✕</button>
+    <h2 id="postTitle">🖼 Share as a post</h2>
+    <p class="vx-note" style="margin-top:0;">Makes a picture to share on Facebook or elsewhere: the route on a map, up to three pictures from it, the main facts, and your caption. It's made here on your device and saved to it; nothing is sent anywhere.</p>
+    <div class="post-wrap">
+      <div class="post-form">
+        <label for="postSrc">What to share</label>
+        <div class="post-srcrow"><select id="postSrc"></select><button id="postGpxBtn" title="Draw the route from one or more GPX files. Choose several for a route recorded in parts: they're joined in time order.">📂 GPX files…</button></div>
+        <p class="vx-note" id="postGpxNote" style="margin:2px 0 0;"></p>
+        <div class="post-two">
+          <div><label for="postName">Title</label><input type="text" id="postName" maxlength="80" /></div>
+          <div><label for="postPlace">Place (optional)</label><input type="text" id="postPlace" maxlength="60" placeholder="e.g. Brighton seafront" /></div>
+        </div>
+        <div class="post-opts">
+          <div><label>Size</label>
+            <div class="post-pills" role="group" aria-label="Size"><button data-psize="portrait" class="on">Portrait 4:5</button><button data-psize="square">Square 1:1</button><button data-psize="wide">Wide 1.91:1</button></div></div>
+          <div><label>Map</label>
+            <div class="post-pills" role="group" aria-label="Map"><button data-pmap="osm" class="on" title="OpenStreetMap, with its credit in the corner">Map</button><button data-pmap="sat" title="Satellite pictures from Esri, with their credit in the corner">Satellite</button><button data-pmap="plain" title="A plain drawn map, with no streets or names">Plain</button></div></div>
+        </div>
+        <label>Pictures</label>
+        <div class="post-slots" id="postSlots"></div>
+        <div class="post-tools" id="postTools">
+          <button id="postZoomOut" title="Zoom out (or scroll on the picture)">−</button><button id="postZoomIn" title="Zoom in (or scroll on the picture)">+</button><button id="postResetView" title="Back to the starting view">Reset view</button>
+          <span class="vx-note" id="postPicNote">Click a picture to choose it, then drag it to turn and tilt it, and scroll to zoom.</span>
+        </div>
+        <details class="post-adj" id="postAdj">
+          <summary>🎨 Adjust the chosen picture <span class="vx-note" id="postAdjState"></span></summary>
+          <div class="post-adj-grid">
+            <label for="postAdjB">Brightness</label><input type="range" id="postAdjB" min="-50" max="50" step="1" value="0" /><output id="postAdjBv">0</output>
+            <label for="postAdjC">Contrast</label><input type="range" id="postAdjC" min="-50" max="50" step="1" value="0" /><output id="postAdjCv">0</output>
+            <label for="postAdjS">Saturation</label><input type="range" id="postAdjS" min="-100" max="100" step="1" value="0" /><output id="postAdjSv">0</output>
+            <label for="postAdjH">Hue</label><input type="range" id="postAdjH" min="-180" max="180" step="1" value="0" /><output id="postAdjHv">0°</output>
+            <label for="postAdjSh">Sharpness</label><input type="range" id="postAdjSh" min="0" max="100" step="1" value="0" /><output id="postAdjShv">0</output>
+          </div>
+          <div class="post-tools"><button id="postAdjAll" title="Give all three pictures these settings">Use on all pictures</button><button id="postAdjReset" title="Put this picture's colours back as they were">Reset</button><span class="vx-note">Double-click a slider to put it back to 0. Your files aren't changed.</span></div>
+        </details>
+        <div class="post-vid" id="postVidPanel" hidden>
+          <div class="post-vidhead"><span id="postVidNames"></span><button id="postVidClear" title="Forget the video(s)">✕</button></div>
+          <input type="range" id="postScrub" min="0" max="1000" step="1" value="0" aria-label="Position in the video" />
+          <div class="post-vidtime"><button id="postStepBack" title="1 second back">◀ 1 s</button><span id="postVidTime"></span><button id="postStepFwd" title="1 second on">1 s ▶</button></div>
+          <p class="vx-note" style="margin:2px 0 0;">Slide to the moment you want for the chosen picture (outlined). It is taken from the video here; nothing is uploaded.</p>
+        </div>
+        <div class="post-pic-btns"><button id="postVidBtn" title="Choose the route's 360° video, or several if it was recorded in parts: you can then slide through them to pick each picture">🎞 Choose video(s)…</button><button id="postPicsBtn" title="Choose up to three pictures from your device: 360° pictures, screenshots, or ordinary photos">🖼 Choose pictures…</button></div>
+        <label for="postCaption">Caption</label>
+        <textarea id="postCaption" rows="3" maxlength="300"></textarea>
+        <div class="post-checks">
+          <label><input type="checkbox" id="postShowDist" checked /> Distance</label>
+          <label><input type="checkbox" id="postShowTime" checked /> <span id="postTimeLabel">Duration</span></label>
+          <label><input type="checkbox" id="postShowDate" checked /> Date</label>
+        </div>
+      </div>
+      <div class="post-preview">
+        <canvas id="postCanvas" width="1080" height="1350"></canvas>
+        <div class="vx-note" id="postSizeNote"></div>
+        <div class="vx-note" id="postMapMsg"></div>
+      </div>
+    </div>
+    <input type="file" id="postPicInput" accept="image/*" multiple hidden />
+    <input type="file" id="postOneInput" accept="image/*" hidden />
+    <input type="file" id="postVidInput" accept="video/*,.mp4,.mov" multiple hidden />
+    <input type="file" id="postGpxInput" accept=".gpx,application/gpx+xml" multiple hidden />
+    <div class="modal-footer"><span class="vx-note busy-watch" id="postMsg"></span>
+      <span class="vx-buttons"><button id="postCopy" title="Copies the caption’s words, so you can paste them into the text of your social media post, above the picture. Words typed into a post can be searched, translated and read aloud, and you can add a clickable Google Maps link after them.">Copy caption to clipboard</button><button class="primary" id="postSave">⬇ Download image (PNG)</button></span>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -2543,7 +2689,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "5.22", F360_VERSION_DATE = "30 December 2026";
+const F360_VERSION = "5.27", F360_VERSION_DATE = "30 December 2026";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -12469,7 +12615,7 @@ ${pts}
     el.setSelectionRange(el.value.length, el.value.length);
   });
   $("rmReverse").addEventListener("click", () => { if (rm.pts.length < 2) return; rmSnap(); rm.pts.reverse(); rm.sel = -1; rmDraw(); rmChanged(); });
-  $("rmClear").addEventListener("click", () => { if (!rm.pts.length) return; rmSnap(); rm.pts = []; rm.sel = -1; rmDraw(); rmChanged(); });
+  $("rmClear").addEventListener("click", () => { if (!rm.pts.length) return; rmSnap(); rm.pts = []; rm.sel = -1; rm.editing = null; rmDraw(); rmChanged(); rmRoutesList(); });
   $("rmLen").addEventListener("change", () => {
     const sec = rmParseHms($("rmLen").value);
     if (!(sec >= 1)) { $("rmError").textContent = `“${$("rmLen").value}” isn't a moving time Forward360 can read: type it as hh:mm:ss, for example 01:25:30.`; rmInfo(); return; }
@@ -12518,13 +12664,13 @@ ${pts}
   });
   $("rmGuideBtn").addEventListener("click", () => $("rmGuideFile").click());
   // Show a GPX underneath (asRoute false), or open it to edit: shown underneath too, and copied into editable points
-  async function rmLoadGpx(f, asRoute) {
+  async function rmLoadGpx(f, asRoute, keepView, noAsk) {
     $("rmError").textContent = "";
     try {
       const pts = rmReadGpx(await f.text());
       rm.guide = pts;
       rm.guideLine.setLatLngs(pts.map(q => [q.lat, q.lon]));
-      rm.map.fitBounds(rm.guideLine.getBounds(), { padding: [30, 30], maxZoom: 18 });
+      if (!keepView) rm.map.fitBounds(rm.guideLine.getBounds(), { padding: [30, 30], maxZoom: 18 });
       $("rmGuideUse").style.display = "";
       const ts = pts.map(q => q.t).filter(isFinite);
       const notes = [`Showing ${f.name} as a dashed line (${pts.length.toLocaleString("en-GB")} points, ${rmFmtDist(rmDist(pts))}).`];
@@ -12536,17 +12682,113 @@ ${pts}
       } else notes.push("It has no times, so set the start and moving time below.");
       if (asRoute || !$("rmName").value || $("rmName").value === "route") $("rmName").value = f.name.replace(/\.gpx$/i, "") + (asRoute ? "_edited" : "_fixed");
       if (asRoute) {
-        if (rm.pts.length && !confirm(`Replace the route you've drawn with ${f.name}?`)) return;
+        if (rm.pts.length && !noAsk && !confirm(`Replace the route you've drawn with ${f.name}?`)) return false;
+        rm.editing = f.name;
         rmUseGuide();
         notes[0] = `Opened ${f.name} to edit: ${rm.pts.length} points to drag (fewer along straight stretches, from ${pts.length.toLocaleString("en-GB")}), with the original as a dashed line underneath.`;
         notes.push("Saving makes a new file at a steady pace over the moving time; the original file isn't changed.");
       }
       $("rmInfo").textContent = notes.join(" ");
       setTimeout(rmChanged, 2500);
-    } catch (err) { $("rmError").textContent = err.message; }
+      rmRoutesList();
+      return true;
+    } catch (err) { $("rmError").textContent = err.message; return false; }
   }
+  // ---- Several GPX files at once: each in its own colour, in time order, with the gaps between them ----
+  const RM_COLOURS = ["#2563eb", "#16a34a", "#db2777", "#7c3aed", "#0891b2", "#ca8a04", "#dc2626", "#4f46e5", "#059669", "#c026d3"];
+  rm.multi = [];
+  async function rmReadMany(files) {
+    const list = [], bad = [];
+    for (const f of files) {
+      try { const pts = rmReadGpx(await f.text()), ts = pts.map(q => q.t).filter(isFinite);
+        list.push({ file: f, name: f.name, pts, t0: ts.length ? Math.min(...ts) : NaN, t1: ts.length ? Math.max(...ts) : NaN, dist: rmDist(pts) }); }
+      catch (_) { bad.push(f.name); }
+    }
+    return { list, bad };
+  }
+  function rmSortMulti() {
+    rm.multi.sort((a, b) => isFinite(a.t0) && isFinite(b.t0) ? a.t0 - b.t0 : isFinite(a.t0) ? -1 : isFinite(b.t0) ? 1 : a.name.localeCompare(b.name, undefined, { numeric: true }));
+    rm.multi.forEach((r, i) => { r.colour = RM_COLOURS[i % RM_COLOURS.length]; });
+  }
+  function rmDrawMulti() {
+    if (!rm.multiLayer) {
+      rm.map.createPane("rmMulti"); rm.map.getPane("rmMulti").style.zIndex = 390; // under the route being edited
+      rm.multiLayer = L.layerGroup().addTo(rm.map);
+    }
+    rm.multiLayer.clearLayers();
+    rm.multi.forEach(r => {
+      const ll = r.pts.map(q => [q.lat, q.lon]), o = { pane: "rmMulti", interactive: false };
+      L.polyline(ll, { ...o, color: "#fff", weight: 8, opacity: 0.7 }).addTo(rm.multiLayer);
+      L.polyline(ll, { ...o, color: r.colour, weight: 4.5, opacity: 1 }).addTo(rm.multiLayer);
+      // The ends keep the same size at any zoom, so a short route can still be found on a zoomed-out map
+      L.circleMarker(ll[ll.length - 1], { ...o, radius: 6, color: r.colour, weight: 3, fillColor: "#fff", fillOpacity: 1 }).addTo(rm.multiLayer);
+      L.circleMarker(ll[0], { ...o, radius: 7, color: "#fff", weight: 2, fillColor: r.colour, fillOpacity: 1 }).addTo(rm.multiLayer);
+    });
+  }
+  function rmFitMulti() {
+    if (!rm.multi.length) return;
+    rm.map.fitBounds(L.latLngBounds(rm.multi.flatMap(r => r.pts.map(q => [q.lat, q.lon]))), { padding: [30, 30], maxZoom: 18 });
+  }
+  const rmClock = t => new Date(t * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const rmShortDur = s => { s = Math.round(Math.abs(s)); return s < 60 ? `${s} s` : s < 3600 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${Math.floor(s / 3600)} h ${Math.round(s % 3600 / 60)} min`; };
+  function rmRoutesList() {
+    const box = $("rmRoutes");
+    box.hidden = !rm.multi.length;
+    if (!rm.multi.length) { box.innerHTML = ""; return; }
+    const total = rm.multi.reduce((a, r) => a + r.dist, 0);
+    let html = `<div class="rm-rhead"><span>${rm.multi.length} GPX file${rm.multi.length === 1 ? "" : "s"} in time order · ${rmFmtDist(total)} in all. Click a name to zoom to it.</span>`
+      + `<button type="button" data-rmall title="Zoom out to show every route">🔍 Show all</button><button type="button" data-rmadd title="Add more GPX files to the map">＋ Add GPX files</button><button type="button" data-rmclear title="Take these routes off the map (the route you're editing stays)">✕ Clear</button></div>`;
+    rm.multi.forEach((r, i) => {
+      if (i > 0) { // the gap from the end of the one before
+        const p = rm.multi[i - 1], a = p.pts[p.pts.length - 1], b = r.pts[0], d = haversine(a.lat, a.lon, b.lat, b.lon);
+        const dt = isFinite(p.t1) && isFinite(r.t0) ? r.t0 - p.t1 : NaN;
+        const warn = dt < 0 || dt > 120 || d > 200;
+        const tt = isNaN(dt) ? "times not known" : dt < 0 ? `⚠ overlaps by ${rmShortDur(dt)}` : `${dt > 120 ? "⚠ " : ""}${rmShortDur(dt)} later`;
+        html += `<div class="rm-gap${warn ? " warn" : ""}">↓ gap: ${tt}, ${d > 200 ? "⚠ " : ""}${rmFmtDist(d)} apart</div>`;
+      }
+      const when = isFinite(r.t0) ? `${rmClock(r.t0)} to ${rmClock(r.t1)} (${rmShortDur(r.t1 - r.t0)})` : "no times";
+      html += `<div class="rm-route${rm.editing === r.name ? " editing" : ""}"><span class="rm-rname" data-rmzoom="${i}" style="border-bottom:3px solid ${r.colour}" title="Zoom to this route">${escapeHtml(r.name)}</span>`
+        + `<span class="rm-rfacts">${rmFmtDist(r.dist)} · ${when}</span>`
+        + `<button type="button" data-rmedit="${i}" title="Edit this route instead (the orange line)">✏️ Edit</button><button type="button" data-rmdrop="${i}" title="Take this route off the map">✕</button></div>`;
+    });
+    box.innerHTML = html;
+  }
+  async function rmAddMany(files, openFirst) {
+    $("rmError").textContent = "";
+    const { list, bad } = await rmReadMany(files);
+    const have = new Set(rm.multi.map(r => r.name));
+    rm.multi.push(...list.filter(r => !have.has(r.name)));
+    rmSortMulti(); rmDrawMulti(); rmFitMulti();
+    if (bad.length) $("rmError").textContent = `Couldn't read: ${bad.join(", ")}.`;
+    if (openFirst && rm.multi.length) await rmLoadGpx(rm.multi[0].file, true, true);
+    rmRoutesList();
+  }
+  $("rmRoutes").addEventListener("click", async e => {
+    const b = e.target.closest("[data-rmzoom],[data-rmedit],[data-rmdrop],[data-rmall],[data-rmadd],[data-rmclear]");
+    if (!b) return;
+    const d = b.dataset;
+    if (d.rmall !== undefined) rmFitMulti();
+    else if (d.rmadd !== undefined) $("rmAddFiles").click();
+    else if (d.rmclear !== undefined) { rm.multi = []; rmDrawMulti(); rmRoutesList(); }
+    else if (d.rmzoom !== undefined) { const r = rm.multi[+d.rmzoom]; rm.map.fitBounds(L.latLngBounds(r.pts.map(q => [q.lat, q.lon])), { padding: [30, 30], maxZoom: 18 }); }
+    else if (d.rmdrop !== undefined) { rm.multi.splice(+d.rmdrop, 1); rmSortMulti(); rmDrawMulti(); rmRoutesList(); }
+    else if (d.rmedit !== undefined) {
+      const r = rm.multi[+d.rmedit];
+      if (rm.editing === r.name) return;
+      if (rm.pts.length && !confirm(`Edit ${r.name} instead? Changes to the route you're editing now are lost unless you've saved it.`)) return;
+      await rmLoadGpx(r.file, true, false, true);
+    }
+  });
+  $("rmAddFiles").addEventListener("change", () => { const fs = [...$("rmAddFiles").files]; $("rmAddFiles").value = ""; if (fs.length) rmAddMany(fs, false); });
   $("rmGuideFile").addEventListener("change", () => { const f = $("rmGuideFile").files[0]; $("rmGuideFile").value = ""; if (f) rmLoadGpx(f, false); });
-  $("rmOpenFile").addEventListener("change", () => { const f = $("rmOpenFile").files[0]; $("rmOpenFile").value = ""; if (f) rmLoadGpx(f, true); });
+  $("rmOpenFile").addEventListener("change", async () => {
+    const fs = [...$("rmOpenFile").files]; $("rmOpenFile").value = "";
+    if (!fs.length) return;
+    if (fs.length === 1) { if (await rmLoadGpx(fs[0], true) && rm.multi.length && !rm.multi.some(r => r.name === fs[0].name)) { rm.multi = []; rmDrawMulti(); rmRoutesList(); } return; }
+    if (rm.pts.length && !confirm(`Open these ${fs.length} GPX files? The route you've drawn is replaced by the earliest of them.`)) return;
+    rm.multi = [];
+    await rmAddMany(fs, true);
+  });
   $("rmOpenBtn").addEventListener("click", () => $("rmOpenFile").click());
   $("rmGuideUse").addEventListener("click", () => {
     if (!rm.guide) return;
@@ -12677,7 +12919,7 @@ ${pts}
         <td>${it.distance ? `${(it.distance / 1000).toFixed(2)} km` : it.estDistance ? `<span title="The route's length as Forward360 made it. Google gives its own figure once it has processed the video.">≈ ${(it.estDistance / 1000).toFixed(2)} km</span>` : "–"}</td>
         <td><span class="gsv-status ${cls}" title="${escapeHtml(why)}">${escapeHtml(label)}</span>${why && (st === "FAILED" || st === "REJECTED") ? `<div class="gsq-id" style="max-width:240px;white-space:normal;">${escapeHtml(why)}</div>` : ""}${gsqRetryBtn(it, st)}</td>
         <td>${it.views !== null && it.views !== undefined && st === "PROCESSED" ? it.views.toLocaleString() : "–"}</td>
-        <td>${ml ? `<a class="gsv-link" href="${escapeHtml(ml.href)}" target="_blank" rel="noopener" title="${escapeHtml(ml.title)}">${ml.label}</a>` : ""}</td>
+        <td>${ml ? `<a class="gsv-link" href="${escapeHtml(ml.href)}" target="_blank" rel="noopener" title="${escapeHtml(ml.title)}">${ml.label}</a>` : ""}${it.track && it.track.length > 1 && window.f360Post ? `<button class="gsq-post" data-id="${escapeHtml(it.id)}" style="display:block;margin-top:4px;" title="Make a picture of this blue line to share on Facebook or elsewhere">🖼 Post</button>` : ""}</td>
       </tr>`;
     }).join("");
     $("gsqRows").querySelectorAll(".gsq-retry").forEach(b => b.addEventListener("click", () => {
@@ -12685,6 +12927,12 @@ ${pts}
       if (!r) return;
       gsvClose();
       window.f360Blue.reopen({ key: r.prepKey, orig: !r.orig && !r.timelapse, name: r.video || r.name });
+    }));
+    $("gsqRows").querySelectorAll(".gsq-post").forEach(b => b.addEventListener("click", () => {
+      const it = gsq.shown.find(x => x.id === b.dataset.id);
+      if (!it) return;
+      gsvClose();
+      window.f360Post.open({ id: it.id, name: it.filename || it.name, track: it.track, distance: it.distance || it.estDistance, captured: it.captured });
     }));
     $("gsqRows").querySelectorAll(".gsq-photos").forEach(b => b.addEventListener("click", () => {
       const r = window.f360Seq.seqRecords().find(x => x.id === b.dataset.id);
@@ -13448,6 +13696,780 @@ ${pts}
   $("publishGsvBtn").addEventListener("click", () => gsvOpen("publish"));
   $("myGsvBtn").addEventListener("click", () => gsvOpen("photos"));
 
+})();
+</script>
+<script>
+// ---- Share as a post: a ready-to-share picture of a blue line or a set of photos (v5.24) ----
+// Kept in its own block so it can be taken out cleanly: this script, the #postModal window, its CSS,
+// the ☰ menu item, the hidden #postBtn, the 🖼 Post button in the blue line list, and its guide entry.
+(() => {
+  const $ = id => document.getElementById(id);
+  const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  const SIZES = {
+    portrait: [1080, 1350, "Portrait 4:5, 1080 × 1350: the biggest in the Facebook feed"],
+    square: [1080, 1080, "Square 1:1, 1080 × 1080: suits Facebook and Instagram"],
+    wide: [1200, 630, "Wide 1.91:1, 1200 × 630: the shape of a shared link, and suits X and LinkedIn"]
+  };
+  const LAYERS = {
+    osm: { url: (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`, credit: "© OpenStreetMap contributors", maxZ: 19.4, tint: 0.10 },
+    sat: { url: (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`, credit: "Imagery: Esri, Maxar, Earthstar Geographics", maxZ: 18.6, tint: 0 }
+  };
+  const BADGE = { blue: ["Blue line", "#60a5fa"], photos: ["360° photos", "#f97316"], tour: ["Virtual tour", "#22c55e"] };
+  const FOV0 = 100, FOVMIN = 30, FOVMAX = 120;
+  const post = { src: null, sources: [], size: "portrait", layer: "osm", slots: [null, null, null], sel: 0, tiles: null,
+                 captionEdited: false, nameEdited: false, videos: [], total: 0, gpxSrc: null };
+  try { const pr = JSON.parse(localStorage.getItem("forward360.postPrefs") || "{}"); if (SIZES[pr.size]) post.size = pr.size; if (pr.layer === "plain" || LAYERS[pr.layer]) post.layer = pr.layer; } catch (_) {}
+  const savePrefs = () => { try { localStorage.setItem("forward360.postPrefs", JSON.stringify({ size: post.size, layer: post.layer })); } catch (_) {} };
+  const out = document.createElement("canvas");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const hav = (a, b, c, d) => { const R = 6371000, r = x => x * Math.PI / 180, dA = r(c - a), dB = r(d - b);
+    const h = Math.sin(dA / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dB / 2) ** 2; return R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h))); };
+  const pathLen = P => { let d = 0; for (let i = 1; i < P.length; i++) d += hav(P[i - 1][0], P[i - 1][1], P[i][0], P[i][1]); return d; };
+  const fmtDist = m => m < 1000 ? `${Math.round(m)} m` : m < 100000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m / 1000)} km`;
+  const fmtDur = s => { s = Math.round(s); if (s < 60) return `${s} s`; const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
+    return h ? `${h} h${m ? ` ${m} min` : ""}` : `${m} min`; };
+  const fmtClock = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
+    return (h ? `${h}:${String(m).padStart(2, "0")}` : `${m}`) + `:${String(x).padStart(2, "0")}`; };
+  const fmtDate = d => d && !isNaN(d) ? d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+  const exifDate = s => { const m = /^(\d{4}):(\d\d):(\d\d)[ T](\d\d):(\d\d):(\d\d)/.exec(s || ""); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : null; };
+  const baseName = s => String(s || "").replace(/\.[A-Za-z0-9]{2,4}$/, "").replace(/[_]+/g, " ").trim();
+  const natural = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true });
+
+  // ---- What can be shared ----
+  function photoSource() {
+    if (typeof state === "undefined") return null;
+    const list = state.photos.filter(p => !p.skip && typeof p.lat === "number" && typeof p.lon === "number" && !isNaN(p.lat) && !isNaN(p.lon));
+    if (!list.length) return null;
+    const pkey = p => `${p.name}|${p.file && p.file.size ? p.file.size : ""}`; // as the app keys tour links
+    const idx = new Map(list.map((p, i) => [pkey(p), i])), links = [];
+    list.forEach((p, i) => (p.tour || []).forEach(k => { const j = idx.get(k); if (j !== undefined && j > i) links.push([i, j]); }));
+    const tour = links.length > 0, pts = list.map(p => [p.lat, p.lon]);
+    const times = list.map(p => exifDate(p.exifExtra && p.exifExtra.dateTimeOriginal)).filter(Boolean).sort((a, b) => a - b);
+    return { id: "photos", kind: tour ? "tour" : "photos", photos: list, links, segments: [pts],
+             label: `The photos on the map (${list.length})${tour ? ": virtual tour" : ""}`,
+             name: "", distance: tour ? null : pathLen(pts), seconds: !tour && times.length > 1 ? (times[times.length - 1] - times[0]) / 1000 : null,
+             count: list.length, date: times[0] || null };
+  }
+  function recordSource(r) {
+    const name = baseName(r.video || r.name || r.filename) || "Blue line";
+    const date = r.captured ? new Date(r.captured) : null;
+    return { id: "seq:" + r.id, kind: "blue", segments: [r.track], name, label: `🎞 ${name}${date && !isNaN(date) ? ` (${fmtDate(date)})` : ""}`,
+             distance: r.distance || (r.track ? pathLen(r.track) : null), seconds: r.seconds || null, date, videoName: r.video || r.name || "" };
+  }
+  function gatherSources(extra) {
+    const list = [], seen = new Set(), ps = photoSource();
+    if (post.gpxSrc) list.push(post.gpxSrc);
+    if (ps) list.push(ps);
+    const add = r => { if (!r || !r.id || seen.has(r.id) || !r.track || r.track.length < 2) return; seen.add(r.id); list.push(recordSource(r)); };
+    let recs = [];
+    try { recs = window.f360Seq ? window.f360Seq.seqRecords() : []; } catch (_) {}
+    if (extra) { const own = recs.find(r => r.id === extra.id); add({ ...extra, ...(own || {}), track: (own && own.track) || extra.track, distance: extra.distance || (own && own.distance), captured: extra.captured || (own && own.captured) }); }
+    recs.forEach(add);
+    return list;
+  }
+
+  // ---- A route from one or more GPX files, joined in time order ----
+  function readGpx(text, name) {
+    const doc = new DOMParser().parseFromString(text, "application/xml");
+    let nodes = [...doc.getElementsByTagNameNS("*", "trkpt")];
+    if (!nodes.length) nodes = [...doc.getElementsByTagNameNS("*", "rtept")];
+    const pts = nodes.map(n => { const t = n.getElementsByTagNameNS("*", "time")[0];
+      return [parseFloat(n.getAttribute("lat")), parseFloat(n.getAttribute("lon")), t ? Date.parse(t.textContent.trim()) : NaN]; })
+      .filter(q => isFinite(q[0]) && isFinite(q[1]));
+    if (pts.length < 2) throw new Error(`${name} has no route in it.`);
+    const tt = pts.map(q => q[2]).filter(isFinite);
+    return { name, pts: pts.map(q => [q[0], q[1]]), t0: tt.length ? Math.min(...tt) : null, t1: tt.length ? Math.max(...tt) : null };
+  }
+  async function gpxFromFiles(files) {
+    const parts = [], bad = [];
+    for (const f of files) { try { parts.push(readGpx(await f.text(), f.name)); } catch (e) { bad.push(f.name); } }
+    if (!parts.length) throw new Error("No route could be read from the GPX file(s).");
+    parts.sort((a, b) => a.t0 !== null && b.t0 !== null ? a.t0 - b.t0 : a.name.localeCompare(b.name, undefined, { numeric: true }));
+    const thin = P => { const n = Math.ceil(P.length / Math.max(200, Math.round(3000 / parts.length))); return n > 1 ? P.filter((_, i) => i % n === 0 || i === P.length - 1) : P; };
+    const secs = parts.every(p => p.t0 !== null) ? parts.reduce((a, p) => a + (p.t1 - p.t0) / 1000, 0) : null;
+    const name = parts.length > 1 ? baseName(parts[0].name).replace(/[ _-]*(part|seg|segment)?[ _-]*\d+$/i, "") || baseName(parts[0].name) : baseName(parts[0].name);
+    return { src: { id: "gpx", kind: "blue", segments: parts.map(p => thin(p.pts)), name,
+                    label: `📂 Route from ${parts.length === 1 ? parts[0].name : `${parts.length} GPX files`}`,
+                    distance: parts.reduce((a, p) => a + pathLen(p.pts), 0), seconds: secs, date: parts[0].t0 !== null ? new Date(parts[0].t0) : null },
+             order: parts.map(p => p.name), bad };
+  }
+
+  // ---- Pictures. A 360° picture is shown as a flat view you can turn, tilt and zoom; any other picture is cropped to fit ----
+  const MAXW = 3072;
+  function toCanvas(img, w, h, maxw = MAXW) {
+    const sc = Math.min(1, maxw / w), c = document.createElement("canvas");
+    c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  }
+  function makeSlot(canvas, opts = {}) {
+    const is360 = Math.abs(canvas.width / canvas.height - 2) < 0.04;
+    const s = { canvas, is360, data: null, yaw: opts.yaw || 0, pitch: opts.pitch || 0, fov: opts.fov || FOV0, zoom: opts.zoom || 1, ox: opts.ox || 0, oy: opts.oy || 0,
+                photoIdx: opts.photoIdx ?? null, g: opts.g ?? null, cache: new Map() };
+    s.home = { yaw: s.yaw, pitch: s.pitch };
+    return s;
+  }
+  const keepView = (s, old) => { if (old) { s.yaw = old.yaw; s.pitch = old.pitch; s.fov = old.fov; s.zoom = old.zoom; s.ox = old.ox; s.oy = old.oy; s.home = old.home; s.adj = old.adj; } return s; };
+  const loadImage = url => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("This picture couldn't be read.")); im.src = url; });
+  async function slotFromPhoto(i) {
+    const p = post.src.photos[i];
+    const im = await loadImage(p.url);
+    return makeSlot(toCanvas(im, im.naturalWidth, im.naturalHeight), { yaw: -(p.yawOffset || 0), pitch: p.viewPitch || 0, photoIdx: i });
+  }
+  async function slotFromFile(file) {
+    const url = URL.createObjectURL(file);
+    try { const im = await loadImage(url); return makeSlot(toCanvas(im, im.naturalWidth, im.naturalHeight)); }
+    finally { URL.revokeObjectURL(url); }
+  }
+  // A flat view of a 360° picture, looking towards yaw (degrees from the picture's centre) and pitch, fov degrees across
+  function flatView(s, w, h) {
+    w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h));
+    const key = `${w}x${h}|${s.yaw.toFixed(1)}|${s.pitch.toFixed(1)}|${s.fov.toFixed(1)}`;
+    if (s.cache.has(key)) return s.cache.get(key);
+    if (!s.data) s.data = s.canvas.getContext("2d").getImageData(0, 0, s.canvas.width, s.canvas.height);
+    const W = s.canvas.width, H = s.canvas.height, src = s.data.data;
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const ctx = c.getContext("2d"), img = ctx.createImageData(w, h), d = img.data;
+    const f = (w / 2) / Math.tan((s.fov * Math.PI / 180) / 2);
+    const yaw = s.yaw * Math.PI / 180, pit = s.pitch * Math.PI / 180, cp = Math.cos(pit), sp = Math.sin(pit);
+    const SS = [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      let r = 0, g = 0, b = 0;
+      for (const [ox, oy] of SS) {
+        const dx = x + ox - w / 2, dy = -(y + oy - h / 2);
+        const y1 = dy * cp + f * sp, z1 = -dy * sp + f * cp; // tilt up or down
+        const lon = Math.atan2(dx, z1) + yaw, lat = Math.atan2(y1, Math.hypot(dx, z1));
+        let u = Math.floor(((lon / (2 * Math.PI) + 0.5) % 1 + 1) % 1 * W), v = Math.floor((0.5 - lat / Math.PI) * H);
+        if (u >= W) u = W - 1; if (v < 0) v = 0; if (v >= H) v = H - 1;
+        const k = (v * W + u) * 4; r += src[k]; g += src[k + 1]; b += src[k + 2];
+      }
+      const o = (y * w + x) * 4; d[o] = r / 4; d[o + 1] = g / 4; d[o + 2] = b / 4; d[o + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    if (s.cache.size > 6) s.cache.delete(s.cache.keys().next().value);
+    s.cache.set(key, c);
+    return c;
+  }
+  const ADJ0 = { b: 0, c: 0, s: 0, h: 0, sh: 0 };
+  const adjOn = a => a && (a.b || a.c || a.s || a.h || a.sh);
+  function drawPicture(ctx, s, x, y, w, h) {
+    w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h));
+    let base;
+    if (s.is360) base = flatView(s, w, h);
+    else {
+      const c = s.canvas, sc = Math.max(w / c.width, h / c.height) * s.zoom, sw = w / sc, sh = h / sc;
+      const cx = c.width / 2 + s.ox * (c.width - sw) / 2, cy = c.height / 2 + s.oy * (c.height - sh) / 2;
+      base = document.createElement("canvas"); base.width = w; base.height = h;
+      base.getContext("2d").drawImage(c, cx - sw / 2, cy - sh / 2, sw, sh, 0, 0, w, h);
+    }
+    ctx.drawImage(adjOn(s.adj) ? adjusted(base, s.adj) : base, x, y, w, h);
+  }
+  // Brightness, contrast, saturation and hue as one colour matrix, then sharpening (an unsharp mask)
+  function adjusted(src, a) {
+    const w = src.width, h = src.height, c = document.createElement("canvas"); c.width = w; c.height = h;
+    const ctx = c.getContext("2d"); ctx.drawImage(src, 0, 0);
+    const img = ctx.getImageData(0, 0, w, h), d = img.data;
+    const hr = a.h * Math.PI / 180, co = Math.cos(hr), si = Math.sin(hr), S = 1 + a.s / 100;
+    const H = [0.213 + co * 0.787 - si * 0.213, 0.715 - co * 0.715 - si * 0.715, 0.072 - co * 0.072 + si * 0.928,
+               0.213 - co * 0.213 + si * 0.143, 0.715 + co * 0.285 + si * 0.140, 0.072 - co * 0.072 - si * 0.283,
+               0.213 - co * 0.213 - si * 0.787, 0.715 - co * 0.715 + si * 0.715, 0.072 + co * 0.928 + si * 0.072];
+    const L = [0.2126, 0.7152, 0.0722], Sm = [];
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) Sm.push((1 - S) * L[k] + (r === k ? S : 0));
+    const M = [];
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) M.push(Sm[r * 3] * H[k] + Sm[r * 3 + 1] * H[3 + k] + Sm[r * 3 + 2] * H[6 + k]);
+    const C = a.c >= 0 ? 1 + a.c / 50 : 1 + a.c / 100, B = a.b * 2.2;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      d[i] = (M[0] * r + M[1] * g + M[2] * b - 128) * C + 128 + B;
+      d[i + 1] = (M[3] * r + M[4] * g + M[5] * b - 128) * C + 128 + B;
+      d[i + 2] = (M[6] * r + M[7] * g + M[8] * b - 128) * C + 128 + B;
+    }
+    if (a.sh) {
+      const k = a.sh / 100 * 1.2, o = new Uint8ClampedArray(d), row = w * 4;
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+        const i = y * row + x * 4;
+        for (let ch = 0; ch < 3; ch++) {
+          const p = i + ch, blur = (o[p - 4] + o[p + 4] + o[p - row] + o[p + row]) / 4;
+          d[p] = o[p] + (o[p] - blur) * k;
+        }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c;
+  }
+
+  // ---- Videos: one or more, played end to end as one timeline, read here only ----
+  function wait(v, ev, ms) {
+    return new Promise((res, rej) => { const t = setTimeout(() => { off(); rej(new Error("timeout")); }, ms);
+      const ok = () => { off(); res(); }, bad = () => { off(); rej(new Error("error")); };
+      const off = () => { clearTimeout(t); v.removeEventListener(ev, ok); v.removeEventListener("error", bad); };
+      v.addEventListener(ev, ok); v.addEventListener("error", bad); });
+  }
+  async function openVideo(file) {
+    const v = document.createElement("video"), url = URL.createObjectURL(file);
+    v.muted = true; v.preload = "auto"; v.playsInline = true; v.src = url;
+    try { await wait(v, "loadeddata", 20000); } catch (_) { URL.revokeObjectURL(url); return null; }
+    if (!v.videoWidth || !isFinite(v.duration)) { URL.revokeObjectURL(url); return null; }
+    return { name: file.name, url, el: v, dur: v.duration, queue: Promise.resolve() };
+  }
+  function clearVideos() {
+    post.videos.forEach(x => { x.el.removeAttribute("src"); x.el.load(); URL.revokeObjectURL(x.url); });
+    post.videos = []; post.total = 0;
+    post.slots.forEach(s => { if (s) s.g = null; });
+    $("postVidPanel").hidden = true;
+  }
+  const where = g => { let a = 0; for (let i = 0; i < post.videos.length; i++) { const d = post.videos[i].dur; if (g < a + d || i === post.videos.length - 1) return { vi: i, t: Math.max(0, Math.min(d - 0.05, g - a)) }; a += d; } return null; };
+  // One frame, as a canvas. Each video does one seek at a time.
+  function grab(g, maxw) {
+    const p = where(g); if (!p) return Promise.reject(new Error("no video"));
+    const V = post.videos[p.vi];
+    const job = V.queue.then(async () => {
+      if (Math.abs(V.el.currentTime - p.t) > 0.01) { V.el.currentTime = p.t; await wait(V.el, "seeked", 20000); }
+      const c = toCanvas(V.el, V.el.videoWidth, V.el.videoHeight, maxw);
+      const px = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+      let lit = 0; for (let i = 0; i < px.length; i += 4 * 997) if (px[i] + px[i + 1] + px[i + 2] > 30) lit++;
+      if (!lit && !V.checked) throw new Error("blank");
+      V.checked = true;
+      return c;
+    });
+    V.queue = job.catch(() => {});
+    return job;
+  }
+  async function setFromVideo(i, g, maxw = MAXW) {
+    const c = await grab(g, maxw), old = post.slots[i] && post.slots[i].g !== null ? post.slots[i] : null;
+    post.slots[i] = keepView(makeSlot(c, { g }), old);
+    post.slots[i].g = g;
+  }
+  async function loadVideos(files) {
+    clearVideos();
+    $("postMsg").textContent = "Opening the video…";
+    const list = [];
+    for (const f of [...files].sort(natural)) { const v = await openVideo(f); if (v) list.push(v); }
+    if (!list.length) { $("postMsg").textContent = "This browser can't show the pictures in this video (often the case for H.265/HEVC video). Choose pictures instead, such as screenshots, 360° frames, or photos from the route."; return; }
+    post.videos = list; post.total = list.reduce((a, v) => a + v.dur, 0);
+    const skipped = files.length - list.length;
+    try {
+      for (const [i, f] of [[0, 0.04], [1, 0.5], [2, 0.96]]) { post.slots[i] = null; await setFromVideo(i, post.total * f); }
+      $("postMsg").textContent = skipped ? `${skipped} of the videos couldn't be read by this browser and ${skipped === 1 ? "was" : "were"} left out.` : "";
+    } catch (_) {
+      clearVideos();
+      $("postMsg").textContent = "This browser can't show the pictures in this video (often the case for H.265/HEVC video). Choose pictures instead, such as screenshots, 360° frames, or photos from the route.";
+    }
+    post.sel = 0;
+    showVideoPanel(); renderSlots(); redraw();
+  }
+  function showVideoPanel() {
+    const has = post.videos.length > 0;
+    $("postVidPanel").hidden = !has;
+    if (!has) return;
+    $("postVidNames").textContent = post.videos.length === 1 ? `🎞 ${post.videos[0].name}` : `🎞 ${post.videos.length} videos, end to end: ${post.videos.map(v => v.name).join(", ")}`;
+    $("postScrub").max = String(Math.round(post.total * 10));
+    const s = post.slots[post.sel];
+    if (s && s.g !== null) $("postScrub").value = String(Math.round(s.g * 10));
+    showTime();
+  }
+  function showTime() {
+    const p = where(+$("postScrub").value / 10);
+    if (!p) return;
+    const lab = ["Start", "Middle", "End"][post.sel];
+    $("postVidTime").textContent = `${lab} picture: ${post.videos.length > 1 ? `video ${p.vi + 1}, ` : ""}${fmtClock(p.t)} of ${fmtClock(post.videos[p.vi].dur)}`;
+  }
+  // Sliding: quick, smaller frames while moving, then a full-size one where it stops
+  let scrubBusy = false, scrubWant = null;
+  async function scrubTo(g, final) {
+    scrubWant = { g, final };
+    if (scrubBusy) return;
+    scrubBusy = true;
+    while (scrubWant) {
+      const w = scrubWant; scrubWant = null;
+      try { await setFromVideo(post.sel, w.g, w.final ? MAXW : 1280); } catch (_) {}
+      paintAll(); redraw();
+    }
+    scrubBusy = false;
+  }
+  $("postScrub").addEventListener("input", () => { showTime(); scrubTo(+$("postScrub").value / 10, false); });
+  $("postScrub").addEventListener("change", () => scrubTo(+$("postScrub").value / 10, true));
+  const step = d => { const v = Math.max(0, Math.min(+$("postScrub").max, +$("postScrub").value + d * 10)); $("postScrub").value = String(v); showTime(); scrubTo(v / 10, true); };
+  $("postStepBack").addEventListener("click", () => step(-1));
+  $("postStepFwd").addEventListener("click", () => step(1));
+  $("postVidClear").addEventListener("click", () => { clearVideos(); renderSlots(); });
+
+  // ---- The map ----
+  const merc = (lat, lon, z) => { const n = 256 * 2 ** z, s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180);
+    return [(lon + 180) / 360 * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n]; };
+  function mapView(pts, w, h, maxZ) {
+    const pad = 0.14;
+    const a = pts.map(([la, lo]) => merc(la, lo, 0));
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    a.forEach(([x, y]) => { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; });
+    const spanX = Math.max(maxX - minX, 1e-9), spanY = Math.max(maxY - minY, 1e-9);
+    let zf = Math.log2(Math.min(w * (1 - 2 * pad) / spanX, h * (1 - 2 * pad) / spanY));
+    zf = Math.max(2, Math.min(maxZ, zf));
+    const z = Math.max(2, Math.min(19, Math.round(zf))), s = 2 ** (zf - z);
+    return { z, s, cx: (minX + maxX) / 2 * 2 ** z, cy: (minY + maxY) / 2 * 2 ** z, w, h };
+  }
+  function tileList(v) {
+    const halfW = v.w / 2 / v.s, halfH = v.h / 2 / v.s, n = 2 ** v.z, list = [];
+    for (let ty = Math.floor((v.cy - halfH) / 256); ty <= Math.floor((v.cy + halfH) / 256); ty++)
+      for (let tx = Math.floor((v.cx - halfW) / 256); tx <= Math.floor((v.cx + halfW) / 256); tx++)
+        if (ty >= 0 && ty < n) list.push({ tx, ty, x: ((tx % n) + n) % n });
+    return list;
+  }
+  const tileCache = new Map();
+  function getTile(layer, z, x, y) {
+    const k = `${layer}/${z}/${x}/${y}`;
+    if (!tileCache.has(k)) tileCache.set(k, new Promise(res => { const im = new Image(); im.crossOrigin = "anonymous";
+      const t = setTimeout(() => res(null), 15000);
+      im.onload = () => { clearTimeout(t); res(im); }; im.onerror = () => { clearTimeout(t); tileCache.delete(k); res(null); }; // a failed tile is tried again next time
+      im.src = LAYERS[layer].url(z, x, y); }));
+    return tileCache.get(k);
+  }
+  function wantTiles(v, layer) {
+    const key = `${layer}|${v.z}|${v.cx.toFixed(1)}|${v.cy.toFixed(1)}|${v.w}|${v.h}|${v.s.toFixed(4)}`;
+    if (post.tiles && post.tiles.key === key) return post.tiles;
+    const t = { key, ready: false, failed: false, imgs: new Map() };
+    post.tiles = t;
+    $("postMapMsg").textContent = "Loading the map…";
+    Promise.all(tileList(v).map(q => getTile(layer, v.z, q.x, q.ty).then(im => t.imgs.set(`${q.tx}/${q.ty}`, im)))).then(() => {
+      if (post.tiles !== t) return;
+      t.ready = true; t.failed = [...t.imgs.values()].some(im => !im);
+      $("postMapMsg").textContent = t.failed ? `The ${layer === "sat" ? "satellite" : "OpenStreetMap"} map couldn't be loaded (no internet connection?), so a plain map is shown.` : "";
+      draw();
+    });
+    return t;
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function drawMap(ctx, src, x, y, w, h) {
+    const L = LAYERS[post.layer] || null, all = src.segments.flat();
+    const v = mapView(all, w, h, L ? L.maxZ : 21);
+    const toPx = ([la, lo]) => { const [mx, my] = merc(la, lo, v.z); return [x + w / 2 + (mx - v.cx) * v.s, y + h / 2 + (my - v.cy) * v.s]; };
+    ctx.save(); roundRect(ctx, x, y, w, h, 22); ctx.clip();
+    let tiles = null;
+    if (L) { tiles = wantTiles(v, post.layer); if (tiles.failed) tiles = null; }
+    else { post.tiles = null; $("postMapMsg").textContent = ""; }
+    if (tiles) {
+      ctx.fillStyle = post.layer === "sat" ? "#1f2a1f" : "#e5e3df"; ctx.fillRect(x, y, w, h);
+      for (const [k, im] of tiles.imgs) { if (!im) continue; const [tx, ty] = k.split("/").map(Number);
+        ctx.drawImage(im, x + w / 2 + (tx * 256 - v.cx) * v.s, y + h / 2 + (ty * 256 - v.cy) * v.s, 256 * v.s + 0.6, 256 * v.s + 0.6); }
+      if (L.tint) { ctx.fillStyle = `rgba(10,16,28,${L.tint})`; ctx.fillRect(x, y, w, h); }
+    } else {
+      const g = ctx.createLinearGradient(x, y, x, y + h); g.addColorStop(0, "#14261f"); g.addColorStop(1, "#0f1d2a");
+      ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = "rgba(255,255,255,0.05)"; ctx.lineWidth = 1;
+      for (let gx = x + 40; gx < x + w; gx += 60) { ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx, y + h); ctx.stroke(); }
+      for (let gy = y + 40; gy < y + h; gy += 60) { ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x + w, gy); ctx.stroke(); }
+    }
+    const sc = Math.min(1.25, Math.max(0.6, w / 960));
+    const stroke = (pts, width, colour) => {
+      ctx.lineWidth = width * sc; ctx.strokeStyle = colour; ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      if (pts.length < 3) pts.slice(1).forEach(q => ctx.lineTo(q[0], q[1]));
+      else { for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my); }
+        ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]); }
+      ctx.stroke();
+    };
+    const dot = (q, r, fill) => { ctx.beginPath(); ctx.arc(q[0], q[1], r * sc, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 4 * sc; ctx.strokeStyle = "#fff"; ctx.stroke(); };
+    const segs = src.segments.map(sg => sg.map(toPx));
+    if (src.kind === "tour") {
+      const P = segs[0];
+      src.links.forEach(([i, j]) => { stroke([P[i], P[j]], 13, "rgba(11,18,32,0.55)"); stroke([P[i], P[j]], 6, "#3b82f6"); });
+      P.forEach(q => dot(q, 9, "#3b82f6"));
+    } else if (all.length > 1) {
+      segs.forEach(P => { if (P.length > 1) stroke(P, 22, "rgba(59,130,246,0.30)"); });
+      segs.forEach(P => { if (P.length > 1) stroke(P, 13, "rgba(11,18,32,0.65)"); });
+      segs.forEach(P => { if (P.length > 1) stroke(P, 7, "#3b82f6"); });
+      if (src.kind === "photos" && segs[0].length <= 300) segs[0].forEach(q => { ctx.beginPath(); ctx.arc(q[0], q[1], 4 * sc, 0, Math.PI * 2); ctx.fillStyle = "#dbeafe"; ctx.fill(); });
+      const last = segs[segs.length - 1];
+      dot(segs[0][0], 12, "#22c55e"); dot(last[last.length - 1], 12, "#ef4444");
+    } else dot(segs[0][0], 13, "#3b82f6");
+    if (tiles) { // the map's credit, which must be shown with it
+      const t = L.credit; ctx.font = `500 ${Math.round(17 * sc)}px ${FONT}`;
+      const tw = ctx.measureText(t).width, bh = 26 * sc;
+      ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.fillRect(x + w - tw - 22 * sc, y + h - bh, tw + 22 * sc, bh);
+      ctx.fillStyle = "#1f2937"; ctx.textBaseline = "middle"; ctx.fillText(t, x + w - tw - 11 * sc, y + h - bh / 2);
+    }
+    ctx.restore();
+  }
+
+  // ---- Text helpers ----
+  function fitFont(ctx, text, weight, size, min, maxW) {
+    let s = size; ctx.font = `${weight} ${s}px ${FONT}`;
+    while (s > min && ctx.measureText(text).width > maxW) { s -= 2; ctx.font = `${weight} ${s}px ${FONT}`; }
+    return s;
+  }
+  function clip1(ctx, text, maxW) {
+    if (ctx.measureText(text).width <= maxW) return text;
+    while (text.length > 1 && ctx.measureText(text + "…").width > maxW) text = text.slice(0, -1);
+    return text.trimEnd() + "…";
+  }
+  function wrap(ctx, text, maxW, maxLines) {
+    const words = String(text).split(/\s+/).filter(Boolean), lines = [];
+    let cur = "";
+    for (let i = 0; i < words.length; i++) {
+      const t = cur ? cur + " " + words[i] : words[i];
+      if (ctx.measureText(t).width <= maxW || !cur) cur = t;
+      else { lines.push(cur); cur = words[i]; if (lines.length === maxLines) { cur = ""; lines[maxLines - 1] = clip1(ctx, lines[maxLines - 1] + " " + words.slice(i).join(" "), maxW); break; } }
+    }
+    if (cur && lines.length < maxLines) lines.push(clip1(ctx, cur, maxW));
+    return lines;
+  }
+  let logoImg = null;
+  (() => { // the Forward360 mark, as in the app's title bar
+    const css = getComputedStyle(document.querySelector(".f360-logo") || document.body).backgroundImage || "";
+    const m = /url\("?(data:image\/svg[^")]+)"?\)/.exec(css);
+    if (m) { const im = new Image(); im.onload = () => { logoImg = im; }; im.src = m[1]; }
+  })();
+
+  // ---- Drawing the post ----
+  function facts() {
+    const s = post.src, list = [];
+    if (!s) return list;
+    if ($("postShowDist").checked && s.distance) list.push(["Distance", fmtDist(s.distance), "#fb923c"]);
+    if ($("postShowTime").checked) {
+      if (s.kind === "blue" && s.seconds) list.push(["Duration", fmtDur(s.seconds), "#4ade80"]);
+      else if (s.kind !== "blue") list.push(["Photos", String(s.count), "#4ade80"]);
+    }
+    if ($("postShowDate").checked && s.date && !isNaN(s.date)) list.push([s.kind === "blue" ? "Recorded" : "Taken", fmtDate(s.date), "#93c5fd"]);
+    return list;
+  }
+  function draw() {
+    const [W, H] = SIZES[post.size], ctx = out.getContext("2d");
+    out.width = W; out.height = H;
+    const s = post.src;
+    const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0e1729"); bg.addColorStop(1, "#090d16");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    let rg = ctx.createRadialGradient(W * 0.95, 0, 0, W * 0.95, 0, W * 0.7); rg.addColorStop(0, "rgba(59,130,246,0.22)"); rg.addColorStop(1, "rgba(59,130,246,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    rg = ctx.createRadialGradient(0, H, 0, 0, H, W * 0.55); rg.addColorStop(0, "rgba(249,115,22,0.16)"); rg.addColorStop(1, "rgba(249,115,22,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    if (!s) { draw2screen(); return; }
+    const wide = post.size === "wide", sq = post.size === "square";
+    const pad = wide ? 36 : sq ? 54 : 60;
+    const mapBox = wide ? { x: pad, y: pad, w: 560, h: H - 2 * pad } : null;
+    const cx = wide ? mapBox.x + mapBox.w + 30 : pad, cw = W - cx - pad;
+    const k = wide ? 0.62 : sq ? 0.88 : 1;
+    let y = wide ? pad + 4 : pad;
+    ctx.textBaseline = "top";
+    const hh = Math.round(44 * k);
+    if (logoImg) ctx.drawImage(logoImg, cx, y, hh, hh);
+    ctx.font = `600 ${Math.round(27 * k)}px ${FONT}`; ctx.fillStyle = "#93c5fd"; ctx.textBaseline = "middle";
+    ctx.fillText("New on Google Street View", cx + hh + 14 * k, y + hh / 2);
+    const [bt, bc] = BADGE[s.kind];
+    ctx.font = `700 ${Math.round(24 * k)}px ${FONT}`;
+    const bw = ctx.measureText(bt).width + 36 * k, bh = 40 * k;
+    roundRect(ctx, cx + cw - bw, y + (hh - bh) / 2, bw, bh, bh / 2); ctx.fillStyle = bc; ctx.fill();
+    ctx.fillStyle = "#0b1220"; ctx.fillText(bt, cx + cw - bw + 18 * k, y + hh / 2);
+    ctx.textBaseline = "top";
+    y += hh + 26 * k;
+    const title = ($("postName").value || "").trim() || (s.kind === "blue" ? "My blue line" : "My 360° photos");
+    const ts = fitFont(ctx, title, 800, Math.round(64 * k), Math.round(40 * k), cw);
+    ctx.fillStyle = "#f8fafc";
+    wrap(ctx, title, cw, wide ? 2 : 1).forEach(line => { ctx.fillText(line, cx, y); y += ts * 1.12; });
+    const place = ($("postPlace").value || "").trim();
+    if (place) { ctx.font = `400 ${Math.round(30 * k)}px ${FONT}`; ctx.fillStyle = "#94a3b8"; ctx.fillText(clip1(ctx, place, cw), cx, y + 2 * k); y += 30 * k * 1.25; }
+    y += 18 * k;
+    let b = H - pad;
+    const foot = Math.round(22 * k);
+    ctx.font = `400 ${foot}px ${FONT}`; ctx.fillStyle = "#94a3b8"; ctx.textBaseline = "bottom";
+    const made = "Made with Forward360", mw = ctx.measureText(made).width;
+    ctx.fillText(made, cx + cw - mw, b);
+    const find = place ? `Find it on Google Maps: ${place}, in Street View` : "Find it on Google Maps, in Street View";
+    const room = cw - mw - 24 * k;
+    ctx.fillText(ctx.measureText(find).width <= room ? find : clip1(ctx, "Find it on Google Maps, in Street View", room), cx, b);
+    b -= foot + 16 * k;
+    ctx.strokeStyle = "rgba(148,163,184,0.25)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx, b); ctx.lineTo(cx + cw, b); ctx.stroke();
+    b -= 18 * k;
+    ctx.textBaseline = "top";
+    const cap = ($("postCaption").value || "").trim();
+    if (cap) {
+      const cs = Math.round(32 * k); ctx.font = `400 ${cs}px ${FONT}`;
+      const lines = wrap(ctx, cap, cw, 3), lh = cs * 1.3;
+      b -= lines.length * lh;
+      ctx.fillStyle = "#e2e8f0"; lines.forEach((l, i) => ctx.fillText(l, cx, b + i * lh));
+      b -= 20 * k;
+    }
+    const fx = facts();
+    if (fx.length) {
+      const th = Math.round(108 * k), gap = 16 * k, tw = (cw - gap * (fx.length - 1)) / fx.length;
+      b -= th;
+      fx.forEach(([label, val, col], i) => {
+        const tx = cx + i * (tw + gap);
+        roundRect(ctx, tx, b, tw, th, 14 * k); ctx.fillStyle = "rgba(30,41,59,0.85)"; ctx.fill();
+        ctx.font = `500 ${Math.round(21 * k)}px ${FONT}`; ctx.fillStyle = "#94a3b8"; ctx.fillText(label, tx + 18 * k, b + 16 * k);
+        fitFont(ctx, val, 700, Math.round(40 * k), Math.round(22 * k), tw - 36 * k); ctx.fillStyle = col;
+        ctx.fillText(clip1(ctx, val, tw - 36 * k), tx + 18 * k, b + 48 * k);
+      });
+      b -= 22 * k;
+    }
+    const pics = post.slots.filter(Boolean);
+    if (pics.length) {
+      const gap = 16 * k, pw = (cw - gap * (pics.length - 1)) / pics.length;
+      const ph = wide ? Math.round(Math.max(110, Math.min(pw, b - y - 4))) : Math.round((sq ? 190 : 236) * (pics.length === 1 ? 1.25 : 1));
+      b -= ph;
+      pics.forEach((sl, i) => {
+        const px = cx + i * (pw + gap);
+        ctx.save(); roundRect(ctx, px, b, pw, ph, 14 * k); ctx.clip();
+        drawPicture(ctx, sl, px, b, pw, ph); ctx.restore();
+      });
+      b -= 22 * k;
+    }
+    if (wide) drawMap(ctx, s, mapBox.x, mapBox.y, mapBox.w, mapBox.h);
+    else drawMap(ctx, s, cx, y, cw, Math.max(120, b - y));
+    draw2screen();
+  }
+  function draw2screen() {
+    const c = $("postCanvas"), [W, H] = SIZES[post.size];
+    c.width = W; c.height = H; c.getContext("2d").drawImage(out, 0, 0);
+    $("postSizeNote").textContent = SIZES[post.size][2];
+  }
+  let drawQueued = false;
+  const redraw = () => { if (drawQueued) return; drawQueued = true; requestAnimationFrame(() => { drawQueued = false; draw(); }); };
+
+  // ---- The three picture slots in the window ----
+  function renderSlots() {
+    const box = $("postSlots"), names = ["Start", "Middle", "End"], photos = post.src && post.src.photos;
+    box.innerHTML = post.slots.map((s, i) => `<div class="post-slot${i === post.sel ? " sel" : ""}"><canvas width="200" height="150" data-i="${i}" class="${s ? "turn" : ""}" title="${s ? `Click to choose this picture; drag to ${s.is360 ? "turn and tilt" : "move"} it, scroll to zoom` : post.videos.length ? "Click to take this picture from the video" : "Click to choose a picture"}"></canvas>
+      <div class="ps-bar">${photos && s && s.photoIdx !== null ? `<button data-prev="${i}" title="The photo before">‹</button>` : ""}<button data-pick="${i}" title="Choose a picture from your device">${s ? "Change" : names[i]}</button>${s ? `<button data-drop="${i}" title="Leave this picture out">✕</button>` : ""}${photos && s && s.photoIdx !== null ? `<button data-next="${i}" title="The photo after">›</button>` : ""}</div></div>`).join("");
+    paintAll();
+    const any = post.slots[post.sel];
+    ["postZoomOut", "postZoomIn", "postResetView"].forEach(id => { $(id).disabled = !any; });
+    showVideoPanel(); showAdj();
+  }
+  function paintSlot(c) {
+    const s = post.slots[+c.dataset.i], ctx = c.getContext("2d");
+    ctx.fillStyle = "#1e293b"; ctx.fillRect(0, 0, c.width, c.height);
+    if (s) drawPicture(ctx, s, 0, 0, c.width, c.height);
+    else { ctx.fillStyle = "#64748b"; ctx.font = `14px ${FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(post.videos.length ? "Click to take from the video" : "No picture", c.width / 2, c.height / 2); ctx.textAlign = "left"; }
+  }
+  const paintAll = () => $("postSlots").querySelectorAll("canvas").forEach(paintSlot);
+  function select(i) {
+    post.sel = i;
+    $("postSlots").querySelectorAll(".post-slot").forEach((d, j) => d.classList.toggle("sel", j === i));
+    ["postZoomOut", "postZoomIn", "postResetView"].forEach(id => { $(id).disabled = !post.slots[i]; });
+    showVideoPanel(); showAdj();
+  }
+  let pickFor = -1;
+  $("postSlots").addEventListener("click", async e => {
+    const t = e.target, n = k => +t.dataset[k];
+    if (t.tagName === "CANVAS") {
+      if (dragMoved) return;
+      const i = n("i"); select(i);
+      if (!post.slots[i]) {
+        if (post.videos.length) { try { await setFromVideo(i, +$("postScrub").value / 10); } catch (_) {} renderSlots(); redraw(); }
+        else { pickFor = i; $("postOneInput").click(); }
+      }
+    } else if (t.dataset.pick !== undefined) { pickFor = n("pick"); select(pickFor); $("postOneInput").click(); }
+    else if (t.dataset.drop !== undefined) { post.slots[n("drop")] = null; renderSlots(); redraw(); }
+    else if (t.dataset.prev !== undefined || t.dataset.next !== undefined) {
+      const i = t.dataset.prev !== undefined ? n("prev") : n("next"), s = post.slots[i], L = post.src.photos.length;
+      const j = ((s.photoIdx ?? 0) + (t.dataset.prev !== undefined ? -1 : 1) + L) % L;
+      try { post.slots[i] = await slotFromPhoto(j); } catch (_) {}
+      select(i); renderSlots(); redraw();
+    }
+  });
+  // Drag to turn and tilt a 360° picture (or move a zoomed ordinary one); scroll to zoom
+  let drag = null, dragMoved = false;
+  $("postSlots").addEventListener("pointerdown", e => {
+    const c = e.target.closest("canvas"); dragMoved = false; if (!c) return;
+    const s = post.slots[+c.dataset.i]; if (!s) return;
+    drag = { c, s, x: e.clientX, y: e.clientY, yaw: s.yaw, pitch: s.pitch, ox: s.ox, oy: s.oy, wpx: c.getBoundingClientRect().width };
+    c.setPointerCapture(e.pointerId);
+  });
+  $("postSlots").addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y, s = drag.s;
+    if (Math.abs(dx) + Math.abs(dy) > 3) dragMoved = true;
+    if (!dragMoved) return;
+    if (s.is360) {
+      const dpp = s.fov / drag.wpx; // degrees per screen pixel
+      s.yaw = ((drag.yaw - dx * dpp) % 360 + 540) % 360 - 180;
+      s.pitch = Math.max(-80, Math.min(80, drag.pitch + dy * dpp));
+    } else if (s.zoom > 1) {
+      s.ox = Math.max(-1, Math.min(1, drag.ox - dx / drag.wpx * 2));
+      s.oy = Math.max(-1, Math.min(1, drag.oy - dy / drag.wpx * 2));
+    }
+    paintSlot(drag.c); redraw();
+  });
+  const endDrag = () => { if (drag && !dragMoved) select(+drag.c.dataset.i); drag = null; setTimeout(() => { dragMoved = false; }, 0); };
+  $("postSlots").addEventListener("pointerup", endDrag); $("postSlots").addEventListener("pointercancel", endDrag);
+  function zoomBy(i, f) {
+    const s = post.slots[i]; if (!s) return;
+    if (s.is360) s.fov = Math.max(FOVMIN, Math.min(FOVMAX, s.fov / f));
+    else s.zoom = Math.max(1, Math.min(4, s.zoom * f));
+    paintAll(); redraw();
+  }
+  $("postSlots").addEventListener("wheel", e => {
+    const c = e.target.closest("canvas"); if (!c || !post.slots[+c.dataset.i]) return;
+    e.preventDefault(); zoomBy(+c.dataset.i, e.deltaY < 0 ? 1.12 : 1 / 1.12);
+  }, { passive: false });
+  $("postZoomIn").addEventListener("click", () => zoomBy(post.sel, 1.25));
+  $("postZoomOut").addEventListener("click", () => zoomBy(post.sel, 1 / 1.25));
+  $("postResetView").addEventListener("click", () => {
+    const s = post.slots[post.sel]; if (!s) return;
+    s.yaw = s.home.yaw; s.pitch = s.home.pitch; s.fov = FOV0; s.zoom = 1; s.ox = s.oy = 0;
+    paintAll(); redraw();
+  });
+  // Colour sliders for the chosen picture
+  const ADJ = [["b", "postAdjB", ""], ["c", "postAdjC", ""], ["s", "postAdjS", ""], ["h", "postAdjH", "°"], ["sh", "postAdjSh", ""]];
+  function showAdj() {
+    const s = post.slots[post.sel], a = (s && s.adj) || ADJ0;
+    ADJ.forEach(([k, id, u]) => { $(id).value = String(a[k]); $(id).disabled = !s; $(id + "v").textContent = (a[k] > 0 && k !== "sh" ? "+" : "") + a[k] + u; });
+    $("postAdjAll").disabled = $("postAdjReset").disabled = !s;
+    $("postAdjState").textContent = !s ? "(choose a picture first)" : `(${["Start", "Middle", "End"][post.sel]} picture${adjOn(s.adj) ? ", adjusted" : ""})`;
+  }
+  ADJ.forEach(([k, id]) => {
+    $(id).addEventListener("input", () => {
+      const s = post.slots[post.sel]; if (!s) return;
+      s.adj = { ...(s.adj || ADJ0), [k]: +$(id).value };
+      showAdj(); paintAll(); redraw();
+    });
+    $(id).addEventListener("dblclick", () => { $(id).value = "0"; $(id).dispatchEvent(new Event("input")); });
+  });
+  $("postAdjReset").addEventListener("click", () => { const s = post.slots[post.sel]; if (!s) return; s.adj = null; showAdj(); paintAll(); redraw(); });
+  $("postAdjAll").addEventListener("click", () => {
+    const s = post.slots[post.sel]; if (!s) return;
+    post.slots.forEach(o => { if (o) o.adj = s.adj ? { ...s.adj } : null; });
+    showAdj(); paintAll(); redraw();
+  });
+
+  $("postOneInput").addEventListener("change", async e => {
+    const f = e.target.files[0]; e.target.value = "";
+    if (!f || pickFor < 0) return;
+    try { post.slots[pickFor] = await slotFromFile(f); $("postMsg").textContent = ""; } catch (err) { $("postMsg").textContent = err.message; }
+    renderSlots(); redraw();
+  });
+  $("postPicsBtn").addEventListener("click", () => $("postPicInput").click());
+  $("postPicInput").addEventListener("change", async e => {
+    const files = [...e.target.files].slice(0, 3); e.target.value = "";
+    if (!files.length) return;
+    $("postMsg").textContent = "Reading the pictures…";
+    const got = [];
+    for (const f of files) { try { got.push(await slotFromFile(f)); } catch (_) {} }
+    post.slots = [got[0] || null, got[1] || null, got[2] || null];
+    $("postMsg").textContent = got.length < files.length ? "Some pictures couldn't be read." : "";
+    post.sel = 0; renderSlots(); redraw();
+  });
+  $("postVidBtn").addEventListener("click", () => $("postVidInput").click());
+  $("postVidInput").addEventListener("change", e => { const files = [...e.target.files]; e.target.value = ""; if (files.length) loadVideos(files); });
+  $("postGpxBtn").addEventListener("click", () => $("postGpxInput").click());
+  $("postGpxInput").addEventListener("change", async e => {
+    const files = [...e.target.files]; e.target.value = "";
+    if (!files.length) return;
+    try {
+      const r = await gpxFromFiles(files);
+      post.gpxSrc = r.src;
+      post.sources = [r.src, ...post.sources.filter(s => s.id !== "gpx")];
+      fillSources(0);
+      $("postGpxNote").textContent = (r.order.length > 1 ? `Joined in time order: ${r.order.join(" → ")}.` : "") + (r.bad.length ? ` Couldn't read: ${r.bad.join(", ")}.` : "");
+      useSource(0);
+    } catch (err) { $("postGpxNote").textContent = err.message; }
+  });
+
+  // ---- Choosing what to share ----
+  function defaultCaption(s) {
+    const place = ($("postPlace").value || "").trim(), at = place ? ` at ${place}` : "";
+    if (s.kind === "blue") return `My new route${at} is on Google Street View: open Google Maps, drop onto the blue line, and follow it all the way.`;
+    if (s.kind === "tour") return `A new virtual tour${at} on Google Street View: step from one 360° photo to the next and look all around.`;
+    return `New 360° photos${at} on Google Street View: open Google Maps, drop into Street View, and look all around.`;
+  }
+  async function useSource(i) {
+    const prev = post.src;
+    post.src = post.sources[i] || null;
+    post.tiles = null;
+    const s = post.src;
+    if (!s) { draw(); return; }
+    if (!post.nameEdited) $("postName").value = s.name || "";
+    $("postGpxNote").style.display = s.id === "gpx" ? "" : "none";
+    $("postTimeLabel").textContent = s.kind === "blue" ? "Duration" : "Number of photos";
+    $("postShowDist").disabled = !s.distance;
+    $("postShowTime").disabled = s.kind === "blue" && !s.seconds;
+    $("postShowDate").disabled = !s.date;
+    $("postPicNote").textContent = s.photos
+      ? "Click a picture to choose it, then drag it to turn and tilt it, and scroll to zoom. ‹ › picks another photo."
+      : "Click a picture to choose it, then drag it to turn and tilt it, and scroll to zoom.";
+    if (!post.captionEdited) $("postCaption").value = defaultCaption(s);
+    // Pictures from the photos follow the photos; video frames and your own pictures stay when you switch between routes
+    if (s.photos) {
+      post.slots = [null, null, null];
+      const L = s.photos.length, at = L === 1 ? [0] : L === 2 ? [0, 1] : [0, Math.floor((L - 1) / 2), L - 1];
+      $("postMsg").textContent = "Reading the photos…";
+      for (let k = 0; k < at.length; k++) { try { post.slots[k] = await slotFromPhoto(at[k]); } catch (_) {} }
+      $("postMsg").textContent = "";
+    } else if (prev && prev.photos) post.slots = [null, null, null];
+    post.sel = 0;
+    renderSlots(); draw();
+  }
+  function fillSources(sel) {
+    $("postSrc").innerHTML = post.sources.length ? post.sources.map((s, i) => `<option value="${i}">${esc(s.label)}</option>`).join("")
+      : `<option value="">Nothing to share yet: load photos with positions, choose GPX files, or publish a blue line</option>`;
+    $("postSrc").disabled = !post.sources.length;
+    $("postSave").disabled = $("postCopy").disabled = !post.sources.length;
+    $("postSrc").value = String(Math.max(0, sel));
+  }
+  function open(extra) {
+    post.sources = gatherSources(extra);
+    post.captionEdited = false; post.nameEdited = false;
+    $("postMsg").textContent = ""; $("postMapMsg").textContent = "";
+    document.querySelectorAll("[data-psize]").forEach(x => x.classList.toggle("on", x.dataset.psize === post.size));
+    document.querySelectorAll("[data-pmap]").forEach(x => x.classList.toggle("on", x.dataset.pmap === post.layer));
+    $("postModal").classList.add("open");
+    const start = extra ? post.sources.findIndex(s => s.id === "seq:" + extra.id) : 0;
+    fillSources(start);
+    useSource(Math.max(0, start));
+  }
+  const close = () => { $("postModal").classList.remove("open"); clearVideos(); };
+  $("postSrc").addEventListener("change", () => useSource(+$("postSrc").value));
+  $("postName").addEventListener("input", () => { post.nameEdited = true; redraw(); });
+  $("postPlace").addEventListener("input", () => { if (!post.captionEdited && post.src) $("postCaption").value = defaultCaption(post.src); redraw(); });
+  $("postCaption").addEventListener("input", () => { post.captionEdited = true; redraw(); });
+  ["postShowDist", "postShowTime", "postShowDate"].forEach(id => $(id).addEventListener("change", redraw));
+  document.querySelectorAll("[data-psize]").forEach(b => b.addEventListener("click", () => {
+    post.size = b.dataset.psize; savePrefs();
+    document.querySelectorAll("[data-psize]").forEach(x => x.classList.toggle("on", x === b));
+    draw();
+  }));
+  document.querySelectorAll("[data-pmap]").forEach(b => b.addEventListener("click", () => {
+    post.layer = b.dataset.pmap; savePrefs(); post.tiles = null;
+    document.querySelectorAll("[data-pmap]").forEach(x => x.classList.toggle("on", x === b));
+    draw();
+  }));
+  $("postCopy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(($("postCaption").value || "").trim()); $("postMsg").textContent = "✓ Caption copied."; }
+    catch (_) { $("postCaption").select(); $("postMsg").textContent = "Press Ctrl+C (or ⌘C) to copy the caption."; }
+  });
+  $("postSave").addEventListener("click", () => {
+    if (!post.src) return;
+    if (LAYERS[post.layer] && post.tiles && !post.tiles.ready) { $("postMsg").textContent = "The map is still loading: try again in a moment."; return; }
+    draw();
+    out.toBlob(blob => {
+      if (!blob) { $("postMsg").textContent = "The picture couldn't be made on this device."; return; }
+      const name = (($("postName").value || "").trim() || "route").replace(/[^\p{L}\p{N} ._-]+/gu, " ").replace(/\s+/g, " ").trim();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = `Forward360 post - ${name} (${post.size}).png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      $("postMsg").textContent = "✓ Saved. Add it to your post, paste the caption into the post’s text (Copy caption to clipboard), and add the Google Maps link if you like.";
+    }, "image/png");
+  });
+  $("postXBtn").addEventListener("click", close);
+  $("postMaxBtn").addEventListener("click", () => {
+    const m = $("postMaxBtn").parentElement, big = m.classList.toggle("vx-big");
+    if (!big) { m.style.width = ""; m.style.height = ""; }
+    $("postMaxBtn").textContent = big ? "⤡" : "⤢";
+    $("postMaxBtn").title = big ? "Back to the normal size" : "Make this window fill the screen (or drag its bottom-right corner to resize it)";
+  });
+  document.addEventListener("keydown", e => {
+    if (!$("postModal").classList.contains("open")) return;
+    if (e.key === "Escape") { e.stopImmediatePropagation(); close(); return; }
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "") && e.target.type !== "range";
+    if (!typing && post.videos.length && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); e.stopImmediatePropagation(); step(e.key === "ArrowLeft" ? -1 : 1); return; }
+    if (!typing) e.stopImmediatePropagation(); // keep the photo shortcuts out of this window
+  }, true);
+  $("postBtn").addEventListener("click", () => open(null));
+  window.f360Post = { open, draw: () => draw(), state: post };
 })();
 </script>
 </body>
