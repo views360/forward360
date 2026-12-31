@@ -2,6 +2,15 @@
 
 Position, orient, and publish 360° photos to Google Street View: a single photo, a whole sequence, or frames extracted from a 360° video.
 
+Forward360 opens on a welcome page and has four tools, numbered along the top, each filling the screen:
+
+1. **Photos & tours**: edit and publish single 360° photos, connected sequences, and virtual tours.
+2. **MP4 + GPX**: a 360° video and its GPX track, prepared and published as a blue line, or turned into geotagged photos (desktop version).
+3. **GPX workshop**: compare, draw, edit, move, merge, and save GPX files, and see the routes you've already published.
+4. **My Street View uploads**: what you've published, whether Google accepted it, and suggestions for trying again.
+
+Switching between tools keeps your work in each one.
+
 **▶ Use it now: [views360.github.io/forward360](https://views360.github.io/forward360/)**. Nothing to install, and it works on computers, tablets, and phones. If you like, install it as an app: in Chrome or Edge, choose **Install app** (on Android, ⋮ › **Add to home screen** › **Install**), and it opens in its own window from its own icon.
 
 ## What it does
@@ -13,11 +22,11 @@ Position, orient, and publish 360° photos to Google Street View: a single photo
 - **Save** updated JPGs with correct GPS, heading, and 360° (GPano) tags, one at a time or as a zip.
 - **Publish** straight to Google Street View, linking photos into a connected path and joining them to photos you published before. Then check, re-link, or delete them in **My Street View uploads**.
 - **Check before publishing** for photos with no position, duplicates, big gaps, and strays, with a button to go to each one.
-- **Compact layout:** colour-coded tool icons along the top, a menu listing every option by name, and panels you can resize by dragging.
+- **Compact layout:** a welcome page, numbered tools along the top that each fill the screen, a menu listing every option by name, and panels you can resize by dragging.
 - **Blur faces and number plates:** drag a box over each one in the viewer; the blur is added when you save or publish.
 - **Fix photos already on Google:** turn or move published photos without uploading them again, one at a time or a whole walk at once.
 - **Level the horizon** on leaning photos, **smooth** a wobbly GPS route, and **leave out** individual photos without removing them.
-- **Correct over-vivid colour** (for example from a camera's vivid mode), with separate Sky and Sea settings, and **sharpen** fine detail, for one photo, all photos, or a whole video. Check it flat, by looking around the 360° view, or at full size.
+- **Correct over-vivid colour** (for example from a camera's vivid mode), or **liven up dull colour**, with separate Sky and Sea settings, and **sharpen** fine detail, for one photo, all photos, or a whole video. Check it flat, by looking around the 360° view, or at full size.
 - **Thumbnails** in the photo list, **keyboard shortcuts**, a **daily-limit check** before publishing, and your **existing Street View photos** shown on the map.
 - **Nadir patch:** cover the tripod or pole at the bottom of every photo with your logo or a plain disc, previewed in the viewer.
 - **Undo** any move or forward-view change (Ctrl+Z), and **save your work** as you go or as a project file to carry on later.
@@ -33,7 +42,7 @@ Working with a 360° video and its GPX track uses FFmpeg on your computer, so it
 - **Extract geotagged photos**, picking the sharpest frame near each spot and leaving out dark ones.
 - **Fix a bad GPS track**: move the whole track back to where you really were, resize or turn it if your GPS made it the wrong size or angle (including a one-click fix for receivers that mix up degrees and minutes), and remove spikes and wobble automatically. Check every point on a satellite view, and remove or drag any that drifted off the path. Photos already in the app can be moved, resized, or turned the same way.
 - **No GPX? Trace the route** on a satellite map while stepping through the video, pinning moments to landmarks as you go. Adjust any route with draggable points, and save it as a GPX.
-- **Make or edit a GPX file** without a video: draw it on a map, set its start time and moving time (hh:mm:ss), with the average speed worked out in km/h or mph, and save it as a .gpx, on the website or the desktop version. A faulty GPX can be shown underneath to follow or edit.
+- **GPX workshop**, no video needed: open one or more GPX files to compare them on a map, each in its own colour, with the gaps between them; draw a route or edit one, move or stretch it as a whole, set its start time and moving time (hh:mm:ss), and save it as a .gpx; merge routes recorded one after another into one GPX file, keeping their times; and see the routes you've already published to Street View as dotted grey lines.
 - **Time a hand-drawn track** (for when the GPS failed and you drew the route in gpx.studio): the track is timed from the video, with stops found automatically from the footage and sync points you pin to landmarks.
 - **Prepare a blue line for Street View**, as an optimised video and GPX pair for your preferred Street View publishing tool (or Google's [Street View Studio](https://streetviewstudio.maps.google.com/) as a fallback): re-encode the video at 0.5–7 fps (walking to driving), in real time even if it was recorded as a time-lapse, tag it as 360°, and make a GPX track that matches it second for second. The track is cleaned of repeated times and GPS spikes, resampled to one point a second, smoothed, and trimmed, which removes common causes of “Inaccurate GPS” and “Jumpy GPS” rejections. Then publish it straight from the app if you like: the video and its cleaned track are uploaded to Google, and you see Google's processing status and, if it fails, Google's exact reason.
 
