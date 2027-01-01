@@ -1,1 +1,1 @@
-{"version": "6.2", "date": "1 January 2027", "notes": "Double-clicking Start Forward360 while it's already running now opens it in your browser instead of starting a second copy."}
+{"version":"6.4","date":"1 January 2027","notes":"New in ☰ Menu: Extract GPX from INSV saves the GPS log an Insta360 camera keeps inside its .insv files as a GPX track, whatever recorded it. Also: the route window's steps show the right frame, quickly, in time-lapses and other videos with few frames a second."}

@@ -1046,8 +1046,14 @@
     .vx-batch-table .vb-status.ok { color: #4ade80; } .vx-batch-table .vb-status.bad { color: #f87171; }
     .vx-batch-table .vb-status.busy { color: #f97316; font-weight: 700; } .vx-batch-table .vb-status.skip { color: var(--muted); }
     .vx-batch-table .vb-status.warn { color: #fbbf24; }
-    .vx-sync { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; }
-    @media (max-width: 900px) { .vx-sync { grid-template-columns: 1fr; } }
+    .vx-sync { display: grid; grid-template-columns: minmax(0, 1.15fr) 14px minmax(0, 1fr); gap: 0; }
+    .vx-sync.split-set { grid-template-columns: minmax(0, 1fr) 14px var(--sync-map-w) !important; }
+    /* the orange divider between the video and the map, as in the GPX workshop */
+    .vx-sync-div { align-self: stretch; cursor: col-resize; position: relative; touch-action: none; min-height: 40px; }
+    .vx-sync-div::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; border-radius: 1px; background: rgba(249,115,22,.45); transition: background .15s; }
+    .vx-sync-div:hover::before, .vx-sync-div:focus-visible::before, .vx-sync-div.dragging::before { background: #f97316; }
+    .vx-sync-div:focus-visible { outline: none; }
+    @media (max-width: 900px) { .vx-sync, .vx-sync.split-set { grid-template-columns: 1fr !important; gap: 12px; } .vx-sync-div { display: none; } }
     .vx-sync-frame { position: relative; aspect-ratio: 2 / 1; background: #000; border-radius: 8px; overflow: hidden; }
     .vx-sync-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
     #vxSyncLoading { position: absolute; left: 8px; top: 6px; font-size: 12px; color: #fff; background: rgba(0,0,0,.55); padding: 2px 6px; border-radius: 4px; }
@@ -1131,7 +1137,7 @@
     #gsvModal .gsv-win.vx-big .gsv-table-wrap { max-height: calc(100vh - 330px); }
     #gsvModal .gsv-win.vx-big .gsv-runs { max-height: calc(100vh - 420px); }
     .vx-sync-mapcol { display: flex; flex-direction: column; min-height: 0; }
-    #vxSyncMap { flex: 1 1 auto; min-height: 300px; height: auto !important; }
+    #vxSyncMap { flex: 1 1 auto; min-height: 220px; height: auto !important; }
     #vxPtsMap { height: 440px; border-radius: 8px; border: 1px solid var(--border); }
     #vxModal .vx-sized:has(#vxStepPts.active) { display: flex; flex-direction: column; }
     #vxModal .vx-sized #vxStepPts.active { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
@@ -1141,9 +1147,26 @@
     /* Once the window is made bigger (button or corner), the editor fills it: the video and the map grow to the space */
     #vxModal .vx-sized:has(#vxStepSync.active) { display: flex; flex-direction: column; }
     #vxModal .vx-sized #vxStepSync.active { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
-    #vxModal .vx-sized .vx-sync { flex: 1 1 auto; min-height: 420px; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    #vxModal .vx-sized .vx-sync { flex: 1 1 auto; min-height: 300px; grid-template-columns: minmax(0, 1.35fr) 14px minmax(0, 1fr); }
     #vxModal .vx-sized .vx-sync-video { display: flex; flex-direction: column; min-height: 0; }
-    #vxModal .vx-sized .vx-sync-frame { aspect-ratio: auto; flex: 1 1 auto; min-height: 240px; }
+    #vxModal .vx-sized .vx-sync-frame { aspect-ratio: auto; flex: 1 1 auto; min-height: 180px; }
+    /* The route window: the tools and the help side by side; the video and everything under it scroll on their own,
+       so the map keeps the full height; the place search floats on the map */
+    .vx-sync-top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 16px; margin-bottom: 8px; }
+    .vx-sync-top .vx-tools { margin: 0; flex: 0 0 auto; }
+    .vx-sync-notes { flex: 1 1 380px; min-width: 0; }
+    .vx-sync-notes .vx-note { margin: 0 0 4px; }
+    #vxModal .vx-sized .vx-sync { grid-template-rows: minmax(0, 1fr); }
+    #vxModal .vx-sized .vx-sync-video { overflow-y: auto; overflow-x: hidden; padding-right: 4px; }
+    #vxModal .vx-sized .vx-sync-video > * { flex-shrink: 0; }
+    #vxModal .vx-sized .vx-sync-video > .vx-sync-frame { flex-shrink: 1; }
+    .vx-sync-mapcol { position: relative; }
+    #vxSyncSearch { position: absolute; top: 10px; left: 56px; z-index: 1001; width: min(360px, calc(100% - 130px)); margin: 0 !important; }
+    #vxSyncSearch input { background: rgba(15,23,42,.88); }
+    #vxSyncSearch button { min-height: 0; }
+    #vxSyncResults { position: absolute; top: 52px; left: 56px; z-index: 1001; width: min(360px, calc(100% - 130px)); }
+    #vxSyncResults:not(:empty) { background: #171c26; border: 1px solid var(--border, #2a3242); border-radius: 8px; padding: 6px; max-height: 50%; overflow-y: auto; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+    #vxSyncResults:empty { display: none; }
     .vx-tools label { flex: 0 1 auto; padding: 6px 14px; font-size: 13px; align-items: center; gap: 8px; }
     .vx-tools small { color: var(--muted); font-size: 11.5px; }
     .vx-tools label.off { opacity: .45; cursor: not-allowed; }
@@ -1153,6 +1176,9 @@
     .vx-sync-frame.pano img { visibility: hidden; }
     #vxSyncView { position: absolute; right: 6px; top: 6px; font-size: 12px; padding: 3px 8px; background: rgba(0,0,0,.6); color: #fff; border: 1px solid rgba(255,255,255,.35); }
     #vxStepSync.tool-draw .vx-pin-only, #vxStepSync.tool-pin .vx-draw-only { display: none !important; }
+    .vx-contents { display: contents; }
+    .vx-route-btns { display: flex; width: 100%; box-sizing: border-box; }
+    .vx-route-btns .vx-sync-done { margin-left: auto; }  /* Done at the right of the row, or on a line of its own if there is no room */  /* its buttons share one wrapping row with Undo and Save */
     #vxSyncSearch input { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 13px; }
     .vx-vertex { background: #fff; border: 2px solid #f97316; border-radius: 50%; box-sizing: border-box; cursor: move; }
     .vx-vertex.sel { background: #f97316; border-color: #fff; }
@@ -1416,6 +1442,13 @@
     .rs-parts input { width: 64px; font-size: 15px; }
     .rs-modes { display: flex; flex-direction: column; gap: 8px; margin: 6px 0; }
     #rsLen.warn { color: #fbbf24; }
+    #exModal .modal { position: relative; } #exModal h2 { padding-right: 44px; }
+    .ex-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 4px; }
+    .ex-list:empty { display: none; }
+    .ex-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border: 1px solid var(--border, #2a3242); border-radius: 8px; background: rgba(148,163,184,.05); }
+    .ex-row .ex-name { font-weight: 600; word-break: break-all; }
+    .ex-row .ex-info { flex: 1 1 260px; font-size: 13px; color: var(--muted); }
+    .ex-row .ex-info.ok { color: #4ade80; } .ex-row .ex-info.warn { color: #fbbf24; } .ex-row .ex-info.bad { color: #f87171; }
 
     /* ---- 6.0: a welcome page and four tools, each with the whole screen ---- */
     .home-btn { background: none; border: none; padding: 2px 6px 2px 2px; font: inherit; font-weight: 700; font-size: 14px; color: var(--text); gap: 8px; display: inline-flex; align-items: center; cursor: pointer; }
@@ -1678,6 +1711,7 @@
       <button class="am-photo" data-proxy="publishGsvBtn"><span class="am-ic ic-gsv"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M12 14V7M9.3 9.6L12 6.9l2.7 2.7"/></svg></span>Publish to Street View</button>
       <div class="am-h am-video">Video</div>
       <button class="am-video" data-proxy="splitBtn"><span class="am-ic">✂</span>Route splitter</button>
+      <button class="am-video" data-proxy="exBtn"><span class="am-ic">📍</span>Extract GPX from INSV</button>
       <div class="am-h am-share">Share</div>
       <button class="am-share" data-proxy="postBtn"><span class="am-ic">🖼</span>Share as a post</button>
       <div class="am-h">Settings</div>
@@ -2100,6 +2134,7 @@
         <li><a href="#help-publish" data-help-jump="help-publish">Publishing to Street View</a></li>
         <li><a href="#help-mysv" data-help-jump="help-mysv">My Street View uploads</a></li>
         <li><a href="#help-split" data-help-jump="help-split">Route splitter</a></li>
+        <li><a href="#help-extract" data-help-jump="help-extract">Extract GPX from INSV</a></li>
         <li><a href="#help-post" data-help-jump="help-post">Share as a post</a></li>
         <li><a href="#help-units" data-help-jump="help-units">Units</a></li>
         <li><a href="#help-keys" data-help-jump="help-keys">Keyboard shortcuts</a></li>
@@ -2182,6 +2217,10 @@
         <li><strong>💾 Save the route as GPX</strong> downloads the route, timed from the video, to keep or open in other tools.</li></ol>
         <p>Between pinned moments, the speed comes from the video (after <strong>🎞️ Estimate speed changes from the video</strong>), so stops are kept. Pinned moments are places, so they stay put when you edit the route.</p></div>
       <div class="hitem" data-k="start time length duration hh:mm:ss started timelapse interval route window typed"><h4>⏱ Started and Duration in the route window</h4><p>When the track is timed from the video, the route window shows <strong>Started</strong> and <strong>Duration</strong> under <strong>Recorded as</strong>. <strong>Started</strong> is the same as <strong>Recording started</strong> in the settings, in your computer's time zone: type the right time if the camera's clock was wrong. <strong>Duration</strong> shows how long the track lasts, as hh:mm:ss: the video's length, or for a time-lapse, its frames times the interval set in <strong>Recorded as</strong>. It follows the video and can't be typed here. <strong>💾 Save the route as GPX</strong> saves the track with these times. To make a GPX of any length, use <strong>🧭 GPX workshop</strong>.</p></div>
+      <div class="hitem" data-k="step frame stepping slow wait delay first picture route window time-lapse timelapse long video 8k speed quick"><h4>🎞️ Stepping through the video (desktop)</h4><p>In the route window, the step buttons move through the video and the picture shows exactly the frame for that moment. In a time-lapse, or any video with under one frame a second, they move one frame at a time.</p><ul>
+        <li><strong>Short videos and time-lapses</strong> (up to 600 frames): when the window opens, every frame is prepared once, so stepping is almost instant. Nothing is added to your folders: the pictures are kept in a temporary folder, which is removed when Forward360 closes.</li>
+        <li><strong>Longer videos</strong>, such as a normal 30 frames-a-second recording: there are too many frames to prepare, so each one is fetched when you step to it. The first picture can take a second or two, especially from a large 8K file, and the next ones follow more quickly.</li>
+      </ul></div>
       <div class="hitem" data-k="batch several many videos pairs upload publish blue lines all at once queue"><h4>📦 Batch: publish several blue lines as they are <span class="inl">(desktop)</span></h4><p>For videos you expect Google to accept. In <strong>tool 2: MP4 + GPX</strong>, click <strong>Batch: publish several as they are…</strong>, choose all the videos and all their GPX files, and each video is matched to a GPX by file name or by when it was recorded (change any match that's wrong, or choose “no GPX: skip”). Each pair gets a quick check: that the GPX covers the time the video was recorded, that their lengths fit (or that it looks like a time-lapse), and that the route lasts at least 2 minutes. Warnings show in amber; they don't stop anything.</p><p><strong>Frame rate:</strong> <strong>Original</strong>, the default, uploads each video exactly as it is, with no slow “Making the video” step. Choosing a frame rate makes each video again at that rate, which takes much longer, and a time-lapse is always made again at real speed.</p><p><strong>Staying signed in:</strong> Google's sign-in lasts about an hour, so just before each upload Forward360 renews it if it's running low. It can do that by itself only where your browser allows pop-ups for Forward360: click the blocked pop-up icon at the right of the address bar and choose “Always allow”, or add the address under Settings › Privacy and security › Site settings › Pop-ups and redirects. Otherwise the batch pauses with 🔑 <strong>Sign in</strong> for one click, then carries on.</p>
         <p>Choose one <strong>Frame rate for all</strong> (or the suggestion for each, from its speed), then <strong>▶ Start</strong>. Forward360 makes and uploads each one in turn, with no route checks, colour, nadir patch, smaller picture size or parts; the GPS clean-up and the time-lapse check still happen, as for one video. You can watch each step, and <strong>Stop after this one</strong> finishes the current video and stops. If Google's sign-in runs out, it waits for you to click <strong>🔑 Sign in to carry on</strong>. At the end, the table shows what happened to each; follow them in <span class="up-ic" aria-hidden="true"></span>My Street View uploads, and open any that fail on their own to use every tool.</p></div>
       <div class="hitem" data-k="make gpx route maker draw route gpx.studio no video create gpx file start time length hh:mm:ss speed save gpx fix faulty gpx several multiple files sequential parts colours gap compare"><h4>🧭 GPX workshop (no video needed)</h4><p><strong>☰ Menu › GPX workshop</strong> is the place for GPX files: it shows and compares them, draws a route, or changes a GPX you have, and saves it as a GPX file, as gpx.studio does. <strong>📂 Open a GPX to edit</strong> turns a GPX into points you can drag, with the original as a dashed line underneath and its start and moving time filled in; saving makes a new file, at a steady pace over the moving time. It works on the website and the desktop version.</p>
@@ -2284,6 +2323,15 @@
       
       <div class="hitem" data-k="delete remove published"><h4>🗑️ Delete</h4><p>Deletes the selected photos or videos from Street View. Deleting a blue line video removes all of its imagery. Deleted photos may show as black images in Google Maps for a while.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
+    </section>
+    <section class="hsec" id="help-extract">
+      <h3 class="help-h">Extract GPX from INSV</h3>
+      <div class="hitem" data-k="extract gpx insv insta360 gps log track export studio original camera remote third-party phone"><h4>📍 Extract GPX from INSV</h4><p>An Insta360 camera keeps its GPS log inside the video file, but Insta360 Studio offers a GPX export only when the log came from an official Insta360 GPS remote. <strong>☰ Menu › Extract GPX from INSV</strong> saves the log as a GPX track whatever recorded it (a third-party GPS remote or a phone), for <strong>tool 2: MP4 + GPX</strong> or <strong>tool 3: GPX workshop</strong>.</p><ul>
+        <li><strong>🎞️ Choose INSV files…</strong>: choose one or more of the camera's original <code>.insv</code> files. Only the end of each file is read, so it's quick, and nothing leaves your computer. It works on the website too.</li>
+        <li>Each file shows how many GPS points it holds, and when they start and end (in UTC). Save each GPX, or <strong>💾 Save all GPX files</strong>: they go to your downloads, named after the videos.</li>
+        <li>A video exported from Insta360 Studio usually loses the log. Choose the exported <code>.mp4</code> together with its original <code>.insv</code> of the same name, and the log is taken from the original.</li>
+        <li>Points without a satellite fix are left out, and so are the copies the camera writes of each fix.</li>
+      </ul></div>
     </section>
     <section class="hsec" id="help-split">
       <h3 class="help-h">Route splitter</h3>
@@ -2575,12 +2623,14 @@
     </div>
 
     <div class="vx-step" id="vxStepSync">
+      <div class="vx-sync-top">
       <div class="vx-seg vx-tools" role="radiogroup" aria-label="Editing tool">
         <label title="Click the map to add points to the end of the route, drag the line to bend it (or click it to add a point), drag a point to move it"><input type="radio" name="vxTool" value="draw" /> <span><strong>1 · ✏️ Draw the route</strong><br><small>Plot the whole orange route first</small></span></label>
         <label id="vxToolPinLabel" title="Find a moment in the video, click where you were on the route, then Pin"><input type="radio" name="vxTool" value="pin" /> <span><strong>2 · 📌 Pin moments</strong><br><small id="vxToolPinNote">Then pin moments along it</small></span></label>
       </div>
-      <p class="vx-note" style="margin-top:0;" id="vxSyncHelp"></p>
-      <p class="vx-note" style="margin-top:0;color:#93c5fd;" id="vxSyncTimingNote"></p>
+      <div class="vx-sync-notes"><p class="vx-note" style="margin-top:0;" id="vxSyncHelp"></p>
+      <p class="vx-note" style="margin-top:0;color:#93c5fd;" id="vxSyncTimingNote"></p></div>
+      </div>
       <div class="vx-sync">
         <div class="vx-sync-video">
           <div class="vx-sync-frame"><img id="vxSyncImg" alt="Video frame" /><div id="vxSyncPano" title="Drag to look around; scroll to zoom"></div><span id="vxSyncLoading" class="busy-watch">Loading…</span>
@@ -2604,7 +2654,10 @@
             <input type="text" id="vxSyncLen" readonly tabindex="-1" style="width:86px;opacity:.8;" />
             <span class="vx-note" id="vxSyncLenNote"></span>
           </div>
+          <div id="vxSyncList" class="vx-sync-list"></div>
+          <p class="vx-note" id="vxSyncInfo"></p>
         </div>
+        <div class="vx-sync-div" role="separator" aria-orientation="vertical" tabindex="0" title="Drag to share the width between the video and the map (or use the arrow keys); double-click to reset" aria-label="Divider between the video and the map"></div>
         <div class="vx-sync-mapcol">
           <form class="vx-inline" id="vxSyncSearch" style="margin-bottom:6px;">
             <input type="search" id="vxSyncQuery" placeholder="Search for a place" style="flex:1;min-width:120px;" aria-label="Search for a place" />
@@ -2612,18 +2665,18 @@
           </form>
           <div id="vxSyncResults" class="vx-track-results"></div>
           <div id="vxSyncMap"></div>
-          <div class="vx-inline vx-draw-only" style="margin-top:6px;flex-wrap:wrap;">
-            <button id="vxShapeDelete" disabled title="Remove the selected point (or double-click a point)">🗑 Remove point</button>
-            <button id="vxShapeSmooth" title="Evens out zig-zags where the points are close together, such as GPS wobble. The start, the end, and the corners of a drawn route stay put">〰 Smooth the route (GPS wobble)</button>
-            <button id="vxShapeNew" title="Clear the route and draw it again from the start, with the GPX left on the map as a faint dashed line to follow">🆕 Start a new route</button>
-          </div>
           <div class="vx-inline vx-pin-only" style="margin-top:6px;"><button class="primary" id="vxSyncPin" disabled>📌 Pin: at this moment I was here</button> <span class="vx-note" id="vxSyncHint">Click the orange line where you were.</span></div>
-          <div class="vx-inline" style="margin-top:6px;flex-wrap:wrap;"><button id="vxShapeUndo" title="Undo the last change to the route or its pinned moments (Ctrl+Z)">↶ Undo</button><button id="vxShapeSave" title="Downloads the route, timed from the video, as a GPX file you can keep or open in other tools">💾 Save the route as GPX</button></div>
+          <div class="vx-inline vx-route-btns" style="margin-top:6px;flex-wrap:wrap;">
+            <div class="vx-draw-only vx-contents">
+              <button id="vxShapeDelete" disabled title="Remove the selected point (or double-click a point)">🗑 Remove point</button>
+              <button id="vxShapeSmooth" title="Evens out zig-zags where the points are close together, such as GPS wobble. The start, the end, and the corners of a drawn route stay put">〰 Smooth the route (GPS wobble)</button>
+              <button id="vxShapeNew" title="Clear the route and draw it again from the start, with the GPX left on the map as a faint dashed line to follow">🆕 Start a new route</button>
+            </div>
+            <button id="vxShapeUndo" title="Undo the last change to the route or its pinned moments (Ctrl+Z)">↶ Undo</button><button id="vxShapeSave" title="Downloads the route, timed from the video, as a GPX file you can keep or open in other tools">💾 Save the route as GPX</button>
+            <button class="primary vx-sync-done" id="vxSyncDone">Done</button>
+          </div>
         </div>
       </div>
-      <div id="vxSyncList" class="vx-sync-list"></div>
-      <p class="vx-note" id="vxSyncInfo"></p>
-      <div class="modal-footer"><span></span><span class="vx-buttons"><button class="primary" id="vxSyncDone">Done</button></span></div>
     </div>
 
     <div class="vx-step" id="vxStepPts">
@@ -3144,6 +3197,23 @@
     </div>
   </div>
 </div>
+<button id="exBtn" hidden aria-hidden="true"></button>
+<!-- Extract GPX from INSV: the GPS log an Insta360 camera keeps inside its video files, saved as GPX -->
+<div class="modal-backdrop" id="exModal" role="dialog" aria-modal="true" aria-labelledby="exTitle">
+  <div class="modal wide" style="max-width:760px;">
+    <button type="button" id="exXBtn" class="win-x" title="Close" aria-label="Close">✕</button>
+    <h2 id="exTitle">📍 Extract GPX from INSV</h2>
+    <p class="vx-note" style="margin-top:0;">An Insta360 camera keeps its GPS log inside the video file, but Insta360 Studio offers a GPX export only when the log came from an official Insta360 GPS remote. This saves the log as a GPX track whatever recorded it (a third-party GPS remote or a phone), ready for <strong>tool 2: MP4 + GPX</strong> or <strong>tool 3: GPX workshop</strong>. Choose the camera's original <code>.insv</code> files: a video exported from Insta360 Studio usually loses the log, so if you choose an exported <code>.mp4</code>, choose its original <code>.insv</code> of the same name with it.</p>
+    <div class="vx-pick">
+      <label class="file-btn" title="Choose one or more .insv files (or .mp4 files with their original .insv)">🎞️ Choose INSV files…<input type="file" id="exInput" accept=".insv,.mp4,video/mp4" multiple /></label>
+      <span class="vx-note">Only the end of each file is read, where the log is kept, so even very large files take a moment. Nothing leaves your computer.</span>
+    </div>
+    <div id="exList" class="ex-list"></div>
+    <div class="modal-footer"><span class="vx-note" id="exMsg"></span>
+      <span class="vx-buttons"><button id="exClose">Close</button><button class="primary" id="exSaveAll" disabled>💾 Save all GPX files</button></span>
+    </div>
+  </div>
+</div>
 <button id="postBtn" hidden aria-hidden="true"></button>
 <!-- Share as a post: a ready-to-share picture of a route or a set of photos -->
 <div class="modal-backdrop" id="postModal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
@@ -3275,7 +3345,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "6.2", F360_VERSION_DATE = "1 January 2027";
+const F360_VERSION = "6.4", F360_VERSION_DATE = "1 January 2027";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -10807,8 +10877,9 @@ ${pts}
   }
   document.querySelectorAll('input[name="vxTool"]').forEach(r => r.addEventListener("change", () => vxSetTool(r.value)));
 
-  // Time-lapse and interval videos: the step buttons move by frames, not seconds
-  const vxSyncByFrame = () => vxPrepK() > 1.5 && vx.video && vx.video.fps > 0;
+  // Time-lapse and interval videos, and any video with under one frame a second (such as a time-lapse already
+  // slowed to real speed, one frame every 2 s): the step buttons move by frames, not seconds
+  const vxSyncByFrame = () => !!(vx.video && vx.video.fps > 0 && (vxPrepK() > 1.5 || vx.video.fps < 0.99));
   function vxSyncStepUi() {
     const byFrame = vxSyncByFrame();
     const real = byFrame ? vxPrepK() / vx.video.fps : 0; // seconds of travel between frames
@@ -10819,7 +10890,7 @@ ${pts}
       b.textContent = k < 0 ? `${a > 1 ? "⏪" : "◀"} ${what}` : `${what} ${a > 1 ? "⏩" : "▶"}`;
       b.title = byFrame ? `${k < 0 ? "Back" : "Forward"} ${what} (${+(a * real).toFixed(1)} s of travel)` : `${k < 0 ? "Back" : "Forward"} ${a} second${a > 1 ? "s" : ""} of travel`;
     });
-    $("vxSyncStepNote").textContent = byFrame ? `Time-lapse: one frame every ${each}` : "";
+    $("vxSyncStepNote").textContent = byFrame ? `${vxPrepK() > 1.5 ? "Time-lapse: one" : "One"} frame every ${each}` : "";
   }
   // "Recorded as" in the route window mirrors the one in the settings
   function vxSyncRecUi() {
@@ -10986,6 +11057,40 @@ ${pts}
     m.classList.toggle("vx-sized", m.classList.contains("vx-big") || !!m.style.height);
     if (vt && vt.map) vt.map.invalidateSize();
   }).observe($("mvMaxBtn").parentElement);
+  // The divider between the video and the map: drag it (or use the arrow keys) to make the map wider or narrower;
+  // double-click resets. The width is remembered.
+  {
+    const KEY = "forward360.syncMapWidth", grid = document.querySelector("#vxStepSync .vx-sync"), dv = grid.querySelector(".vx-sync-div");
+    const refit = () => { if (vs.map) vs.map.invalidateSize(); if (typeof vxPanoRender === "function") vxPanoRender(); };
+    const clampW = w => { const max = Math.max(260, grid.getBoundingClientRect().width - 14 - 300); return Math.round(Math.min(max, Math.max(240, w))); };
+    const setW = (w, save) => {
+      if (w == null) { grid.classList.remove("split-set"); grid.style.removeProperty("--sync-map-w"); }
+      else { grid.style.setProperty("--sync-map-w", clampW(w) + "px"); grid.classList.add("split-set"); }
+      if (save) { try { w == null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, String(clampW(w))); } catch (_) {} }
+      refit();
+    };
+    try { const w = parseFloat(localStorage.getItem(KEY)); if (w > 0) { grid.style.setProperty("--sync-map-w", w + "px"); grid.classList.add("split-set"); } } catch (_) {}
+    let raf = 0;
+    dv.addEventListener("pointerdown", ev => {
+      if (ev.button !== 0) return;
+      ev.preventDefault(); dv.setPointerCapture(ev.pointerId); dv.classList.add("dragging");
+      const at = e => grid.getBoundingClientRect().right - e.clientX - 7;
+      const move = e => { grid.style.setProperty("--sync-map-w", clampW(at(e)) + "px"); grid.classList.add("split-set");
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; refit(); }); };
+      const up = e => { dv.releasePointerCapture(ev.pointerId); dv.classList.remove("dragging"); dv.removeEventListener("pointermove", move); dv.removeEventListener("pointerup", up); dv.removeEventListener("pointercancel", up);
+        setW(at(e), true); };
+      dv.addEventListener("pointermove", move); dv.addEventListener("pointerup", up); dv.addEventListener("pointercancel", up);
+    });
+    dv.addEventListener("dblclick", () => setW(null, true));
+    dv.addEventListener("keydown", e => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault(); e.stopPropagation();
+      setW($("vxSyncMap").getBoundingClientRect().width + (e.key === "ArrowLeft" ? 30 : -30), true);
+    });
+    // the map and the 360° view follow any change of size: the divider, the window, or a row of buttons wrapping
+    if (window.ResizeObserver) { const ro = new ResizeObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; refit(); }); });
+      ro.observe($("vxSyncMap")); ro.observe(document.querySelector("#vxStepSync .vx-sync-frame")); }
+  }
   // A bigger window: the button fills the screen; dragging the corner also works. Maps and the 360° view follow the new size.
   $("vxMaxBtn").addEventListener("click", () => {
     const m = $("vxMaxBtn").parentElement, big = m.classList.toggle("vx-big");
@@ -11084,8 +11189,12 @@ ${pts}
       $("vxSyncLoading").style.display = "";
       $("vxSyncLoading").textContent = "Loading…";
       try {
-        const last = Math.max(0, vx.video.duration - (vx.video.fps > 0 ? 1.5 / vx.video.fps : 0.1)); // the very end has no frame
-        const res = await vxApi(`/api/frame?id=${vx.video.id}&t=${Math.min(t, last).toFixed(3)}&small=${vp.on ? 2 : 1}`);
+        // Ask for the middle of the frame that's showing at t: asking for its very start, rounded to a thousandth
+        // of a second, could land a hair before it and bring the frame before (a time-lapse stepped 1, 1, 2, 3, 3…)
+        const fps = vx.video.fps > 0 ? vx.video.fps : 0;
+        let at = fps ? (Math.floor(t * fps + 1e-6) + 0.5) / fps : t;
+        at = Math.max(0, Math.min(at, vx.video.duration - (fps ? 0.5 / fps : 0.1)));
+        const res = await vxApi(`/api/frame?id=${vx.video.id}&t=${at.toFixed(4)}&small=${vp.on ? 2 : 1}`);
         const blob = await res.blob();
         if (gen !== vs.gen) return;
         if (vs.url) URL.revokeObjectURL(vs.url);
@@ -15673,6 +15782,127 @@ ${pts}
     $("chooseModal").classList.add("open");
     const p = box.querySelector(".primary"); if (p) p.focus();
   });
+
+  // ---- Extract GPX from INSV ----
+  // An Insta360 file ends with a data trailer: ... records (each followed by a 6-byte header: format, type, length),
+  // then 78 bytes ending in a magic string. GPS is record type 7: 53-byte entries of UTC seconds, milliseconds,
+  // 'A' for a fix, latitude and N/S, longitude and E/W, speed (m/s), course (°) and altitude (m). Newer cameras put an
+  // index (type 0) last, of 10-byte entries: type, format, length, offset. Only the end of the file is read.
+  const EX_MAGIC = "8db42d694ccc418790edff439fe026bf";
+  const ex = { files: [] };
+  const readAt = async (file, pos, len) => { if (pos < 0 || pos + len > file.size) throw new Error("Unexpected end of file."); return new DataView(await file.slice(pos, pos + len).arrayBuffer()); };
+  async function exGpsBytes(file) {
+    const end = file.size;
+    if (end < 78) return null;
+    const tail = await readAt(file, end - 78, 78);
+    let magic = ""; for (let i = 46; i < 78; i++) magic += String.fromCharCode(tail.getUint8(i));
+    if (magic !== EX_MAGIC) return null;
+    const start = end - tail.getUint32(38, true);
+    if (start < 0) throw new Error("The Insta360 data trailer is damaged or cut off.");
+    let pos = end - 78, first = true;
+    while (pos > start) {
+      const h = await readAt(file, pos, 6), type = h.getUint8(1), len = h.getUint32(2, true);
+      if (len > pos - start) break;
+      if (first && type === 0) {
+        const ix = await readAt(file, pos - len, len);
+        for (let i = 0; i + 10 <= ix.byteLength; i += 10) {
+          if (ix.getUint8(i) !== 7) continue;
+          const n = ix.getUint32(i + 2, true), o = ix.getUint32(i + 6, true);
+          if (!n) continue;
+          if (start + o + n > end) throw new Error("The GPS index entry is damaged.");
+          return readAt(file, start + o, n);
+        }
+        return null;
+      }
+      first = false;
+      if (type === 7 && len > 0) return readAt(file, pos - len, len);
+      pos = pos - len - 6;
+    }
+    return null;
+  }
+  function exPoints(b) {
+    const pts = []; let last = "";
+    for (let i = 0; i + 53 <= b.byteLength; i += 53) {
+      if (b.getUint8(i + 10) !== 65) continue;                       // no satellite fix
+      const sec = Number(b.getBigInt64(i, true)), ms = b.getUint16(i + 8, true), key = sec + "." + ms;
+      if (key === last) continue;                                    // the camera repeats each fix
+      let lat = Math.abs(b.getFloat64(i + 11, true)), lon = Math.abs(b.getFloat64(i + 20, true));
+      if (!(lat <= 90 && lon <= 180) || sec <= 0 || sec > 4102444800) continue;
+      if (b.getUint8(i + 19) === 83) lat = -lat;                     // S
+      const ew = b.getUint8(i + 28); if (ew === 87 || ew === 79) lon = -lon;  // W (or O, ouest)
+      last = key;
+      pts.push({ t: sec * 1000 + ms, lat, lon, speed: b.getFloat64(i + 29, true), course: b.getFloat64(i + 37, true), ele: b.getFloat64(i + 45, true) });
+    }
+    return pts;
+  }
+  const exNum = (v, d) => Number.isFinite(v) ? String(Math.round(v * 10 ** d) / 10 ** d) : "0";
+  function exGpx(pts, name) {
+    const x = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
+    const rows = pts.map(p => `      <trkpt lat="${p.lat.toFixed(8)}" lon="${p.lon.toFixed(8)}"><ele>${exNum(p.ele, 3)}</ele><time>${new Date(p.t).toISOString()}</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:speed>${exNum(p.speed, 3)}</gpxtpx:speed><gpxtpx:course>${exNum(p.course, 3)}</gpxtpx:course></gpxtpx:TrackPointExtension></extensions></trkpt>`);
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Forward360" xmlns="http://www.topografix.com/GPX/1/1" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v2">\n  <trk>\n    <name>${x(name)}</name>\n    <trkseg>\n${rows.join("\n")}\n    </trkseg>\n  </trk>\n</gpx>\n`;
+  }
+  const exStem = n => n.replace(/\.[^.]+$/, "");
+  const exUtc = t => new Date(t).toISOString().replace("T", " ").slice(0, 19);
+  function exSave(r) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([r.gpx], { type: "application/gpx+xml" }));
+    a.download = r.out; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  function exDraw() {
+    const box = $("exList"); box.innerHTML = "";
+    ex.files.forEach(r => {
+      const row = document.createElement("div"); row.className = "ex-row";
+      row.innerHTML = `<span class="ex-name">${esc(r.name)}</span><span class="ex-info ${r.cls}">${r.info}</span>`;
+      if (r.gpx) { const b = document.createElement("button"); b.textContent = `💾 Save ${r.out}`; b.addEventListener("click", () => exSave(r)); row.appendChild(b); }
+      box.appendChild(row);
+    });
+    const ok = ex.files.filter(r => r.gpx);
+    $("exSaveAll").disabled = !ok.length;
+    $("exSaveAll").textContent = ok.length > 1 ? `💾 Save all ${ok.length} GPX files` : "💾 Save the GPX file";
+  }
+  async function exRun(list) {
+    // .insv first, so an export's original is found; one GPX for each name
+    list = list.filter(f => /\.(insv|mp4)$/i.test(f.name)).sort((a, b) => /\.insv$/i.test(b.name) - /\.insv$/i.test(a.name) || a.name.localeCompare(b.name));
+    const byStem = new Map(list.filter(f => /\.insv$/i.test(f.name)).map(f => [exStem(f.name).toLowerCase(), f]));
+    const done = new Set();
+    ex.files = [];
+    if (!list.length) { $("exMsg").textContent = "Choose .insv files (or .mp4 files with their original .insv)."; exDraw(); return; }
+    $("exMsg").textContent = "Reading…";
+    for (const f of list) {
+      const stem = exStem(f.name), out = stem + ".gpx", r = { name: f.name, out, cls: "", info: "" };
+      ex.files.push(r);
+      if (done.has(out.toLowerCase())) { r.cls = ""; r.info = `Skipped: ${out} was just made from another file of the same name.`; continue; }
+      try {
+        let src = f, raw = await exGpsBytes(f), pts = raw ? exPoints(raw) : [];
+        if (!pts.length && !/\.insv$/i.test(f.name)) {
+          const twin = byStem.get(stem.toLowerCase());
+          if (twin) { src = twin; raw = await exGpsBytes(twin); pts = raw ? exPoints(raw) : []; }
+        }
+        if (!pts.length) {
+          r.cls = "warn";
+          r.info = /\.insv$/i.test(f.name) ? "No Insta360 GPS data in this file: was the GPS (or the phone's location, or a GPS remote) on while recording?"
+            : "No Insta360 GPS data in this file. If it's an export, choose the original .insv of the same name with it.";
+        } else {
+          r.gpx = exGpx(pts, stem); r.cls = "ok";
+          r.info = `✓ ${pts.length.toLocaleString("en-GB")} points, ${exUtc(pts[0].t)} to ${exUtc(pts[pts.length - 1].t).slice(11)} UTC${src !== f ? `, from ${esc(src.name)}` : ""}`;
+          done.add(out.toLowerCase());
+        }
+      } catch (err) { r.cls = "bad"; r.info = `Couldn't read it: ${esc(err.message)}`; }
+      exDraw();
+    }
+    const n = ex.files.filter(r => r.gpx).length;
+    $("exMsg").textContent = n ? `${n} GPX ${n === 1 ? "file" : "files"} ready to save.` : "No GPS logs found.";
+    exDraw();
+  }
+  function openExtract() { ex.files = []; $("exMsg").textContent = ""; $("exInput").value = ""; exDraw(); $("exModal").classList.add("open"); }
+  const closeExtract = () => $("exModal").classList.remove("open");
+  $("exBtn").addEventListener("click", openExtract);
+  $("exXBtn").addEventListener("click", closeExtract);
+  $("exClose").addEventListener("click", closeExtract);
+  $("exInput").addEventListener("change", e => exRun(Array.from(e.target.files || [])));
+  $("exSaveAll").addEventListener("click", () => ex.files.filter(r => r.gpx).forEach((r, i) => setTimeout(() => exSave(r), i * 350)));
+  window.f360OpenExtract = openExtract;
 
   // ---- Route splitter ----
   const rs = { token: null, status: null, file: null, id: null, video: null, gpx: null, gpxText: null, gpxName: "", job: null, running: false, cancel: false };
