@@ -120,6 +120,9 @@
       background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 14px 34px rgba(0,0,0,.55);
     }
     header.menu-open #appMenu { display: block; }
+    #appMenu .am-ver { margin: 8px 4px 2px; padding: 8px 6px 2px; border-top: 1px solid var(--border, #2a3242); font-size: 12px; color: var(--muted); }
+    #appMenu .am-ver .f360-ver { font: inherit; color: inherit; letter-spacing: 0; vertical-align: baseline; margin-left: 0; }
+    #helpTitle .help-book { color: #22c55e; flex: none; margin-right: 8px; vertical-align: -5px; }
     #appMenu .am-h { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 8px 3px; }
     #appMenu button, #appMenu a {
       display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border: 0; background: none;
@@ -289,7 +292,7 @@
       color: #fca5a5;
     }
 
-    .sidebar-actions { display: flex; align-items: center; gap: 6px; }
+    .sidebar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
     .add-btn { padding: 3px 8px; font-size: 11.5px; }
     .sort-select { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 4px; font-size: 11.5px; max-width: 140px; cursor: pointer; }
     .pub-check { margin: 0 0 12px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; }
@@ -767,13 +770,22 @@
     .empty-state p { max-width: 360px; font-size: 13px; line-height: 1.5; }
     /* The welcome text: a light card with dark text, so it reads whether the empty view shows white or black.
        It scrolls when it doesn't fit (a phone), as there's nothing else to drag in the view yet. */
-    .empty-state:has(.es-modes) { pointer-events: auto; overflow-y: auto; justify-content: safe center; }
-    .empty-state .es-modes { max-width: 580px; text-align: left; background: #f8fafc; color: #334155; border: 1px solid #e2e8f0;
-      border-radius: 10px; padding: 16px 18px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12); margin: auto 0; }
+    .empty-state:has(.es-modes) { pointer-events: auto; overflow-y: auto; justify-content: flex-start; align-items: stretch; padding: 14px; }
+    .empty-state .es-modes { max-width: none; text-align: left; background: #f8fafc; color: #334155; border: 1px solid #e2e8f0;
+      border-radius: 10px; padding: 16px 18px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12); margin: 0; }
     .empty-state .es-modes p { max-width: none; margin: 0 0 6px; color: #334155; }
     .empty-state .es-modes strong { color: #0f172a; }
     .empty-state .es-modes .es-head { color: #0f172a; font-size: 14.5px; margin-top: 14px; }
     .empty-state .es-modes .es-head:first-child { margin-top: 0; }
+    .empty-state .es-modes .es-head:first-child { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .empty-state .es-close { font-size: 13px; font-weight: 600; padding: 5px 12px; background: #e2e8f0; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; }
+    .empty-state .es-close:hover, .empty-state .es-close:focus-visible { background: #93c5fd; border-color: #93c5fd; }
+    .empty-state .es-close .wx-t { display: inline; }
+    .empty-state .es-narrow { display: none; }
+    .empty-state .es-head b { display: inline-flex; align-items: center; gap: 8px; }
+    .empty-state .es-ic { color: #2563eb; flex: none; }
+    .empty-state .es-modes .es-sub { margin: -8px 0 10px 0; font-size: 14px; font-weight: 600; color: #c2410c; }
+    @media (max-width: 820px), (max-width: 1000px) and (max-height: 520px) { .empty-state .es-narrow { display: block; } .empty-state .es-wide { display: none; } }
     .empty-state .es-modes .es-foot { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e2e8f0; color: #475569; }
     .empty-state .es-modes .ic { color: #2563eb; }
     @media (max-width: 600px) { .empty-state .es-modes { padding: 12px 14px; } .empty-state .es-modes p { font-size: 12.5px; } }
@@ -1177,7 +1189,8 @@
     .rm-pubrow .vx-note { margin: 0; }
     #rmPubFetch[hidden] { display: none !important; }
     .rm-tip.pub { border-left-color: #6b7280; font-weight: 400; }
-    #rmHelp summary { cursor: pointer; color: var(--muted); width: max-content; }
+    #rmHelp summary { cursor: pointer; color: #fdba74; font-weight: 600; font-size: 14.5px; width: max-content; }
+    #rmHelp summary::marker { color: #fdba74; }
     /* Map on the left; on the right the file list (scrolls on its own) above the details of the route being edited */
     .rm-wrap { container-type: inline-size; }
     .rm-body { display: grid; grid-template-columns: minmax(0, 1fr) 14px var(--rm-side-w, 380px); align-items: start; }
@@ -1468,21 +1481,60 @@
     .tile-actions .primary:hover, .tile-actions .primary:focus-visible { background: #93c5fd !important; border-color: #93c5fd !important; color: #0f172a !important; }
     .tile-wide { flex-direction: row; }
     .tile-wide .tile-art { width: 40%; max-width: 240px; height: auto; min-height: 140px; border-bottom: none; border-right: 1px solid rgba(148,163,184,.18); display: flex; align-items: center; justify-content: center; padding: 12px; background: #0b1324; }
-    .tile-wide .tile-art.juice { font-size: 64px; }
+    .tile-wide .tile-art.juice svg { width: 96px; height: 96px; }
+    .juice-chip { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #1f2633; border: 1px solid #2a3242; vertical-align: -5px; }
     .tile-wide h2 { font-size: 18px; }
     .home .app-links { margin: 18px 0 0; font-size: 12.5px; color: #8391a7; text-align: center; }
     .home .app-links a { color: #93c5fd; }
-    @media (max-width: 600px) { .tile-wide { flex-direction: column; } .tile-wide .tile-art { width: auto; max-width: none; min-height: 110px; border-right: none; border-bottom: 1px solid rgba(148,163,184,.18); }
+    .home .app-links.home-desk { margin-top: 6px; }
+    /* Phones: the tiles stack, so each shows its picture faintly behind a pale colour of its own, with the orange number beside
+       the name; the tiles stand as far apart as the first one is from the words above it; the buttons share one row */
+    .ph-only { display: none; }
+    @media (max-width: 600px) {
+      .ph-only { display: inline; } .ph-hide { display: none; }
+      .home-inner { padding-top: clamp(9px, 2vh, 22px); }
+      .home-hero { text-align: center; margin-left: auto; margin-right: auto; }
+      .home h1 { justify-content: center; font-size: 0; gap: 0; margin: 0 0 14px; }
+      .home h1 .f360-logo { width: 116px; height: 116px; }
+      .home h1 .f360-ver { display: none; }
+      .home-tag { margin: 0 0 10px; }
+      .home-tiles, .home-tiles + .home-tiles { gap: clamp(16px, 3vh, 30px); }
+      .home-tiles + .home-tiles { margin-top: clamp(16px, 3vh, 30px); }
+      .tile { background: #0f172a; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: rgba(15,23,42,.15); box-shadow: 0 6px 22px rgba(0,0,0,.4); }
+      .tile-wide { flex-direction: column; }
+      .tile-art, .tile-wide .tile-art { position: absolute; inset: 0; width: auto; max-width: none; height: auto; min-height: 0; padding: 0; border: none; }
+      .tile-art svg { display: block; width: 100%; height: 100%; }
+      .tile-art.juice { display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; background: #0b1324; }
+      .tile-wide .tile-art.juice svg { width: 190px; height: 190px; }
+      .tile-art .tool-num { position: absolute; left: 16px; top: 14px; z-index: 2; box-shadow: none; min-width: 28px; height: 28px; border-radius: 14px; font-size: 15px; }
+      .tile-body { position: relative; z-index: 1; }
+      .tile[data-go] h2 { padding-left: 38px; min-height: 28px; }
+      .tile[data-go="photos"] .tile-body { background: rgba(255,237,213,.87); }
+      .tile[data-go="video"] .tile-body { background: rgba(219,234,254,.87); }
+      .tile[data-go="gpx"] .tile-body { background: rgba(220,252,231,.87); }
+      .tile[data-go="uploads"] .tile-body { background: rgba(237,233,254,.87); }
+      .tile:not([data-go]) .tile-body { background: rgba(254,249,195,.87); }
+      .tile h2 { color: #0f172a; }
+      .tile-sub { color: #9a3412; }
+      .tile ul { color: #334155; }
+      .tile li::marker { color: #ea580c; }
+      .tile .vx-note { color: #475569; }
+      .tile a, .tile a:visited { color: #1d4ed8; }
+      .tile-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .tile-actions button { padding: 8px 2px; letter-spacing: -.015em; font-size: clamp(10.5px, 2.75vw, 12.5px); line-height: 1.2; white-space: normal; min-width: 0; text-align: center; justify-content: center; }
       .home-sky .globe { width: 140vw; right: -55vw; top: -4vh; opacity: .55; } }
     #vxTitle, #rmTitle { display: flex; align-items: center; gap: 10px; }
     #vxTitle::before, #rmTitle::before { content: ""; flex: none; width: 26px; height: 26px; background-color: #60a5fa; -webkit-mask: var(--tool-ic) center / contain no-repeat; mask: var(--tool-ic) center / contain no-repeat; }
     #vxTitle { --tool-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4' width='13' height='16' rx='1.5'/%3E%3Cpath d='M5.5 4v16M12.5 4v16'/%3E%3Cpath d='M3.6 7h0.8M3.6 10.5h0.8M3.6 14h0.8M3.6 17.3h0.8M13.6 7h0.8M13.6 10.5h0.8M13.6 14h0.8M13.6 17.3h0.8' stroke-width='1.4'/%3E%3Cpath d='M15.5 12h6M19 9.2l2.6 2.8-2.6 2.8'/%3E%3C/svg%3E"); }
     #rmTitle { --tool-ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='18.5' r='2.2'/%3E%3Ccircle cx='19' cy='5.5' r='2.2'/%3E%3Cpath d='M6.8 17c3-1.5 2.5-5 5.5-5.5s4.5-2 5.4-4.6' stroke-dasharray='2.2 2.2'/%3E%3C/svg%3E"); }
     /* Quick tour: a floating panel of drawn mock-ups */
-    #tourModal { z-index: 5200; background: rgba(2,6,23,.55); }
-    .qt-win { position: relative; width: min(820px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 14px 18px 14px; }
+    #tourModal { z-index: 5200; background: rgba(226,232,240,.38); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    /* as wide as fits: the picture is 720 by 420, and the words and buttons under it need about 330px, so the whole step shows without scrolling */
+    .qt-win { position: relative; width: min(820px, calc(100vw - 24px), max(340px, calc((100dvh - 24px - 330px) * 720 / 420 + 36px))); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 14px 18px 14px; }
     .qt-head { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding-right: 30px; }
     .qt-head h2 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; flex: 1; }
+    .qt-head .qt-titles { flex: 1; min-width: 0; }
+    .qt-head .qt-sub { margin: 2px 0 0 0; min-height: 0; font-size: 13px; line-height: 1.3; font-weight: 600; color: #fdba74; }
     .qt-count { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
     .qt-art { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #0b1220; aspect-ratio: 720 / 420; }
     .qt-art svg { width: 100%; height: 100%; display: block; }
@@ -1506,7 +1558,7 @@
     .qt-tool-btn { display: none; font-size: 12px; padding: 3px 10px; border-color: #f97316 !important; color: #fdba74; }
     .qt-tool-btn:hover { background: rgba(249,115,22,.15); }
     .tool-view .qt-tool-btn { display: inline-flex; }
-    #vxModal.tool-view .qt-tool-btn { position: absolute; top: 18px; right: 22px; }
+    #vxModal.tool-view .vx-tv-btns { position: absolute; top: 16px; right: 22px; z-index: 6; }
     .qt-title-row { display: flex; align-items: center; gap: 12px; }
     .qt-title-row h2 { margin-bottom: 8px; }
     .qt-title-row .qt-tool-btn { margin-bottom: 8px; }
@@ -1519,14 +1571,45 @@
     #vxModal.modal-backdrop.tool-view > .modal, #routeMakerModal.modal-backdrop.tool-view > .modal, #gsvModal.modal-backdrop.tool-view > .modal {
       width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; min-width: 0 !important; min-height: 0 !important;
       border-radius: 0; border: none; box-shadow: none; resize: none; margin: 0; }
-    .modal-backdrop.tool-view .vx-max-btn, .modal-backdrop.tool-view .win-x { display: none !important; }
+    .modal-backdrop.tool-view .vx-max-btn { display: none !important; }
+    /* A tool's ✕ Close, top right: back to where you were */
+    .wx-t { display: none; }
+    .modal-backdrop.tool-view .win-x, #helpModal.tool-view .modal-x { display: inline-flex; align-items: center; gap: 2px; width: auto; height: auto; padding: 5px 12px; font-size: 13.5px; font-weight: 600; line-height: 1.3;
+      color: var(--text); background: var(--panel-alt, #1f2633); border: 1px solid var(--border, #2a3242); border-radius: 8px; }
+    .modal-backdrop.tool-view .win-x { top: 16px; right: 22px; z-index: 6; }
+    .modal-backdrop.tool-view .win-x .wx-t, #helpModal.tool-view .modal-x .wx-t { display: inline; }
+    .modal-backdrop.tool-view .win-x:hover, #helpModal.tool-view .modal-x:hover { background: #93c5fd; border-color: #93c5fd; color: #0f172a; }
+    #vxModal p.vx-sub { margin: -6px 0 14px 0; font-size: 14.5px; font-weight: 600; color: #fdba74; }
+    #vxModal.tool-view #vxTitle, #vxModal.tool-view .vx-sub { padding-right: 220px; }
+    /* Tools 3 and 4: Quick tour and ✕ Close side by side at the top right (in tool 3, of the map's panel) */
+    .tv-btns { display: contents; }
+    .modal-backdrop.tool-view .tv-btns { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+    .modal-backdrop.tool-view .tv-btns .win-x { position: static; }
+    .modal-backdrop.tool-view .tv-btns .qt-tool-btn { margin: 0 !important; }
+    #routeMakerModal.tool-view .qt-title-row { margin-bottom: 8px; } #routeMakerModal.tool-view .qt-title-row h2 { margin-bottom: 0; }
+    #gsvModal.tool-view .gsv-head { padding-right: 0; align-items: center; flex-wrap: wrap; }
+    #gsvHeadSignin { display: none !important; }
+    #gsvModal.tool-view #gsvSigninWhy { color: #fdba74 !important; font-size: 14.5px; }
+    @media (min-width: 601px) {
+      #gsvModal.tool-view:has(#gsvStepSignin.active) #gsvHeadSignin { display: inline-flex !important; }
+      #gsvModal.tool-view #gsvStepSignin #gsvSigninBtn { display: none; } }
+    @media (max-width: 600px) { .modal-backdrop.tool-view .win-x .wx-t, #helpModal.tool-view .modal-x .wx-t, .empty-state .es-close .wx-t { display: none; }
+      .modal-backdrop.tool-view .win-x, #helpModal.tool-view .modal-x, .empty-state .es-close { min-width: 36px; justify-content: center; } }
+    /* Phones, tool 1: the top bar also has 📷 Photos, so the menu button shows just its three lines */
+    @media (max-width: 820px), (max-width: 1000px) and (max-height: 520px) { body[data-mode="photos"] #menuBtn .menu-label { display: none; } }
+    /* buttons in the tools are all one height */
+    .modal-backdrop.tool-view button:not(.modal-x):not(:where(table, #rmRoutes, .leaflet-control) button), .modal-backdrop.tool-view .file-btn,
+    #helpModal.tool-view .modal-x, #emptyState button, .tile-actions button { min-height: 32px; box-sizing: border-box; }
+    .modal-backdrop.tool-view .qt-tool-btn, .modal-backdrop.tool-view .win-x, #helpModal.tool-view .modal-x { font-size: 13px; padding-top: 4px; padding-bottom: 4px; }
+    @media (max-width: 600px) { #vxModal.tool-view #vxTitle { padding-right: 165px; } #vxModal.tool-view .vx-sub { padding-right: 0; } }
+    /* the old Close and Cancel buttons at the foot of a tool aren't needed now */
+    .tool-view #vxPickCancel, .tool-view .vx-cancel-any, .tool-view #vxCheckClose, .tool-view #rmClose, .tool-view #gsvCheckClose, .tool-view #gsvPhotosClose, .tool-view #gsvSigninCancel { display: none; }
     #gsvModal.tool-view .gsv-tabs { display: none; }
     @keyframes f360RowFlash { 0%, 40% { background: rgba(249,115,22,.28); } 100% { background: transparent; } }
     #gsvRows tr.gsv-flash td { animation: f360RowFlash 1.8s ease-out; }
     #gsvModal.tool-view #gsvStepCheck, #gsvModal.tool-view #gsvStepSignin, #gsvModal.tool-view #gsvStepSetup { max-width: 820px; }
     #helpModal.modal-backdrop.tool-view > .modal { width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; border-radius: 0; border: none; box-shadow: none; margin: 0;
       padding-left: max(22px, calc((100% - 900px) / 2)); padding-right: max(22px, calc((100% - 900px) / 2)); }
-    #helpModal.tool-view .modal-x { display: none; }
 </style>
 </head>
 <body data-mode="home">
@@ -1605,7 +1688,8 @@
       <button data-tour="3"><span class="am-ic">▶</span>Quick tour of tool 3: GPX workshop</button>
       <button data-tour="4"><span class="am-ic">▶</span>Quick tour of tool 4: My uploads</button>
       <button data-proxy="helpBtn"><span class="am-ic ic-help"><svg class="ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 1 1 5.1 3.1c-1 .5-1.7 1.2-1.7 2.4v.6"/><circle cx="12" cy="18.6" r="0.9" fill="currentColor" stroke="none"/></svg></span>How to use</button>
-      <a href="https://buymeacoffee.com/kelvinahill" target="_blank" rel="noopener"><span class="am-ic">🧃</span>Buy me some juice</a>
+      <a href="https://buymeacoffee.com/kelvinahill" target="_blank" rel="noopener"><span class="am-ic"><svg viewBox="0 0 32 32" width="21" height="21" aria-hidden="true"><path d="M19 3 L23 3" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/><path d="M21 3 L18 14" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/><path d="M8 9 H24 L22 28 a2 2 0 0 1 -2 2 H12 a2 2 0 0 1 -2 -2 Z" fill="rgba(255,255,255,0.12)" stroke="#e5e7eb" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 14 H22.8 L21.4 28 a1.4 1.4 0 0 1 -1.4 1.3 H12 a1.4 1.4 0 0 1 -1.4 -1.3 Z" fill="#f59e0b"/><path d="M9.2 14 H22.8 L22.6 16 H9.4 Z" fill="#fbbf24"/><circle cx="24.5" cy="10" r="4.2" fill="#fb923c" stroke="#fff7ed" stroke-width="1"/><path d="M24.5 6.3 V13.7 M20.8 10 H28.2 M21.9 7.4 L27.1 12.6 M27.1 7.4 L21.9 12.6" stroke="#fed7aa" stroke-width="0.8"/></svg></span>Buy me some juice</a>
+      <div class="am-ver">Forward360 · <span class="f360-ver" data-ver="long"></span></div>
     </nav>
   </div>
 </header>
@@ -1620,8 +1704,8 @@
   <div class="home-inner">
     <div class="home-hero">
       <h1 id="homeTitle"><span class="f360-logo" aria-hidden="true"></span>Forward360 <span class="f360-ver" data-ver="long"></span></h1>
-      <p class="home-tag">Move forward with your 360° imagery on <em>Google Street View</em></p>
-      <p class="home-lead">Choose what you're starting with: each tool fills the screen, and its number matches its button at the top. Everything stays on your device until you choose to publish.</p>
+      <p class="home-tag">Move forward with your 360° imagery <br class="ph-only">on <em>Google Street View</em></p>
+      <p class="home-lead"><span class="ph-hide">Choose what you're starting with: each tool fills the screen, and its number matches its button at the top. Everything stays on your device until you choose to publish.</span><span class="ph-only">Select your tool. Everything stays on your device until you choose to publish.</span></p>
     </div>
     <div class="home-tiles">
       <article class="tile" data-go="photos" aria-labelledby="home1h">
@@ -1651,7 +1735,7 @@
         <div class="tile-body">
           <h2 id="home1h">Photos &amp; tours</h2>
           <p class="tile-sub">Single 360° photos, connected sequences, and virtual tours</p>
-          <ul><li>JPGs straight from your camera, or Insta360 .insp photos</li><li>Recolour, sharpen, level, blur faces, add a nadir patch, and set the forward view</li><li>Link photos into a path or a tour, and to a Google place, then publish</li></ul>
+          <ul><li>Upload your camera's 360° JPGs or Insta360 .insp files.</li><li>Recolour, sharpen, level, blur faces, add a nadir patch, and set the forward view.</li><li>Link photos into a path or tour, associate with a Google place, and publish.</li></ul>
           <div class="tile-actions"><button type="button" class="primary" data-go="photos">Start with photos</button><button type="button" data-tour="1">▶ Quick tour</button><button type="button" data-proxy-click="projectInput">📂 Open a project</button></div>
         </div>
       </article>
@@ -1679,8 +1763,8 @@
 </div>
         <div class="tile-body">
           <h2 id="home2h">MP4 + GPX</h2>
-          <p class="tile-sub">A 360° video and its GPX track, as a pair</p>
-          <ul><li>Publish them as a blue line, with the GPS cleaned up and matched to the video</li><li>No GPX? Trace the route on a map while you watch</li><li>Split a long route into parts, or extract geotagged photos from the video and use them with tool 1: Photos &amp; tours</li></ul>
+          <p class="tile-sub">A 360° video and its GPX track as a pair</p>
+          <ul><li>Publish the pair as a blue line with the GPX cleaned up and matched to the video.</li><li>No GPX? Trace the route on a map while you watch the video.</li><li>Split a long route into parts, or extract geotagged photos from the video and use them with <strong>tool 1: Photos &amp; tours</strong>.</li></ul>
           <p class="vx-note hosted-only">Needs the free <a href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">desktop version</a>, which runs FFmpeg on your computer.</p>
           <div class="tile-actions"><button type="button" class="primary" data-go="video">Start with a video</button><button type="button" data-tour="2">▶ Quick tour</button></div>
         </div>
@@ -1706,14 +1790,14 @@
         <div class="tile-body">
           <h2 id="home3h">GPX workshop</h2>
           <p class="tile-sub">GPX files on their own, no video needed</p>
-          <ul><li>Compare several routes on a map, each in its own colour, with the gaps between them</li><li>Draw, edit, move, stretch, and merge routes, and save them as GPX files</li><li>See the routes you've already published as dotted grey lines</li></ul>
+          <ul><li>Compare several routes on a map, each in its own colour, with the gaps between them.</li><li>Draw, edit, move, stretch, and merge routes, and save them as GPX files.</li><li>See the routes you've already published as dotted grey lines.</li></ul>
           <div class="tile-actions"><button type="button" class="primary" data-go="gpx">Open the workshop</button><button type="button" data-tour="3">▶ Quick tour</button></div>
         </div>
       </article>
     </div>
     <div class="home-tiles">
       <article class="tile tile-wide" data-go="uploads" aria-labelledby="homeUph">
-        <div class="tile-art"><span class="tool-num">4</span><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <div class="tile-art"><span class="tool-num">4</span><svg viewBox="0 0 220 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 <rect width="220" height="120" rx="10" fill="#0f172a"/>
 <g font-family="system-ui,sans-serif" font-size="9" font-weight="700">
 <g transform="translate(10 12)"><rect width="200" height="28" rx="6" fill="#1e293b"/><rect x="6" y="5" width="30" height="18" rx="3" fill="#334155"/><path d="M10 19 C16 14 20 16 24 10 S30 8 32 7" stroke="#60a5fa" stroke-width="2" fill="none"/><rect x="44" y="8" width="70" height="5" rx="2" fill="#64748b"/><rect x="44" y="16" width="46" height="4" rx="2" fill="#475569"/><rect x="138" y="7" width="56" height="14" rx="7" fill="#14532d" stroke="#22c55e"/><text x="166" y="17" text-anchor="middle" fill="#86efac">Published</text></g>
@@ -1722,23 +1806,24 @@
 </g></svg>
 </div>
         <div class="tile-body">
-          <h2 id="homeUph"><span class="up-ic" aria-hidden="true"></span>My Street View uploads</h2>
+          <h2 id="homeUph">My Street View uploads</h2>
           <p class="tile-sub">What you've already published</p>
-          <ul><li>Whether Google accepted each photo and blue line, and why not</li><li>Links to Google Maps, view counts, and delete submissions individually or in bulk</li><li>Suggestions for how to re-attempt failed submissions</li></ul>
+          <ul><li>See whether Google accepted each photo and blue line. If not, why not, and what to try next.</li><li>Follow links to Google Maps, monitor view counts, and delete submissions singly or in bulk.</li></ul>
           <div class="tile-actions"><button type="button" data-go="uploads">See my uploads</button><button type="button" data-tour="4">▶ Quick tour</button></div>
         </div>
       </article>
       <article class="tile tile-wide" aria-labelledby="home4h">
-        <div class="tile-art juice" aria-hidden="true">🧃</div>
+        <div class="tile-art juice" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 3 L23 3" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/><path d="M21 3 L18 14" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/><path d="M8 9 H24 L22 28 a2 2 0 0 1 -2 2 H12 a2 2 0 0 1 -2 -2 Z" fill="rgba(255,255,255,0.12)" stroke="#e5e7eb" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 14 H22.8 L21.4 28 a1.4 1.4 0 0 1 -1.4 1.3 H12 a1.4 1.4 0 0 1 -1.4 -1.3 Z" fill="#f59e0b"/><path d="M9.2 14 H22.8 L22.6 16 H9.4 Z" fill="#fbbf24"/><circle cx="24.5" cy="10" r="4.2" fill="#fb923c" stroke="#fff7ed" stroke-width="1"/><path d="M24.5 6.3 V13.7 M20.8 10 H28.2 M21.9 7.4 L27.1 12.6 M27.1 7.4 L21.9 12.6" stroke="#fed7aa" stroke-width="0.8"/></svg></div>
         <div class="tile-body">
           <h2 id="home4h">Support</h2>
           <p class="tile-sub">This free and non-commercial app is offered “as is”</p>
-          <ul><li>Found an error? Tell me through Facebook Messenger and I'll endeavour to correct it: the 🧃 orange juice icon at the top links to my account</li><li><strong>☰ Menu › How to use</strong> explains every option</li></ul>
+          <ul><li>Found an error? Tell me via Facebook Messenger, and I'll endeavour to correct it. The <span class="juice-chip" aria-hidden="true"><svg viewBox="0 0 32 32" width="15" height="15" aria-hidden="true"><path d="M19 3 L23 3" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/><path d="M21 3 L18 14" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/><path d="M8 9 H24 L22 28 a2 2 0 0 1 -2 2 H12 a2 2 0 0 1 -2 -2 Z" fill="rgba(255,255,255,0.12)" stroke="#e5e7eb" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 14 H22.8 L21.4 28 a1.4 1.4 0 0 1 -1.4 1.3 H12 a1.4 1.4 0 0 1 -1.4 -1.3 Z" fill="#f59e0b"/><path d="M9.2 14 H22.8 L22.6 16 H9.4 Z" fill="#fbbf24"/><circle cx="24.5" cy="10" r="4.2" fill="#fb923c" stroke="#fff7ed" stroke-width="1"/><path d="M24.5 6.3 V13.7 M20.8 10 H28.2 M21.9 7.4 L27.1 12.6 M27.1 7.4 L21.9 12.6" stroke="#fed7aa" stroke-width="0.8"/></svg></span> orange juice icon at the top links to my account.</li><li><strong>☰ Menu › How to use</strong> explains every option.</li></ul>
           <div class="tile-actions"><button type="button" data-proxy-click="helpBtn">How to use</button></div>
         </div>
       </article>
     </div>
-    <p class="app-links">Free and open source (AGPL-3.0) · <a href="https://github.com/views360/forward360" target="_blank" rel="noopener">Source code</a> · <a href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">Privacy</a><span class="hosted-only"> · <a href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">Desktop version</a></span></p>
+    <p class="app-links">Free and open source (AGPL-3.0) · <a href="https://github.com/views360/forward360" target="_blank" rel="noopener">Source code</a> · <a href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+    <p class="app-links hosted-only home-desk">Use the <a href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">desktop version</a> for the full experience.</p>
   </div>
 </main>
 
@@ -1793,10 +1878,12 @@
       <div id="levelGuide" aria-hidden="true"><div class="lg-h"></div><div class="lg-h lg-h2"></div><div class="lg-h lg-h3"></div><div class="lg-v"></div></div>
       <div class="empty-state" id="emptyState">
         <div class="es-modes">
-          <p class="es-head"><b><span class="tool-num">1</span> Photos &amp; tours</b></p>
-          <p>Click <strong>➕ Add</strong> at the top of the list on the left (it's pulsing orange) to choose one 360° photo or a whole sequence (JPGs, or Insta360 .insp photos), or open a saved project from <strong>☰ Menu</strong>. They're listed on the left, shown here, and placed on the map on the right.</p>
-          <p>To give the list, the photo, or the map more room, drag the orange line between two of them: it brightens when you point at it. Double-click a line to reset the widths.</p>
-          <p style="margin-top:10px;"><button type="button" class="qt-launch" data-tour="1">▶ Take the quick tour</button> <span style="color:#475569;">20 short steps with pictures, about three minutes</span></p>
+          <p class="es-head"><b><svg class="es-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h16a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 20 8h-8l-2-2.5H4A1.5 1.5 0 0 0 2.5 7z"/><rect x="6" y="3" width="7" height="6" rx="0.8" transform="rotate(-10 9.5 6)"/><rect x="11" y="2.6" width="7" height="6" rx="0.8" transform="rotate(8 14.5 5.6)"/><path d="M6.5 15.5l3-3 2.5 2.5 2-2 3.5 3.5" stroke-width="1.5"/></svg> Photos &amp; tours</b><button type="button" class="es-close" id="esClose" title="Close: back to the welcome page" aria-label="Close">✕<span class="wx-t"> Close</span></button></p>
+          <p class="es-sub">Single images, linked images, and virtual tours</p>
+          <p class="es-wide">Click <strong>➕ Add</strong> at the top of the list on the left (it's pulsing orange) to choose one 360° photo or a whole sequence (JPGs, or Insta360 .insp photos), or open a saved project from <strong>☰ Menu</strong>. They're listed on the left, shown here, and placed on the map on the right.</p>
+          <p class="es-narrow">Click <strong>📷 Photos › ➕ Add</strong> to choose one 360° photo or a whole sequence (JPGs, or Insta360 .insp photos), or open a saved project from <strong>☰ Menu</strong>. They're listed under 📷 Photos, shown here, and placed on the map below.</p>
+          <p class="es-wide">To give the list, the photo, or the map more room, drag the orange line between two of them: it brightens when you point at it. Double-click a line to reset the widths.</p>
+          <p style="margin-top:10px;"><button type="button" class="qt-launch" data-tour="1">▶ Take the quick tour</button> <span style="color:#475569;">20 short steps with pictures, about three minutes.</span></p>
           <p class="es-foot">To take JPGs from a 360° video, use <strong>tool 2: MP4 + GPX</strong>. Everything stays on your device until you choose to publish.</p>
         </div>
       </div>
@@ -1996,8 +2083,8 @@
 <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
   <div class="modal">
     <div class="modal-head">
-      <h2 id="helpTitle"><span class="f360-logo" aria-hidden="true"></span>How to use <span class="f360-ver" data-ver="long"></span></h2>
-      <button class="modal-x" id="helpX" title="Close" aria-label="Close How to use">✕</button>
+      <h2 id="helpTitle"><svg class="help-book" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.2 5 7.6 4.5 3.5 4.5v13c4.1 0 6.7.5 8.5 2 1.8-1.5 4.4-2 8.5-2v-13c-4.1 0-6.7.5-8.5 2z"/><path d="M12 6.5v13"/><path d="M6 8.5c1.6 0 2.9.2 4 .7M6 11.5c1.6 0 2.9.2 4 .7M18 8.5c-1.6 0-2.9.2-4 .7M18 11.5c-1.6 0-2.9.2-4 .7" stroke-width="1.3"/></svg>How to use <span class="f360-ver" data-ver="long"></span></h2>
+      <button class="modal-x" id="helpX" title="Close" aria-label="Close How to use">✕<span class="wx-t"> Close</span></button>
     </div>
     <div class="help-search"><input type="search" id="helpSearch" placeholder="Search the guide, e.g. blur, reverse, daily limit" aria-label="Search How to use" autocomplete="off" /><span id="helpSearchInfo" aria-live="polite"></span></div>
     <nav class="help-toc" id="helpToc" aria-label="Contents">
@@ -2234,15 +2321,11 @@
       <div class="hitem" data-k="insp insta360 one x x5 stitch fisheye raw camera"><h4>Insta360 .insp photos</h4><p>An .insp is the camera's raw photo: the two fisheye pictures side by side, plus the camera's lens and motion-sensor data. Load it like a JPG and Forward360 stitches it into a 360° JPG, levelled using the camera's motion sensor, and keeps its date and GPS position. It takes a few seconds per photo (about 20 for an X5 photo) and needs plenty of memory, so a computer is best; your .insp file isn't changed. The lens settings have been checked against Insta360's own stitching for the <strong>ONE X</strong> and <strong>X5</strong>. Photos from other Insta360 cameras are stitched with the nearest settings and Forward360 tells you to check where the two halves meet (at the sides of the picture). If a stitch isn't right, export a JPG from Insta360 Studio or the Insta360 app instead, or turn on in-camera stitching so the camera saves JPGs.</p></div>
       <div class="hitem" data-k="window bigger maximise full screen close x resize"><h4>Bigger windows</h4><p>The bigger windows (My Street View uploads, Colour and sharpness, the 360° video window, Check or move the track, and Share as a post) have two buttons at the top right: <strong>⤢</strong> makes the window fill the screen (<strong>⤡</strong> puts it back), and <strong>✕</strong> closes it, the same as Cancel or Close. Most of them can also be resized by dragging their bottom-right corner.</p></div>
       <div class="hitem" data-k="phone tablet mobile large"><h4>Phones and tablets</h4><p>Everything works, but very large photos may be too big for a phone to redraw for blur, levelling, or a nadir patch. Forward360 says when that happens; a computer is more reliable. On the website, your browser can install Forward360 as an app (its install icon in the address bar, or Add to Home Screen on a phone), so it opens in its own window.</p></div>
-      <div class="hitem" data-k="desktop localhost port 8360"><h4>Desktop version and Google sign-in</h4><p>The desktop version runs at http://localhost:8360 (or 8361/8362). If all three are busy, Forward360 is probably already running: look for its browser tab.</p></div>
+      <div class="hitem" data-k="desktop localhost port 8360"><h4>Desktop version and Google sign-in</h4><p>The desktop version runs at http://localhost:8360 (or 8361/8362). If Forward360 is already running from the same folder, double-clicking <strong>Start Forward360</strong> again opens it in your browser instead of starting a second copy: on Windows the new window closes by itself, and on a Mac it says it can be closed. If all three are busy with something else, close the other Start Forward360 windows and try again.</p></div>
       <div class="hitem" data-k="privacy data"><h4>Privacy</h4><p>Your photos stay on your device until you publish them. See the <a class="gsv-link" href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">privacy page</a>.</p></div>
       <a class="help-top" href="#helpToc" data-help-jump="helpTitle">↑ Contents</a>
     </section>
     <p id="helpNoMatch" class="vx-note" style="display:none;">Nothing found. Try another word, or browse the contents.</p>
-    </div>
-    <div class="modal-footer">
-      <label><input type="checkbox" id="helpDontShow" /> Don't show this again</label>
-      <button class="primary" id="helpCloseBtn">Got it</button>
     </div>
     <p class="app-links">Free and open source (AGPL-3.0) · <a href="https://github.com/views360/forward360" target="_blank" rel="noopener">Source code</a> · <a href="https://views360.github.io/forward360/privacy.html" target="_blank" rel="noopener">Privacy</a><span class="hosted-only"> · <a href="https://github.com/views360/forward360/releases/latest" target="_blank" rel="noopener">Desktop version</a></span></p>
   </div>
@@ -2323,9 +2406,9 @@
 <div class="modal-backdrop" id="vxModal" role="dialog" aria-modal="true" aria-labelledby="vxTitle">
   <div class="modal wide vx-resizable">
     <button type="button" id="vxMaxBtn" class="vx-max-btn" title="Make this window fill the screen (or drag its bottom-right corner to resize it)" aria-label="Make this window bigger">⤢</button>
-    <button type="button" id="vxXBtn" class="win-x" title="Close" aria-label="Close">✕</button>
-    <h2 id="vxTitle">MP4 + GPX: a 360° video and its GPX track</h2>
-    <button type="button" class="qt-tool-btn" data-tour="2" title="A short tour of this tool, with pictures">▶ Quick tour</button>
+    <h2 id="vxTitle">MP4 + GPX</h2>
+    <p id="vxSub" class="vx-sub">360° video and its GPX track</p>
+    <span class="tv-btns vx-tv-btns"><button type="button" class="qt-tool-btn" data-tour="2" title="A short tour of this tool, with pictures">▶ Quick tour</button><button type="button" id="vxXBtn" class="win-x" title="Close" aria-label="Close">✕<span class="wx-t"> Close</span></button></span>
     <div class="vx-blue-offer" id="vxBatchBar" style="display:none;margin:0 0 10px;">
       <div class="vx-inline" style="flex-wrap:wrap;gap:6px 10px;"><strong>📦 Batch</strong> <span id="vxBatchNow"></span></div>
       <div class="vx-inline" style="flex-wrap:wrap;gap:6px 10px;margin-top:4px;"><span class="busy-watch" id="vxBatchState"></span>
@@ -2339,7 +2422,7 @@
     </div>
 
     <div class="vx-step" id="vxStepPick">
-      <p>Choose the 360° video, and the GPX track recorded with it if you have one.</p>
+      <p>Choose the 360° video and the GPX track recorded with it (if you have one).</p>
       <p class="vx-blue-offer" id="vxRetryHint" style="display:none;margin:0 0 10px;"></p>
       <div class="vx-gpxmode" style="display:grid;gap:4px;margin-bottom:10px;">
         <label class="vx-inline" style="cursor:pointer;" title="Choose the GPX below. In the settings you can then check the route on a satellite map against the video, trace it, and pin moments, or just use it as it is"><input type="radio" name="vxGpxMode" value="gpx" id="vxGpxHave" /> I have a GPX</label>
@@ -2692,11 +2775,10 @@
 <div class="modal-backdrop" id="gsvModal" role="dialog" aria-modal="true" aria-labelledby="gsvTitle">
   <div class="modal wide gsv-win">
     <button type="button" id="gsvMaxBtn" class="vx-max-btn" title="Make this window fill the screen" aria-label="Make this window bigger">⤢</button>
-    <button type="button" id="gsvXBtn" class="win-x" title="Close" aria-label="Close">✕</button>
     <div class="gsv-head">
       <h2 id="gsvTitle">🌍 Publish to Google Street View</h2>
-      <button type="button" class="qt-tool-btn" data-tour="4" title="A short tour of this tool, with pictures">▶ Quick tour</button>
       <span class="gsv-account" id="gsvAccount"></span>
+      <span class="tv-btns"><button type="button" class="primary" id="gsvHeadSignin" title="Sign in with the Google account you publish your photos under">Sign in with Google</button><button type="button" class="qt-tool-btn" data-tour="4" title="A short tour of this tool, with pictures">▶ Quick tour</button><button type="button" id="gsvXBtn" class="win-x" title="Close" aria-label="Close">✕<span class="wx-t"> Close</span></button></span>
     </div>
 
     <div class="vx-step" id="gsvStepCheck">
@@ -2933,10 +3015,9 @@
 <div class="modal-backdrop" id="routeMakerModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
   <div class="modal wide vx-resizable">
     <button type="button" id="rmMaxBtn" class="vx-max-btn" title="Make this window fill the screen (or drag its bottom-right corner to resize it)" aria-label="Make this window bigger">⤢</button>
-    <button type="button" id="rmXBtn" class="win-x" title="Close" aria-label="Close">✕</button>
     <div class="rm-wrap"><div class="rm-body">
     <div class="rm-mapcol">
-    <div class="qt-title-row"><h2 id="rmTitle">GPX workshop</h2><button type="button" class="qt-tool-btn" data-tour="3" title="A short tour of this tool, with pictures">▶ Quick tour</button></div>
+    <div class="qt-title-row"><h2 id="rmTitle">GPX workshop</h2><span class="tv-btns"><button type="button" class="qt-tool-btn" data-tour="3" title="A short tour of this tool, with pictures">▶ Quick tour</button><button type="button" id="rmXBtn" class="win-x" title="Close" aria-label="Close">✕<span class="wx-t"> Close</span></button></span></div>
     <details id="rmHelp"><summary>How this works</summary>
       <p class="vx-note" style="margin:4px 0 0;">To change a GPX you have, click <strong>📂 Open GPX file(s) to edit</strong>; choose several to check routes recorded one after another, each in its own colour. To make a new one, click the map where the route starts, then along the way: each click adds a point to the end. Drag the line to bend it (or click it to add a point), drag a point to move it, and double-click a point to remove it. Give the route a start time and a moving time, then save it as a GPX file. For a GPX you open, the <strong>Points</strong> slider sets how many of its points you edit, and <strong>Times</strong> can keep the original time of each one. No video is needed.</p></details>
     <form class="vx-inline" id="rmSearch" style="margin-bottom:6px;flex-wrap:wrap;">
@@ -2989,7 +3070,7 @@
 <!-- Quick tour of tool 1 -->
 <div class="modal-backdrop" id="tourModal" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
   <div class="modal qt-win">
-    <div class="qt-head"><h2 id="tourTitle"><span class="tool-num">1</span> Quick tour: Photos &amp; tours</h2><span class="qt-count" id="tourCount"></span><button type="button" class="win-x" id="tourX" title="Close the tour" aria-label="Close the tour">✕</button></div>
+    <div class="qt-head"><div class="qt-titles"><h2 id="tourTitle"><span class="tool-num">1</span> Quick tour: Photos &amp; tours</h2><p class="qt-sub">Desktop view</p></div><span class="qt-count" id="tourCount"></span><button type="button" class="win-x" id="tourX" title="Close the tour" aria-label="Close the tour">✕</button></div>
     <div class="qt-art" id="tourArt" role="img"></div>
     <h3 id="tourStepTitle" aria-live="polite"></h3>
     <p id="tourText"></p>
@@ -3194,7 +3275,7 @@ const HOSTED = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1
 // The Google OAuth client (type "Web application") that visitors sign in through on the hosted version.
 // Leave empty to have each visitor set up their own Google Cloud project instead.
 // Forward360's version: change it here and the header, welcome screen and guide all follow
-const F360_VERSION = "6.0", F360_VERSION_DATE = "31 December 2026";
+const F360_VERSION = "6.2", F360_VERSION_DATE = "1 January 2027";
 document.querySelectorAll(".f360-ver").forEach(el => {
   el.textContent = el.dataset.ver === "short" ? `v${F360_VERSION}` : `Version ${F360_VERSION} · ${F360_VERSION_DATE}`;
   el.title = `Forward360 version ${F360_VERSION}, ${F360_VERSION_DATE}`;
@@ -6994,31 +7075,18 @@ function updateStreetViewArrows() {
   // EVENT LISTENERS
   // =========================================================================
   // ---- Getting-started modal ---------------------------------------------
-  const HELP_KEY = "mapper360.hideHelp";
   const helpModal = document.getElementById("helpModal");
   function openHelp() {
-    let hidden = false;
-    try { hidden = localStorage.getItem(HELP_KEY) === "1"; } catch (_) {}
-    document.getElementById("helpDontShow").checked = hidden;
+    // already open but hidden behind another tool: just bring it to the front
+    if (helpModal.classList.contains("open") && helpModal.classList.contains("tool-view") && window.f360Go) window.f360Go("help");
     helpModal.classList.add("open");
     const q = document.getElementById("helpSearch");
     if (q.value) { q.value = ""; helpSearch(""); }
-    (window.matchMedia("(pointer: fine)").matches ? q : document.getElementById("helpCloseBtn")).focus({ preventScroll: true });
+    if (window.matchMedia("(pointer: fine)").matches) q.focus({ preventScroll: true });
     helpModal.scrollTop = 0;
     helpModal.querySelectorAll("*").forEach(el => { if (el.scrollTop) el.scrollTop = 0; });
   }
-  function closeHelp() {
-    try {
-      if (document.getElementById("helpDontShow").checked) localStorage.setItem(HELP_KEY, "1");
-      else localStorage.removeItem(HELP_KEY);
-    } catch (_) {}
-    helpModal.classList.remove("open");
-  }
-  function maybeShowHelpOnFirstLoad() {
-    let hidden = false;
-    try { hidden = localStorage.getItem(HELP_KEY) === "1"; } catch (_) {}
-    if (!hidden) openHelp();
-  }
+  function closeHelp() { helpModal.classList.remove("open"); }
   document.getElementById("helpBtn").addEventListener("click", openHelp);
 
   // ---- Welcome screen at startup ---------------------------------------------
@@ -7036,7 +7104,6 @@ function updateStreetViewArrows() {
   splashModal.addEventListener("click", e => { if (e.target === splashModal) closeSplash(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && splashModal.classList.contains("open")) closeSplash(); });
   // 6.0: the welcome page takes the place of this window, so it no longer opens by itself
-  document.getElementById("helpCloseBtn").addEventListener("click", closeHelp);
   document.getElementById("helpX").addEventListener("click", closeHelp);
   helpModal.addEventListener("click", e => { if (e.target === helpModal) closeHelp(); });
   helpModal.addEventListener("click", e => {
@@ -7377,7 +7444,6 @@ function updateStreetViewArrows() {
 
     document.getElementById("downloadAllBtn").disabled = true;
     selectPhoto(0);
-    if (wasEmpty) maybeShowHelpOnFirstLoad();
   });
 
   // Add photos to the existing sequence (kept in the chosen order)
@@ -7414,7 +7480,6 @@ function updateStreetViewArrows() {
       const firstWithGps = state.photos.find(p => p.lat !== null && p.lon !== null);
       if (firstWithGps) map.setView([firstWithGps.lat, firstWithGps.lon], 18);
       selectPhoto(0);
-      maybeShowHelpOnFirstLoad();
     }
   });
 
@@ -8964,8 +9029,8 @@ function updateStreetViewArrows() {
     if ($("vxColourState")) vxColourUi();
     vxNadirUi();
     vxModal.classList.toggle("goal-none", !vxGoal());
-    $("vxTitle").textContent = vxGoal() === "studio" ? "MP4 + GPX: blue line prep for Street View"
-      : vxGoal() === "photos" ? "MP4 + GPX: extract geotagged photos from a 360° video" : "MP4 + GPX: a 360° video and its GPX track";
+    $("vxSub").textContent = vxGoal() === "studio" ? "Blue line prep for Street View"
+      : vxGoal() === "photos" ? "Extract geotagged photos from a 360° video" : "360° video and its GPX track";
     if (vxGoal() === "studio") vxPrepFpsLimits();
   }
   document.querySelectorAll('input[name="vxGoal"]').forEach(r => r.addEventListener("change", vxApplyGoal));
@@ -11814,7 +11879,7 @@ ${pts}
   }
   $("vxBatchVideos").addEventListener("change", vbFiles);
   $("vxBatchGpx").addEventListener("change", vbFiles);
-  $("vxBatchOpen").addEventListener("click", () => { webGoogle.prepare().catch(() => {}); $("vxTitle").textContent = "MP4 + GPX: batch-publish several blue lines as they are"; vxShow("vxStepBatch"); vbRender(); });
+  $("vxBatchOpen").addEventListener("click", () => { webGoogle.prepare().catch(() => {}); $("vxSub").textContent = "Batch-publish several blue lines as they are"; vxShow("vxStepBatch"); vbRender(); });
   $("vxBatchBack").addEventListener("click", () => { if (!vb.active) vxOpen(); });
   $("vxBatchStop").addEventListener("click", () => { vb.stop = true; $("vxBatchStop").disabled = true; $("vxBatchStop").textContent = "Stopping after this one…"; });
   const vbSet = (input, file) => { const dt = new DataTransfer(); dt.items.add(file); $(input).files = dt.files; $(input).dispatchEvent(new Event("change")); };
@@ -11908,7 +11973,7 @@ ${pts}
     try { if (nadirWas === null) localStorage.removeItem(VX_NADIR_KEY); else localStorage.setItem(VX_NADIR_KEY, nadirWas); } catch (_) {}
     vbBar();
     if (vxModal.classList.contains("open")) {
-      $("vxTitle").textContent = "MP4 + GPX: batch-publish several blue lines as they are";
+      $("vxSub").textContent = "Batch-publish several blue lines as they are";
       vxShow("vxStepBatch");
       vbRender();
       $("vxBatchSum").textContent = `Finished: ${ok} uploaded${bad ? `, ${bad} didn't work` : ""}${vb.stop ? " (stopped early)" : ""}. Google processes each one in its own time: follow them in 📋 My Street View uploads › Blue line videos. Open any that failed on their own to use every tool.`;
@@ -11943,7 +12008,7 @@ ${pts}
   function gsvTitleFor(name) {
     $("gsvTitle").textContent = name === "photos" ? "📋 My Street View uploads" : "🌍 Publish to Google Street View";
     $("gsvSigninWhy").textContent = name === "photos"
-      ? "Sign in to Google Street View to see and manage the photos and blue line videos you've published."
+      ? "Sign in to Google Street View to see and manage the photos and blue line videos you've published"
       : "Sign in to Google Street View to publish your photos.";
   }
   function gsvTab(name) {
@@ -13853,6 +13918,7 @@ ${pts}
     }, true);
   });
   $("homeBtn").addEventListener("click", () => f360Go("home"));
+  $("esClose").addEventListener("click", () => f360Go("home"));
   $("homePage").addEventListener("click", e => {
     if (e.target.closest("a")) return; // a link inside a tile opens on its own
     const b = e.target.closest("[data-go],[data-scroll],[data-proxy-click]");
@@ -14773,6 +14839,11 @@ ${pts}
   let busyQueued = false;
   new MutationObserver(() => { if (!busyQueued) { busyQueued = true; requestAnimationFrame(() => { busyQueued = false; busyMark(); }); } }).observe(document.body, { childList: true, characterData: true, subtree: true });
   ["gsvCheckClose", "gsvSetupCancel", "gsvSigninCancel", "gsvPubClose", "gsvPhotosClose"].forEach(id => $(id).addEventListener("click", gsvClose));
+  // Tool 4's sign-in button also sits at the top, beside Quick tour: it mirrors the one at the foot of the sign-in step
+  { const src = $("gsvSigninBtn"), head = $("gsvHeadSignin");
+    const sync = () => { head.textContent = src.textContent; head.disabled = src.disabled; };
+    new MutationObserver(sync).observe(src, { attributes: true, childList: true, characterData: true, subtree: true }); sync();
+    head.addEventListener("click", () => src.click()); }
   $("gsvXBtn").addEventListener("click", () => {
     if (gsv.publishing) { $("gsvXBtn").title = "Can't close while publishing: wait until it finishes"; return; }
     gsvClose();
@@ -15872,7 +15943,7 @@ ${pts}
   const RB = {};
   function ribbon(tool = "1") {
     let s = `<rect width="${W}" height="${TOP}" fill="#141a24"/><rect y="${TOP - 1}" width="${W}" height="1" fill="#2a3242"/>${logo(9, 7, 20)}
-      ${T(34, 21.5, "Forward360", { size: 11, w: 700 })}${T(97, 21.5, "v6.0", { size: 8, fill: "#94a3b8" })}
+      ${T(34, 21.5, "Forward360", { size: 11, w: 700 })}${T(97, 21.5, "v" + (typeof F360_VERSION !== "undefined" ? F360_VERSION : ""), { size: 8, fill: "#94a3b8" })}
       <rect x="117" y="8" width="18" height="18" rx="4" fill="#1f2633" stroke="#2a3242"/>${T(126, 21, "?", { size: 10, anchor: "middle" })}
       <rect x="139" y="8" width="18" height="18" rx="4" fill="#1f2633" stroke="#2a3242"/>${T(148, 21, "🧃", { size: 9, anchor: "middle" })}`;
     let x = W - 8 - 50;
@@ -15915,7 +15986,7 @@ ${pts}
   const dim = () => `<rect width="${W}" height="${H}" fill="#020617" fill-opacity=".55"/>`;
   const card = (x, y, w, h, title) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="#1a2130" stroke="#334155"/>${title ? T(x + 12, y + 20, title, { size: 11, w: 700 }) : ""}`;
   const btn = (x, y, w, label, kind) => {
-    const c = kind === "primary" ? ["#2563eb", "#2563eb", "#fff"] : kind === "orange" ? ["#f97316", "#f97316", "#111"] : kind === "off" ? ["#1a2130", "#2a3242", "#64748b"] : ["#1f2633", "#334155", "#e2e8f0"];
+    const c = kind === "primary" ? ["#2563eb", "#2563eb", "#fff"] : kind === "qt" ? ["#1f2633", "#f97316", "#fdba74"] : kind === "orange" ? ["#f97316", "#f97316", "#111"] : kind === "off" ? ["#1a2130", "#2a3242", "#64748b"] : ["#1f2633", "#334155", "#e2e8f0"];
     return `<rect x="${x}" y="${y}" width="${w}" height="19" rx="5" fill="${c[0]}" stroke="${c[1]}"/>${T(x + w / 2, y + 13, label, { size: 8.3, w: 600, anchor: "middle", fill: c[2] })}`;
   };
   const pill = (x, y, label, kind) => {
@@ -15928,7 +15999,14 @@ ${pts}
   const field = (x, y, w, val, ph) => `<rect x="${x}" y="${y}" width="${w}" height="17" rx="3" fill="#0b1018" stroke="#334155"/>${T(x + 6, y + 12, val || ph || "", { size: 8.3, fill: val ? "#e2e8f0" : "#64748b" })}`;
   const bar = (x, y, w, frac, col = "#f97316") => `<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.5" fill="#334155"/><rect x="${x}" y="${y}" width="${w * frac}" height="7" rx="3.5" fill="${col}"/>`;
   // A tool's own screen under the ribbon, with its icon and title
-  const toolScreen = (tool, iconKey, title) => ribbon(tool) + `<rect x="0" y="${TOP}" width="${W}" height="${H - TOP}" fill="#171c26"/>${ic(iconKey, 22, TOP + 20, 15, iconKey === "uploads" ? "#fb923c" : "#60a5fa")}${T(36, TOP + 24, title, { size: 12, w: 700 })}`;
+  // A tool's own screen under the ribbon: its icon and title, an orange subtitle, and ▶ Quick tour and ✕ Close at the top right
+  const toolScreen = (tool, iconKey, title, sub, o = {}) => {
+    const rx = o.rx ?? W - 14, y = TOP + 12;
+    let b = btn(rx - 46, y, 46, "✕ Close") + btn(rx - 46 - 6 - 64, y, 64, "▶ Quick tour", "qt");
+    if (o.pre) b += btn(rx - 46 - 6 - 64 - 6 - o.pre[1], y, o.pre[1], o.pre[0], "primary");
+    return ribbon(tool) + `<rect x="0" y="${TOP}" width="${W}" height="${H - TOP}" fill="#171c26"/>${ic(iconKey, 22, TOP + 20, 15, iconKey === "uploads" ? "#fb923c" : "#60a5fa")}${T(36, TOP + 24, title, { size: 12, w: 700 })}`
+      + (sub ? T(14, TOP + 39, sub, { size: 9, w: 600, fill: "#fdba74" }) : "") + b;
+  };
 
   // A street map, with roads and parks, clipped to its box
   function mapBox(x, y, w, h, inner = "", o = {}) {
@@ -16041,7 +16119,7 @@ ${pts}
   const hbHl = (k, label, side = "below") => { const b = HB[k]; return b ? hl(b[0] - 2, b[1] - 2, b[2] + 4, 23, label, side) : ""; };
   const ROUTES = [{ c: "#2563eb", p: wig(70, 330, 190, 250, 9, 7, 1), n: "Coast_walk_1.gpx" }, { c: "#16a34a", p: wig(196, 246, 300, 170, 9, 7, 2), n: "Coast_walk_2.gpx" }, { c: "#db2777", p: wig(306, 166, 430, 110, 9, 7, 3), n: "Coast_walk_3.gpx" }];
   function workshop(o = {}) {
-    let s = toolScreen("3", "gpx", "GPX workshop") + T(20, TOP + 42, "▸ How this works", { size: 8.5, fill: "#94a3b8" });
+    let s = toolScreen("3", "gpx", "GPX workshop", "▸ How this works", { rx: RX - 12 });
     s += field(14, TOP + 50, 110, o.search, "Search for a place") + btn(128, TOP + 49, 48, "🔍 Search") + btn(180, TOP + 49, 112, "📂 Open GPX file(s) to edit") + btn(296, TOP + 49, 110, "〰 Show a GPX underneath");
     s += check(16, TOP + 84, "Show cached published routes", o.pub) + (o.pub ? btn(178, TOP + 75, 196, "☁ Fetch the next 100 non-cached routes from Google") : "");
     let inner = "";
@@ -16083,17 +16161,18 @@ ${pts}
       s += `<rect x="${fx}" y="${fy + 7}" width="56" height="3" rx="1.5" fill="#334155"/><rect x="${fx}" y="${fy + 7}" width="${56 * k}" height="3" rx="1.5" fill="#f97316"/><circle cx="${fx + 56 * k}" cy="${fy + 8.5}" r="5" fill="#f97316" stroke="#fff" stroke-width="1.5"/>` + T(fx + 104, fy + 12, `${pts} of 379`, { size: 8, fill: "#cbd5e1", anchor: "end" });
       PTS = [lx + 6, fy - 2, lw - 12, 21];
     });
-    s += T(lx + 12, opened ? dy + 117 : dy + 108, o.edit ? (opened ? `${pts} points · 3.61 miles · each keeps its original time` : "20 points · 3.61 miles · one point a second") : "Click the map where the route starts.", { size: 7.3, fill: "#94a3b8" }) + btn(lx + lw - 148, H - 36, 50, "Close") + btn(lx + lw - 94, H - 36, 86, "💾 Save as GPX", o.edit ? "primary" : "off");
+    s += T(lx + 12, opened ? dy + 117 : dy + 108, o.edit ? (opened ? `${pts} points · 3.61 miles · each keeps its original time` : "20 points · 3.61 miles · one point a second") : "Click the map where the route starts.", { size: 7.3, fill: "#94a3b8" }) + btn(lx + lw - 94, H - 36, 86, "💾 Save as GPX", o.edit ? "primary" : "off");
     return s;
   }
 
   // ---- Tool 4: My Street View uploads ----
   function uploads(o = {}) {
-    let s = toolScreen("4", "uploads", "My Street View uploads") + T(W - 14, TOP + 24, "Signed in as you@example.com · Sign out", { size: 8, fill: "#94a3b8", anchor: "end" });
+    let s = o.signin ? toolScreen("4", "uploads", "My Street View uploads", "Sign in to Google Street View to see and manage the photos and blue line videos you've published", { pre: ["Sign in with Google", 100] })
+      : toolScreen("4", "uploads", "My Street View uploads") + T(W - 14 - 46 - 6 - 64 - 10, TOP + 24, "Signed in as you@example.com · Sign out", { size: 8, fill: "#94a3b8", anchor: "end" });
     if (o.signin) {
-      s += T(20, TOP + 54, "Sign in to Google Street View to see and manage the photos and blue line videos you've published.", { size: 9.5, w: 700 })
-        + T(20, TOP + 74, "A Google window opens where you choose the account and allow Forward360 to manage your Street View photos.", { size: 8.8, fill: "#94a3b8" })
-        + T(20, TOP + 90, "Your sign-in goes straight to Google and isn't sent anywhere else.", { size: 8.8, fill: "#94a3b8" }) + btn(300, TOP + 104, 50, "Cancel") + btn(356, TOP + 104, 110, "Sign in with Google", "primary");
+      s += T(14, TOP + 62, "Sign in with the Google account you publish your photos under. A Google window opens where you choose the account", { size: 8.8, fill: "#94a3b8" })
+        + T(14, TOP + 76, "and allow Forward360 to publish and manage your Street View photos.", { size: 8.8, fill: "#94a3b8" })
+        + T(14, TOP + 96, "Your sign-in goes straight to Google and isn't sent anywhere else.", { size: 8.3, fill: "#94a3b8" });
       return s;
     }
     s += btn(16, TOP + 38, 56, "📷 Photos", o.videos ? "" : "primary") + btn(76, TOP + 38, 92, "🎞️ Blue line videos", o.videos ? "primary" : "");
@@ -16128,7 +16207,8 @@ ${pts}
   }
 
   // ---- Tool 2: MP4 + GPX ----
-  const video = (title, body) => toolScreen("2", "video", title) + body;
+  // tool 2's title is "MP4 + GPX", with what it's doing as an orange subtitle below it
+  const video = (title, body) => { const sub = title.replace(/^MP4 \+ GPX: /, ""); return toolScreen("2", "video", "MP4 + GPX", (sub.charAt(0).toUpperCase() + sub.slice(1)).replace(/^A 360/, "360")) + body; };
   const goalCard = (x, y, w, h, title, text, on) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${on ? "#1b2a44" : "#141923"}" stroke="${on ? "#3b82f6" : "#2a3242"}" stroke-width="${on ? 1.6 : 1}"/>${T(x + 12, y + 20, title, { size: 10.5, w: 700 })}` + text.map((l, i) => T(x + 12, y + 38 + i * 13, l, { size: 8.3, fill: "#94a3b8" })).join("");
   const film = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#020617"/>` + scene(x + 6, y + 6, w - 12, h - 30, { arrows: false }) + `<rect x="${x + 8}" y="${y + h - 18}" width="${w - 16}" height="6" rx="3" fill="#334155"/><rect x="${x + 8}" y="${y + h - 18}" width="${(w - 16) * .42}" height="6" rx="3" fill="#f97316"/><circle cx="${x + 8 + (w - 16) * .42}" cy="${y + h - 15}" r="5" fill="#fff"/>${T(x + w - 8, y + h - 3, "1:52 / 4:20", { size: 7.5, anchor: "end", fill: "#94a3b8" })}`;
   const TRACK = wig(60, 330, 420, 120, 16, 8, 4);
@@ -16139,7 +16219,9 @@ ${pts}
       { t: "Photos & tours at a glance", p: "Tool 1 shows your 360° photos in three panels: the list on the left, the photo you're on in the middle, and the map on the right. It handles a single photo, a connected sequence, or a virtual tour of a building. This tour walks through the usual steps; use <b>Next</b> or the → key, and close it at any time.",
         a: () => app({ map: { cones: true } }) },
       { t: "Load your photos", p: "Click <b>➕ Add</b> at the top of the list (it pulses orange until you've loaded something) and choose one photo or a whole sequence: JPGs from a 360° camera, or Insta360 <b>.insp</b> photos. You can also open a saved project from <b>☰ Menu</b>. Everything stays on your device until you publish.",
-        a: () => ribbon("1") + list({ n: 0 }) + viewer({ empty: true }) + pmap({ empty: true }) + `<rect x="${LX + 30}" y="150" width="260" height="96" rx="9" fill="#f8fafc"/>${T(LX + 44, 172, "① Photos & tours", { size: 10, w: 700, fill: "#0f172a" })}${T(LX + 44, 190, "Click ➕ Add at the top of the list on the left", { size: 8.3, fill: "#334155" })}${T(LX + 44, 203, "to choose one 360° photo or a whole sequence.", { size: 8.3, fill: "#334155" })}` + btn(LX + 44, 214, 110, "▶ Take the quick tour", "orange") + hl(104, TOP + 19, 42, 19, "Click ➕ Add", "right") },
+        a: () => ribbon("1") + list({ n: 0 }) + viewer({ empty: true }) + pmap({ empty: true }) + `<rect x="${LX + 8}" y="${TOP + 8}" width="${MX - LX - 16}" height="150" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>${ic("photos", LX + 26, TOP + 26, 16, "#2563eb")}${T(LX + 40, TOP + 30, "Photos & tours", { size: 10.5, w: 700, fill: "#0f172a" })}`
+          + `<rect x="${MX - 66}" y="${TOP + 16}" width="48" height="19" rx="5" fill="#e2e8f0" stroke="#cbd5e1"/>${T(MX - 42, TOP + 29, "✕ Close", { size: 8.3, w: 600, fill: "#0f172a", anchor: "middle" })}`
+          + `${T(LX + 18, TOP + 50, "Single images, linked images, and virtual tours", { size: 9, w: 600, fill: "#c2410c" })}${T(LX + 18, TOP + 70, "Click ➕ Add at the top of the list on the left (it's pulsing", { size: 8.3, fill: "#334155" })}${T(LX + 18, TOP + 83, "orange) to choose one 360° photo or a whole sequence, or", { size: 8.3, fill: "#334155" })}${T(LX + 18, TOP + 96, "open a saved project from ☰ Menu.", { size: 8.3, fill: "#334155" })}` + btn(LX + 18, TOP + 110, 110, "▶ Take the quick tour", "orange") + T(LX + 134, TOP + 123, "20 short steps with pictures.", { size: 8, fill: "#475569" }) + hl(104, TOP + 19, 42, 19, "Click ➕ Add", "below") },
       { t: "Make room where you need it", p: "Drag the <b>orange lines</b> between the panels to make the list, the photo or the map wider. Double-click a line to put the widths back.",
         a: () => app({ map: {} }) + hl(LX - 6, TOP + 4, 12, H - TOP - 8, "Drag", "right") + hl(MX - 6, TOP + 4, 12, H - TOP - 8, "Drag", "left") },
       { t: "Check the order", p: "The photos are numbered in the order they'll be joined, in the list and as numbered pins on the map. If they're out of order, change <b>Sort</b> at the top of the list (by file name or by time taken). Click any photo to view it.",
@@ -16188,10 +16270,10 @@ ${pts}
         a: () => video("MP4 + GPX: a 360° video and its GPX track", film(30, TOP + 50, 300, 200) + mapBox(350, TOP + 50, 340, 200, line(wig(380, 220, 660, 70, 14, 6, 2), "#3b82f6", 9, { op: .45 }) + line(wig(380, 220, 660, 70, 14, 6, 2), "#2563eb", 3, { dash: "1 8" }), { r: 8 }) +
           `<g font-family="system-ui,sans-serif" font-size="13" font-weight="700"><rect x="250" y="${TOP + 290}" width="70" height="30" rx="15" fill="#0ea5e9"/><text x="285" y="${TOP + 310}" text-anchor="middle" fill="#fff">MP4</text><text x="340" y="${TOP + 310}" text-anchor="middle" fill="#cbd5e1">+</text><rect x="360" y="${TOP + 290}" width="70" height="30" rx="15" fill="#22c55e"/><text x="395" y="${TOP + 310}" text-anchor="middle" fill="#fff">GPX</text></g>`) },
       { t: "Choose the video and its GPX", p: "Select <b>I have a GPX</b> and choose the GPX track, then the 360° video. If the camera split one long recording into clips, choose them all at once: they're joined without re-encoding. No GPX? Choose <b>No GPX available</b> and trace the route on a map instead.",
-        a: () => video("MP4 + GPX: a 360° video and its GPX track", T(20, TOP + 56, "Choose the 360° video, and the GPX track recorded with it if you have one.", { size: 9.5 }) + radio(20, TOP + 80, "I have a GPX", true) + radio(20, TOP + 100, "No GPX available: I'll trace the route on a map", false) +
+        a: () => video("MP4 + GPX: a 360° video and its GPX track", T(20, TOP + 56, "Choose the 360° video and the GPX track recorded with it (if you have one).", { size: 9.5 }) + radio(20, TOP + 80, "I have a GPX", true) + radio(20, TOP + 100, "No GPX available: I'll trace the route on a map", false) +
           btn(20, TOP + 116, 90, "📍 Choose GPX…") + T(118, TOP + 129, "Coast_walk.gpx", { size: 9 }) + btn(20, TOP + 142, 90, "🎞️ Choose video…") + T(118, TOP + 155, "VID_20260729_105459_00_119.mp4", { size: 9 }) +
           `<rect x="20" y="${TOP + 180}" width="660" height="50" rx="8" fill="#141f36" stroke="#3b82f6"/>${T(32, TOP + 200, "✂ A long route, or one Google rejected?", { size: 9.5, w: 700 })}${btn(240, TOP + 189, 110, "Split it into parts first…")}${T(32, TOP + 220, "The Route splitter cuts a long video and its GPX into parts, so only the part with a problem is lost.", { size: 8.3, fill: "#94a3b8" })}` +
-          `<rect x="20" y="${TOP + 240}" width="660" height="40" rx="8" fill="#141f36" stroke="#3b82f6"/>${T(32, TOP + 264, "📦 Several videos ready to go?", { size: 9.5, w: 700 })}${btn(200, TOP + 251, 140, "Batch: publish several as they are…")}` + btn(560, H - 30, 50, "Cancel") + btn(616, H - 30, 70, "Next", "primary") + hl(16, TOP + 112, 260, 52, "The pair", "right")) },
+          `<rect x="20" y="${TOP + 240}" width="660" height="40" rx="8" fill="#141f36" stroke="#3b82f6"/>${T(32, TOP + 264, "📦 Several videos ready to go?", { size: 9.5, w: 700 })}${btn(200, TOP + 251, 140, "Batch: publish several as they are…")}` + btn(616, H - 30, 70, "Next", "primary") + hl(16, TOP + 112, 260, 52, "The pair", "right")) },
       { t: "Check they belong together", p: "Forward360 checks the video and the GPX against each other: whether they last as long, and whether the camera's clock and the GPX start together. If they don't, it says so, and you can set how far apart they start.",
         a: () => video("MP4 + GPX: a 360° video and its GPX track", T(20, TOP + 56, "Preparing the video…", { size: 9.5 }) + bar(20, TOP + 66, 400, 1, "#22c55e") +
           [["✓", "They match: the video lasts 4 min 20 s and the GPX 4 min 21 s.", "#22c55e"], ["✓", "They start together: the camera's clock and the GPX's first point are 0 s apart.", "#22c55e"], ["ℹ", "Video: 5.7K (5760×2880), 30 fps, H.265 · GPX: 261 points, 0.84 miles", "#93c5fd"]]
@@ -16256,7 +16338,7 @@ ${pts}
     ] },
     4: { name: "My uploads", go: "uploads", start: "See my uploads", slides: [
       { t: "My uploads at a glance", p: "Tool 4 lists what you've published to Street View with this Google account: your photos, and your blue line videos. Sign in with the account you publish under; your sign-in goes straight to Google.",
-        a: () => uploads({ signin: true }) + hl(352, TOP + 100, 118, 27, "Sign in", "below") },
+        a: () => uploads({ signin: true }) + hl(W - 240, TOP + 8, 108, 27, "Sign in", "below") },
       { t: "Your photos", p: "<b>📷 Photos</b> lists every photo on your account with when it was taken, where, which way it faces, and its status: <b>Published</b>, <b>Processing</b> or <b>Rejected</b>. Use <b>Show</b> to list just one kind, and <b>Open</b> to see a photo in Google Maps.",
         a: () => uploads({ rows: 7, rejected: true }) + hl(446, TOP + 154, 70, 210, "Status", "left") + hl(W - 362, TOP + 66, 104, 22, "Show", "below") },
       { t: "Sequences you published from here", p: "Each sequence published from this app is listed above the photos. <b>🔗 Join…</b> links its first or last photo to one you published before; <b>Re-send headings &amp; links</b> repairs a sequence after photos are deleted; <b>Select</b> shows just its photos, selected and ready.",
