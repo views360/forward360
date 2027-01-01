@@ -1177,7 +1177,8 @@
     #vxSyncView { position: absolute; right: 6px; top: 6px; font-size: 12px; padding: 3px 8px; background: rgba(0,0,0,.6); color: #fff; border: 1px solid rgba(255,255,255,.35); }
     #vxStepSync.tool-draw .vx-pin-only, #vxStepSync.tool-pin .vx-draw-only { display: none !important; }
     .vx-contents { display: contents; }
-    .vx-route-btns { display: flex; width: 100%; box-sizing: border-box; }
+    .vx-route-btns { display: flex; width: 100%; box-sizing: border-box; align-items: center; }
+    .vx-route-btns #vxSyncHint { margin: 0 6px; }
     .vx-route-btns .vx-sync-done { margin-left: auto; }  /* Done at the right of the row, or on a line of its own if there is no room */  /* its buttons share one wrapping row with Undo and Save */
     #vxSyncSearch input { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 13px; }
     .vx-vertex { background: #fff; border: 2px solid #f97316; border-radius: 50%; box-sizing: border-box; cursor: move; }
@@ -2665,8 +2666,8 @@
           </form>
           <div id="vxSyncResults" class="vx-track-results"></div>
           <div id="vxSyncMap"></div>
-          <div class="vx-inline vx-pin-only" style="margin-top:6px;"><button class="primary" id="vxSyncPin" disabled>📌 Pin: at this moment I was here</button> <span class="vx-note" id="vxSyncHint">Click the orange line where you were.</span></div>
           <div class="vx-inline vx-route-btns" style="margin-top:6px;flex-wrap:wrap;">
+            <div class="vx-pin-only vx-contents"><button class="primary" id="vxSyncPin" disabled>📌 Pin: at this moment I was here</button> <span class="vx-note" id="vxSyncHint">Click the orange line where you were.</span></div>
             <div class="vx-draw-only vx-contents">
               <button id="vxShapeDelete" disabled title="Remove the selected point (or double-click a point)">🗑 Remove point</button>
               <button id="vxShapeSmooth" title="Evens out zig-zags where the points are close together, such as GPS wobble. The start, the end, and the corners of a drawn route stay put">〰 Smooth the route (GPS wobble)</button>
